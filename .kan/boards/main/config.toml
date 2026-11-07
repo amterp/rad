@@ -6,7 +6,7 @@ default_column = "uncommitted"
 [[columns]]
   name = "uncommitted"
   color = "#6b7280"
-  description = "Ideas and thoughts not yet committed to"
+  description = "Ideas and open questions nobody has committed to: an agent's idea the owner has not taken up, or one of his own he has not decided to do. kan ready never lists this column, so no agent taking ready work sees these cards. Work the owner has asked for goes in a backlog column instead, even while decisions about it remain open. Any card that waits on the owner carries needs-decision."
   limit = 0
   category = "idea"
 
