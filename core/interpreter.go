@@ -1155,9 +1155,13 @@ Loop:
 	for _, key := range radMap.Keys() {
 		i.setLoopContext(context, loopNode, idx, srcCopy)
 
+		value, exists := radMap.Get(key)
+		if !exists {
+			continue
+		}
+
 		i.env.SetVar(vars[0], key)
 		if numVars == 2 {
-			value, _ := radMap.Get(key)
 			i.env.SetVar(vars[1], value)
 		}
 

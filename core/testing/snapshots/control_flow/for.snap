@@ -173,3 +173,69 @@ for item in items:
 1
 2
 99
+
+### TITLE ###
+Deleting a map key the loop has not reached skips it
+### INPUT ###
+m = {"a": 1, "b": 2, "c": 3}
+for k, v in m:
+	if k == "a":
+		del m["b"]
+	print(k, v)
+print("left:", m)
+### STDOUT ###
+a 1
+c 3
+left: { "a": 1, "c": 3 }
+
+### TITLE ###
+Deleting the current map key each iteration visits every key once
+### INPUT ###
+m = {"a": 1, "b": 2, "c": 3}
+for k, v in m:
+	del m[k]
+	print(k, v)
+print("left:", m)
+### STDOUT ###
+a 1
+b 2
+c 3
+left: { }
+
+### TITLE ###
+A map key added during iteration is not visited
+### INPUT ###
+m = {"a": 1, "b": 2}
+for k in m:
+	m["new_" + k] = 0
+	print(k)
+print("left:", m)
+### STDOUT ###
+a
+b
+left: { "a": 1, "b": 2, "new_a": 0, "new_b": 0 }
+
+### TITLE ###
+A map key deleted and re-added before its turn is visited with its new value
+### INPUT ###
+m = {"a": 1, "b": 2}
+for k, v in m:
+	if k == "a":
+		del m["b"]
+		m["b"] = 20
+	print(k, v)
+### STDOUT ###
+a 1
+b 20
+
+### TITLE ###
+Changing the list keys returns does not change the map
+### INPUT ###
+m = {"a": 1, "b": 2}
+ks = keys(m)
+ks[0] = "z"
+print(m)
+print(keys(m))
+### STDOUT ###
+{ "a": 1, "b": 2 }
+[ "a", "b" ]

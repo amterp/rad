@@ -152,8 +152,17 @@ early. It can never run past the list's end.
         print(item)   // 1, 2, 4, 5 - 3 is skipped
 
 A for-loop over a **map** iterates a snapshot of the keys taken
-before the first iteration, so deleting or adding entries during the
-loop does not change which keys it visits.
+before the first iteration. A key added during the loop is not
+visited. A key deleted before the loop reaches it is skipped, since
+it no longer has a value to bind; if it is re-added first, the loop
+visits it with its new value.
+
+    m = {"a": 1, "b": 2, "c": 3}
+    for k, v in m:
+        if k == "a":
+            del m["b"]
+            m["d"] = 4
+        print(k, v)   // a 1, c 3 - b is skipped, d is not visited
 
 The two differ deliberately. List order is positional, so a live
 traversal has somewhere well-defined to continue from after a

@@ -90,8 +90,12 @@ func (m *RadMap) GetByKey(i *Interpreter, node rl.Node, key RadValue) RadValue {
 	return value
 }
 
+// Keys returns a copy, so a caller can delete from the map while ranging over
+// the result: Delete shifts the internal key slice in place.
 func (m *RadMap) Keys() []RadValue {
-	return m.keys
+	keys := make([]RadValue, len(m.keys))
+	copy(keys, m.keys)
+	return keys
 }
 
 func (m *RadMap) Values() []RadValue {
@@ -122,10 +126,14 @@ func (m *RadMap) Delete(key RadValue) {
 	}
 }
 
-// fn should return false when it wants to stop. True to continue.
+// fn should return false when it wants to stop. True to continue. Range visits
+// the keys present when it starts, skipping any that fn deletes before their turn.
 func (m *RadMap) Range(fn func(key, value RadValue) bool) {
-	for _, key := range m.keys {
-		val := m.mapping[key.Hash()]
+	for _, key := range m.Keys() {
+		val, exists := m.mapping[key.Hash()]
+		if !exists {
+			continue
+		}
 		if !fn(key, val) {
 			return
 		}
