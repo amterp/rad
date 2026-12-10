@@ -3553,7 +3553,7 @@ args:
 
 #### How to Fix
 
-Name an arg that's declared in the same `args:` block:
+Name an arg that's declared and in scope:
 
 ```rad
 args:
