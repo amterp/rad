@@ -1735,6 +1735,9 @@ JSON: strings are escaped and quoted, including top-level ones. HTML characters
 
 Map keys are currently emitted in alphabetical order, not insertion order.
 
+A list or map that contains itself has no JSON form and stops the script with
+RAD20050.
+
 See also: `parse_json`, `pprint`
 
 ## Random

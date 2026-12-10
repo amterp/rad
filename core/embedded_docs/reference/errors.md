@@ -1965,6 +1965,7 @@ calls, rewrite it as a loop:
 ```rad
 n = 20000
 while n >= 0:
+    print(n)
     n -= 1
 ```
 
