@@ -200,67 +200,75 @@ func codePtr(c rl.Error) *rl.Error { return &c }
 
 func (c *RadCheckerImpl) addInvalidNodes(d *[]Diagnostic) {
 	nodes := c.tree.FindInvalidNodes()
-	// When the parser bails on a misordered-default switch it emits a
-	// cascade of ERROR nodes for the same misshape. We collapse the
-	// cascade to just the outermost one so users see a single helpful
-	// hint instead of three near-identical RAD10001s. The outermost
-	// is identified by its byte range strictly containing the inner
-	// ones.
-	suppressed := computeMisorderedSwitchSuppressionRanges(nodes, c.src)
+	var candidates []syntaxErrorCandidate
 	for _, node := range nodes {
-		if isSuppressedByMisorderedSwitch(node, suppressed) {
-			continue
-		}
 		msg, code, suggestion := GenerateErrorMessage(node, c.src)
-		*d = append(*d, NewDiagnosticErrorWithSuggestion(node, c.src, msg, code, suggestion))
+		candidates = append(candidates, syntaxErrorCandidate{node, msg, code, suggestion})
+	}
+	for _, cand := range collapseNestedSyntaxErrors(candidates) {
+		*d = append(*d, NewDiagnosticErrorWithSuggestion(cand.node, c.src, cand.msg, cand.code, cand.suggestion))
 	}
 }
 
-// computeMisorderedSwitchSuppressionRanges returns the byte ranges
-// of misordered-switch errors that should swallow nested cascade
-// diagnostics. Only the outermost qualifying ERROR contributes a
-// range; any narrower ERRORs nested inside fall under it.
-func computeMisorderedSwitchSuppressionRanges(nodes []*ts.Node, src string) []byteRange {
-	var ranges []byteRange
-	for _, n := range nodes {
-		if !n.IsError() {
-			continue
-		}
-		if !errorIsTopLevel(n) {
-			continue
-		}
-		body := nodeSrc(n, src)
-		if !containsMisorderedSwitch(body) {
-			continue
-		}
-		ranges = append(ranges, byteRange{n.StartByte(), n.EndByte()})
+type syntaxErrorCandidate struct {
+	node       *ts.Node
+	msg        string
+	code       rl.Error
+	suggestion *string
+}
+
+// isGeneric reports whether the candidate is the catch-all "Invalid syntax"
+// that GenerateErrorMessage falls back to when it recognizes nothing.
+func (s syntaxErrorCandidate) isGeneric() bool {
+	return s.code == rl.ErrInvalidSyntax && s.msg == "Invalid syntax" && s.suggestion == nil
+}
+
+// collapseNestedSyntaxErrors keeps one diagnostic per typo. Tree-sitter often
+// nests further invalid nodes inside the ERROR it opened for a single mistake -
+// `bad syntax here!!!` gives an ERROR over the whole line with another around
+// `!!!` - and each would otherwise report. Within one nest, the outermost
+// specific diagnostic wins and everything inside it is dropped. When the
+// outermost is only the generic "Invalid syntax", it gives way to the specific
+// diagnostics nested in it, which say more about the same text. Invalid nodes
+// in separate subtrees share no ERROR ancestor and each still report.
+func collapseNestedSyntaxErrors(candidates []syntaxErrorCandidate) []syntaxErrorCandidate {
+	byID := make(map[uintptr]syntaxErrorCandidate, len(candidates))
+	for _, cand := range candidates {
+		byID[cand.node.Id()] = cand
 	}
-	return ranges
-}
-
-// isSuppressedByMisorderedSwitch reports whether `node` lies
-// strictly inside any of the misordered-switch suppression ranges -
-// meaning its diagnostic would be cascade noise.
-func isSuppressedByMisorderedSwitch(node *ts.Node, ranges []byteRange) bool {
-	start, end := node.StartByte(), node.EndByte()
-	for _, r := range ranges {
-		if start == r.start && end == r.end {
-			continue // the outermost itself - keep, that's the canonical diagnostic
+	// inside reports whether node has an invalid ancestor matching pred.
+	inside := func(node *ts.Node, pred func(syntaxErrorCandidate) bool) bool {
+		for p := node.Parent(); p != nil; p = p.Parent() {
+			if anc, ok := byID[p.Id()]; ok && pred(anc) {
+				return true
+			}
 		}
-		if start >= r.start && end <= r.end {
-			return true
+		return false
+	}
+	anything := func(syntaxErrorCandidate) bool { return true }
+	specific := func(s syntaxErrorCandidate) bool { return !s.isGeneric() }
+
+	hasSpecificDescendant := make(map[uintptr]bool)
+	for _, cand := range candidates {
+		if cand.isGeneric() {
+			continue
+		}
+		for p := cand.node.Parent(); p != nil; p = p.Parent() {
+			hasSpecificDescendant[p.Id()] = true
 		}
 	}
-	return false
-}
 
-type byteRange struct {
-	start, end uint
-}
-
-func errorIsTopLevel(n *ts.Node) bool {
-	p := n.Parent()
-	return p != nil && p.Kind() == "source_file"
+	var kept []syntaxErrorCandidate
+	for _, cand := range candidates {
+		if inside(cand.node, specific) {
+			continue
+		}
+		if cand.isGeneric() && (inside(cand.node, anything) || hasSpecificDescendant[cand.node.Id()]) {
+			continue
+		}
+		kept = append(kept, cand)
+	}
+	return kept
 }
 
 func nodeSrc(n *ts.Node, src string) string {

@@ -55,30 +55,6 @@ error[RAD10009]: Unexpected 'this is not rad!!!'
   |
   = info: rad docs RAD10009
 
-error[RAD10009]: Unexpected 'is'
-  --> <repl>:1:6
-  |
-1 | this is not rad!!!
-  |      ^^
-  |
-  = info: rad docs RAD10009
-
-error[RAD10001]: Expected 'in'
-  --> <repl>:1:12
-  |
-1 | this is not rad!!!
-  |            ^
-  |
-  = info: rad docs RAD10001
-
-error[RAD10009]: Unexpected '!!!'
-  --> <repl>:1:16
-  |
-1 | this is not rad!!!
-  |                ^^^
-  |
-  = info: rad docs RAD10009
-
 ### TITLE ###
 ErrorsInsideBlocksRecoverToo
 ### DESCRIPTION ###
