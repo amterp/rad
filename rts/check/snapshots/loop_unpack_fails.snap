@@ -211,3 +211,45 @@ for x, y in []:
 
 # Diagnostics
   (none)
+
+### TITLE ###
+ZipTupleRowsAssignableToTypedListOfLists
+### INPUT ###
+fn count_rows(rs: int[][]) -> int:
+    return len(rs)
+
+a = [1, 2]
+b = [3, 4]
+rows: int[][] = zip(a, b)
+n = count_rows(zip(a, b))
+print(len(rows), n)
+### CHECK ###
+# Identifier types
+  len @ 2:12 -> dynamic
+  rs @ 2:16 -> int[][]
+  a @ 4:1 -> <no-type>
+  b @ 5:1 -> <no-type>
+  rows @ 6:1 -> <no-type>
+  zip @ 6:17 -> dynamic
+  a @ 6:21 -> int[]
+  b @ 6:24 -> int[]
+  n @ 7:1 -> <no-type>
+  count_rows @ 7:5 -> fn(int[][]) -> int
+  zip @ 7:16 -> dynamic
+  a @ 7:20 -> int[]
+  b @ 7:23 -> int[]
+  print @ 8:1 -> dynamic
+  len @ 8:7 -> dynamic
+  rows @ 8:11 -> [int, int][]
+  n @ 8:18 -> int
+
+# Symbol types
+  a (local): int[]
+  b (local): int[]
+  count_rows (fn): fn(int[][]) -> int
+  n (local): int
+  rows (local): int[][]
+  rs (param): int[][]
+
+# Diagnostics
+  (none)
