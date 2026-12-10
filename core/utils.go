@@ -88,6 +88,11 @@ func TypeAsString(val interface{}) string {
 		return "int"
 	case float64:
 		return "float"
+	case json.Number:
+		if num, ok := jsonNumberToNative(coerced); ok {
+			return TypeAsString(num)
+		}
+		return "float"
 	case RadString, string:
 		return rl.T_STR
 	case bool:
@@ -110,6 +115,21 @@ func TypeAsString(val interface{}) string {
 	}
 }
 
+// jsonNumberToNative turns a number decoded with UseNumber into an int64 when it is
+// a whole number that fits, else a float64. Going through float64 first would round
+// ints above 2^53. Returns false only for text that isn't a number at all.
+func jsonNumberToNative(n json.Number) (interface{}, bool) {
+	if !strings.ContainsAny(string(n), ".eE") {
+		if iVal, err := n.Int64(); err == nil {
+			return iVal, true
+		}
+	}
+	if fVal, err := n.Float64(); err == nil {
+		return fVal, true
+	}
+	return nil, false
+}
+
 // Convert a json interface{} into native Rad types
 func TryConvertJsonToNativeTypes(i *Interpreter, node rl.Node, maybeJsonStr string) (RadValue, error) {
 	var m interface{}
@@ -130,18 +150,10 @@ func ConvertToNativeTypes(i *Interpreter, node rl.Node, val interface{}) RadValu
 	case RadString, string, int64, float64, bool:
 		return newRadValue(i, node, coerced)
 	case json.Number:
-		s := string(coerced)
-		if !strings.Contains(s, ".") {
-			// try parsing as int64 (for better precision preservation)
-			if iVal, err := coerced.Int64(); err == nil {
-				return newRadValue(i, node, iVal)
-			}
+		if num, ok := jsonNumberToNative(coerced); ok {
+			return newRadValue(i, node, num)
 		}
-		// fallback: treat as float64
-		if fVal, err := coerced.Float64(); err == nil {
-			return newRadValue(i, node, fVal)
-		}
-		i.emitErrorf(rl.ErrParseFloatFailed, node, "Invalid number: %v", s)
+		i.emitErrorf(rl.ErrParseFloatFailed, node, "Invalid number: %v", string(coerced))
 		panic("UNREACHABLE")
 	case []interface{}:
 		list := NewRadList()
