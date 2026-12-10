@@ -1,0 +1,45 @@
+### TITLE ###
+ConcatenatingASliceLeavesTheOriginalIntact
+### INPUT ###
+a = ["a", "b", "c", "d", "e"]
+b = a[:2] + ["X", "Y"]
+print(a)
+print(b)
+### STDOUT ###
+[ "a", "b", "c", "d", "e" ]
+[ "a", "b", "X", "Y" ]
+
+### TITLE ###
+SplicingABlockIntoLinesLeavesLinesIntact
+### INPUT ###
+lines = ["1", "2", "3", "4", "5"]
+block = ["x", "y", "z"]
+spliced = lines[:1] + block + lines[3:]
+print(lines)
+print(spliced)
+### STDOUT ###
+[ "1", "2", "3", "4", "5" ]
+[ "1", "x", "y", "z", "4", "5" ]
+
+### TITLE ###
+AssigningIntoASliceLeavesTheOriginalIntact
+### INPUT ###
+a = [1, 2, 3]
+b = a[:2]
+b[0] = 99
+print(a)
+print(b)
+### STDOUT ###
+[ 1, 2, 3 ]
+[ 99, 2 ]
+
+### TITLE ###
+TwoConcatenationsOfOneSliceAreIndependent
+### INPUT ###
+a = [1, 2, 3, 4]
+pair = [a[:2] + [8], a[:2] + [9]]
+print(a)
+print(pair)
+### STDOUT ###
+[ 1, 2, 3, 4 ]
+[ [ 1, 2, 8 ], [ 1, 2, 9 ] ]

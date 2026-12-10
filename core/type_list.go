@@ -67,7 +67,9 @@ func (l *RadList) Contains(val RadValue) bool {
 
 func (l *RadList) JoinWith(other *RadList) RadValue {
 	newList := NewRadList()
-	newList.Values = append(l.Values, other.Values...)
+	newList.Values = make([]RadValue, 0, len(l.Values)+len(other.Values))
+	newList.Values = append(newList.Values, l.Values...)
+	newList.Values = append(newList.Values, other.Values...)
 	return newRadValue(nil, nil, newList)
 }
 

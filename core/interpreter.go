@@ -1380,7 +1380,8 @@ func (i *Interpreter) evalSlice(contextNode rl.Node, seg rl.PathSegment, val Rad
 		length := coerced.Len()
 		start, end := i.resolveSliceBounds(seg, length)
 		sliced := NewRadList()
-		sliced.Values = coerced.Values[start:end]
+		sliced.Values = make([]RadValue, end-start)
+		copy(sliced.Values, coerced.Values[start:end])
 		return newRadValues(i, contextNode, sliced)
 	default:
 		i.emitErrorf(rl.ErrTypeMismatch, contextNode, "Cannot slice a %s", TypeAsString(val))
