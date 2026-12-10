@@ -129,6 +129,7 @@ const (
 	FUNC_LOAD_STASH_FILE    = "load_stash_file"
 	FUNC_WRITE_STASH_FILE   = "write_stash_file"
 	FUNC_GET_ENV            = "get_env"
+	FUNC_URL_ENCODE         = "url_encode"
 	FUNC_GET_PID            = "get_pid"
 	FUNC_HASH               = "hash"
 	FUNC_ENCODE_BASE64      = "encode_base64"
@@ -1603,6 +1604,12 @@ func init() {
 
 				encoded := encoder.EncodeToString([]byte(content))
 				return f.Return(newRadValueStr(encoded))
+			},
+		},
+		{
+			Name: FUNC_URL_ENCODE,
+			Execute: func(f FuncInvocation) RadValue {
+				return f.Return(newRadValueStr(safeQueryEscape(f.GetStr("_s").Plain())))
 			},
 		},
 		{

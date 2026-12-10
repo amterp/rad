@@ -518,6 +518,7 @@
     "underline",
     "unique",
     "upper",
+    "url_encode",
     "uuid_v4",
     "uuid_v7",
     "values",
