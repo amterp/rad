@@ -673,7 +673,7 @@ Relational constraints:
 - `a excludes b`
 - `a mutually excludes b`
 
-Constraint names use an arg's script name (`from_` for `from_ "from" str?`); the external name is also accepted. In a `command` block they may name the command's args, enclosing commands' args, and top-level args. A name that matches no arg is a check error (RAD40032).
+Constraint names use an arg's script name (`from_` for `from_ "from" str?`); the external name is also accepted. In a `command` block, the right-hand side may also name args of enclosing commands or the top-level `args:` block (the left-hand side must be an arg declared on that command). A name that matches no arg is a check error (RAD40032).
 
 A default must satisfy its own arg's `enum`, `regex`, `range` and `len` constraints; `rad check` reports one that doesn't (RAD40027).
 
