@@ -2835,13 +2835,28 @@ version = "1.2.3"
 print(replace(version, ".", "-"))   // -> "1-2-3", no escaping needed
 ```
 
+##### Doubled Backslashes
+
+Old scripts often split output on `'\\n'`. Under the regex default that matched a
+newline. Read literally, it is a backslash followed by an `n`, which real output
+never contains, so every line comes back as one element:
+
+```rad
+out = "a\nb\nc"
+print(split(out, '\\n'))   // -> ["a\nb\nc"], one element
+print(split(out, "\n"))    // -> ["a", "b", "c"]
+```
+
+Write the escape with a single backslash. The same applies to `\\t` and `\\r\\n`.
+
 #### Ignore It When
 
 The heuristic looks for constructs that rarely appear in literal text: `\d`,
 `\s`, a bracketed class, a group, a quantifier, alternation with branches on both
-sides, or a leading `^` / trailing `$`. Real text does sometimes contain those -
-`"C++"` and `"a|b"` are perfectly good literal separators. The warning is advice,
-not a verdict.
+sides, a leading `^` / trailing `$`, or a pattern made only of doubled-backslash
+escapes like `'\\n'`. Real text does sometimes contain those - `"C++"` and
+`"a|b"` are perfectly good literal separators. The warning is advice, not a
+verdict.
 
 See `rad docs migrations/v0.12` for the full picture, and
 `rad check --from-logs all` to sweep every script you've run recently.

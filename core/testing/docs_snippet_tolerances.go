@@ -205,6 +205,10 @@ var docSnippetTolerances = map[string]Tolerance{
 		ExpectedCodes: []string{"RAD40016"},
 		Reason:        "demo: the silent-wrong-answer a v0.11 script gets after the literal-default flip.",
 	},
+	"core/error_docs/40016.md#6d67b289": {
+		ExpectedCodes: []string{"RAD40016"},
+		Reason:        "demo: the doubled-backslash '\\\\n' a v0.11 script split on; the wrong half has to warn.",
+	},
 	"core/error_docs/40009.md#ad4b7b09": {
 		ExpectedCodes: []string{"RAD40009"},
 		Reason:        "demo: duplicate parameter name in a fn signature.",

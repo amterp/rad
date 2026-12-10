@@ -1,0 +1,73 @@
+### TITLE ###
+DoubledBackslashControlEscapes
+### DESCRIPTION ###
+'\\n' holds a backslash and an 'n'. Under the old regex default it split on
+newlines; read literally it matches nothing in ordinary output, so every line
+collapses into one element. The message quotes the source as written, since
+echoing back `\n` would look like the newline the author meant.
+### INPUT ###
+text = "a\nb"
+lines = split(text, '\\n')
+crlf = text.split("\\r\\n")
+cols = replace(text, "\\t", ",")
+### CHECK ###
+# Identifier types
+  text @ 1:1 -> <no-type>
+  lines @ 2:1 -> <no-type>
+  split @ 2:9 -> dynamic
+  text @ 2:15 -> str
+  crlf @ 3:1 -> <no-type>
+  text @ 3:8 -> str
+  split @ 3:13 -> dynamic
+  cols @ 4:1 -> <no-type>
+  replace @ 4:8 -> dynamic
+  text @ 4:16 -> str
+
+# Symbol types
+  cols (local): str
+  crlf (local): str[]
+  lines (local): str[]
+  text (local): str
+
+# Diagnostics
+  [warn] RAD40016 @ 2:21 - '\\n' is a backslash and a letter, not a newline, and split() matches it literally
+    help: Use a single backslash ('\n') for a real newline, or pass regex=true - otherwise it silently matches nothing. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40016 @ 3:19 - "\\r\\n" is backslashes and letters, not control characters, and split() matches it literally
+    help: Use single backslashes ('\r\n') for the real characters, or pass regex=true - otherwise it silently matches nothing. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40016 @ 4:22 - "\\t" is a backslash and a letter, not a tab, and replace() matches it literally
+    help: Use a single backslash ('\t') for a real tab, or pass regex=true - otherwise it silently matches nothing. See https://amterp.dev/rad/migrations/v0.12/
+
+### TITLE ###
+RealControlCharactersAndPathsStayQuiet
+### DESCRIPTION ###
+A real newline is what the warning steers toward, so it must not fire. Windows
+paths contain \n and \t pairs next to other text and are ordinary literals.
+### INPUT ###
+text = "a\nb"
+lines = split(text, "\n")
+p = "C:\\temp\\new"
+q = replace(p, "C:\\temp", "D:\\temp")
+r = split(p, "C:\\new")
+### CHECK ###
+# Identifier types
+  text @ 1:1 -> <no-type>
+  lines @ 2:1 -> <no-type>
+  split @ 2:9 -> dynamic
+  text @ 2:15 -> str
+  p @ 3:1 -> <no-type>
+  q @ 4:1 -> <no-type>
+  replace @ 4:5 -> dynamic
+  p @ 4:13 -> str
+  r @ 5:1 -> <no-type>
+  split @ 5:5 -> dynamic
+  p @ 5:11 -> str
+
+# Symbol types
+  lines (local): str[]
+  p (local): str
+  q (local): str
+  r (local): str[]
+  text (local): str
+
+# Diagnostics
+  (none)
