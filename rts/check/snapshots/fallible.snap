@@ -193,3 +193,179 @@ print(x + 1)
 # Diagnostics
   [warn] RAD30011 @ 4:5 - This call can fail; the error isn't handled and would halt the script
     help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`
+
+### TITLE ###
+ProvablySafeBuiltinCallsStayQuietUnderStrict
+### DESCRIPTION ###
+clamp() fails only when min > max, round() only on negative decimals,
+truncate() only on a length too short for its ellipsis, and min()/max()
+only with nothing to compare. When literal arguments or scalar number
+types rule those out, the unhandled-fallible warning is noise. Named
+arguments, UFCS and negative literals all count. c1 also pins that the
+all-int clamp still types as int.
+### INPUT ###
+x = 5
+f = 2.5
+s = "hello world"
+a = 3
+b = 4
+c1 = clamp(1, 0, 5)
+c2 = clamp(0.4, 0.0, 1.0)
+c3 = clamp(x, -1, 1)
+c4 = x.clamp(0, 10)
+c5 = clamp(val=x, min=0, max=1)
+c6 = clamp(x, max=1, min=0)
+r1 = round(f)
+r2 = round(f, 2)
+t1 = truncate(s, 10)
+m1 = min(a, b)
+m2 = max(1, 2.5)
+m3 = a.max(b)
+### ARGS ###
+--strict
+### CHECK ###
+# Identifier types
+  x @ 1:1 -> <no-type>
+  f @ 2:1 -> <no-type>
+  s @ 3:1 -> <no-type>
+  a @ 4:1 -> <no-type>
+  b @ 5:1 -> <no-type>
+  c1 @ 6:1 -> <no-type>
+  clamp @ 6:6 -> dynamic
+  c2 @ 7:1 -> <no-type>
+  clamp @ 7:6 -> dynamic
+  c3 @ 8:1 -> <no-type>
+  clamp @ 8:6 -> dynamic
+  x @ 8:12 -> int
+  c4 @ 9:1 -> <no-type>
+  x @ 9:6 -> int
+  clamp @ 9:8 -> dynamic
+  c5 @ 10:1 -> <no-type>
+  clamp @ 10:6 -> dynamic
+  x @ 10:16 -> int
+  c6 @ 11:1 -> <no-type>
+  clamp @ 11:6 -> dynamic
+  x @ 11:12 -> int
+  r1 @ 12:1 -> <no-type>
+  round @ 12:6 -> dynamic
+  f @ 12:12 -> float
+  r2 @ 13:1 -> <no-type>
+  round @ 13:6 -> dynamic
+  f @ 13:12 -> float
+  t1 @ 14:1 -> <no-type>
+  truncate @ 14:6 -> dynamic
+  s @ 14:15 -> str
+  m1 @ 15:1 -> <no-type>
+  min @ 15:6 -> dynamic
+  a @ 15:10 -> int
+  b @ 15:13 -> int
+  m2 @ 16:1 -> <no-type>
+  max @ 16:6 -> dynamic
+  m3 @ 17:1 -> <no-type>
+  a @ 17:6 -> int
+  max @ 17:8 -> dynamic
+  b @ 17:12 -> int
+
+# Symbol types
+  a (local): int
+  b (local): int
+  c1 (local): int
+  c2 (local): int|float
+  c3 (local): int
+  c4 (local): int
+  c5 (local): int|float
+  c6 (local): int
+  f (local): float
+  m1 (local): int
+  m2 (local): int|float
+  m3 (local): int
+  r1 (local): int|float
+  r2 (local): int|float
+  s (local): str
+  t1 (local): str
+  x (local): int
+
+# Diagnostics
+  (none)
+
+### TITLE ###
+UnprovenBuiltinCallsStillWarnUnderStrict
+### DESCRIPTION ###
+The counterparts: inverted or non-literal clamp bounds, negative or
+variable round decimals, a truncate length that can fail, and min()
+over a list that may be empty all keep the warning.
+### INPUT ###
+x = 5
+f = 2.5
+s = "hello world"
+lo = 0
+hi = 10
+n = 2
+xs = [1, 2, 3]
+c1 = clamp(x, 1.0, 0.0)
+c2 = clamp(x, lo, hi)
+r1 = round(f, -1)
+r2 = round(f, n)
+t1 = truncate(s, 2)
+m1 = min(xs)
+### ARGS ###
+--strict
+### CHECK ###
+# Identifier types
+  x @ 1:1 -> <no-type>
+  f @ 2:1 -> <no-type>
+  s @ 3:1 -> <no-type>
+  lo @ 4:1 -> <no-type>
+  hi @ 5:1 -> <no-type>
+  n @ 6:1 -> <no-type>
+  xs @ 7:1 -> <no-type>
+  c1 @ 8:1 -> <no-type>
+  clamp @ 8:6 -> dynamic
+  x @ 8:12 -> int
+  c2 @ 9:1 -> <no-type>
+  clamp @ 9:6 -> dynamic
+  x @ 9:12 -> int
+  lo @ 9:15 -> int
+  hi @ 9:19 -> int
+  r1 @ 10:1 -> <no-type>
+  round @ 10:6 -> dynamic
+  f @ 10:12 -> float
+  r2 @ 11:1 -> <no-type>
+  round @ 11:6 -> dynamic
+  f @ 11:12 -> float
+  n @ 11:15 -> int
+  t1 @ 12:1 -> <no-type>
+  truncate @ 12:6 -> dynamic
+  s @ 12:15 -> str
+  m1 @ 13:1 -> <no-type>
+  min @ 13:6 -> dynamic
+  xs @ 13:10 -> int[]
+
+# Symbol types
+  c1 (local): int|float
+  c2 (local): int
+  f (local): float
+  hi (local): int
+  lo (local): int
+  m1 (local): int|float
+  n (local): int
+  r1 (local): int|float
+  r2 (local): int|float
+  s (local): str
+  t1 (local): str
+  x (local): int
+  xs (local): int[]
+
+# Diagnostics
+  [warn] RAD30011 @ 8:6 - This call can fail; the error isn't handled and would halt the script
+    help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`
+  [warn] RAD30011 @ 9:6 - This call can fail; the error isn't handled and would halt the script
+    help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`
+  [warn] RAD30011 @ 10:6 - This call can fail; the error isn't handled and would halt the script
+    help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`
+  [warn] RAD30011 @ 11:6 - This call can fail; the error isn't handled and would halt the script
+    help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`
+  [warn] RAD30011 @ 12:6 - This call can fail; the error isn't handled and would halt the script
+    help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`
+  [warn] RAD30011 @ 13:6 - This call can fail; the error isn't handled and would halt the script
+    help: Handle it with `catch` or `??`, e.g. `x = <call> catch <fallback>`

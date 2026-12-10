@@ -2875,7 +2875,7 @@ func (tc *typeChecker) synthCall(call *rl.Call, recv *callReceiver) rl.TypingT {
 
 	if typing.ReturnT != nil {
 		ret := tc.refineBuiltinReturn(call, typing, recv, *typing.ReturnT)
-		return tc.record(call, tc.maybeStripFallible(call, ret))
+		return tc.record(call, tc.maybeStripFallible(call, typing, recv, ret))
 	}
 	return tc.record(call, rl.NewDynamicType())
 }
@@ -3261,7 +3261,12 @@ func collapseNumericToInt(t rl.TypingT) rl.TypingT {
 // call's static result, leaving the success type. When the call isn't
 // guarded by `??`/`catch`, we also nudge the user to handle the
 // failure they've left implicit (it would otherwise halt the script).
-func (tc *typeChecker) maybeStripFallible(call *rl.Call, ret rl.TypingT) rl.TypingT {
+func (tc *typeChecker) maybeStripFallible(
+	call *rl.Call,
+	typing *rl.TypingFnT,
+	recv *callReceiver,
+	ret rl.TypingT,
+) rl.TypingT {
 	if tc.isErrorBuiltinCall(call) {
 		// error() is the one call that returns its error as a value;
 		// stripping it would collapse the result to Never.
@@ -3271,10 +3276,116 @@ func (tc *typeChecker) maybeStripFallible(call *rl.Call, ret rl.TypingT) rl.Typi
 	if stripped == nil {
 		return ret // no error arm: not a fallible call
 	}
-	if !tc.guardedCalls[call] {
+	if !tc.guardedCalls[call] && !tc.builtinCannotFail(call, typing, recv) {
 		tc.emitUnhandledFallible(call)
 	}
 	return stripped
+}
+
+// builtinCannotFail reports whether this particular call of a fallible builtin
+// is statically certain to succeed, so the unhandled-fallible hint would be
+// noise. Each rule mirrors the only error the builtin's runtime body
+// (core/funcs.go) can return, and holds only when the arguments rule it out
+// at parse time - literal bounds, or argument types that admit no failing
+// input. Anything less certain keeps the hint.
+func (tc *typeChecker) builtinCannotFail(call *rl.Call, typing *rl.TypingFnT, recv *callReceiver) bool {
+	ident, ok := call.Func.(*rl.Identifier)
+	if !ok {
+		return false
+	}
+	sym, ok := tc.resolved.Uses[ident]
+	if !ok || sym == nil || sym.Kind != SymBuiltin {
+		return false
+	}
+	switch ident.Name {
+	case "clamp":
+		// Fails only when min > max.
+		lo, okLo := numericLiteralValue(callArgNode(call, typing, recv, "min"))
+		hi, okHi := numericLiteralValue(callArgNode(call, typing, recv, "max"))
+		return okLo && okHi && lo <= hi
+	case "round":
+		// Fails only on negative decimals; the default is 0.
+		decimals, ok := numericLiteralValue(callArgNode(call, typing, recv, "_decimals"))
+		return ok && decimals >= 0
+	case "truncate":
+		// Fails when the length can't fit the ellipsis: below 1 on a UTF-8
+		// terminal ("…"), below 3 otherwise ("...").
+		length, ok := numericLiteralValue(callArgNode(call, typing, recv, "_len"))
+		return ok && length >= 3
+	case "min", "max":
+		// Fail only when there's nothing to compare: no arguments, or an
+		// empty list among them. Scalar numbers rule out both.
+		args := tc.positionalArgTypes(call)
+		if recv != nil {
+			args = append([]rl.TypingT{recv.Type}, args...)
+		}
+		if len(args) == 0 {
+			return false
+		}
+		for _, t := range args {
+			if t == nil || !isNumeric(t) {
+				return false
+			}
+		}
+		return true
+	}
+	return false
+}
+
+// callArgNode returns the expression bound to the named parameter of a call:
+// a named argument if one was passed, else the positional argument in the
+// parameter's slot, else the parameter's declared default. For a UFCS call the
+// receiver fills the first parameter, so written arguments start one slot later.
+func callArgNode(call *rl.Call, typing *rl.TypingFnT, recv *callReceiver, param string) rl.Node {
+	for _, na := range call.NamedArgs {
+		if na.Name == param {
+			return na.Value
+		}
+	}
+	if typing == nil {
+		return nil
+	}
+	for i, p := range typing.Params {
+		if p.Name != param {
+			continue
+		}
+		if p.IsVariadic || p.NamedOnly {
+			return nil
+		}
+		pos := i
+		if recv != nil {
+			if i == 0 {
+				return recv.Node
+			}
+			pos = i - 1
+		}
+		if pos < len(call.Args) {
+			return call.Args[pos]
+		}
+		if p.DefaultAST != nil {
+			return p.DefaultAST.Node
+		}
+		return nil
+	}
+	return nil
+}
+
+// numericLiteralValue returns the value of an int or float literal, optionally
+// negated (`-1` parses as unary minus over 1).
+func numericLiteralValue(n rl.Node) (float64, bool) {
+	switch v := n.(type) {
+	case *rl.LitInt:
+		return float64(v.Value), true
+	case *rl.LitFloat:
+		return v.Value, true
+	case *rl.OpUnary:
+		if v.Op != rl.OpNeg {
+			return 0, false
+		}
+		val, ok := numericLiteralValue(v.Operand)
+		return -val, ok
+	}
+	return 0, false
 }
 
 // isErrorBuiltinCall reports whether call is a direct invocation of the
