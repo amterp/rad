@@ -198,12 +198,12 @@ built-in:
 the runtime function registry to `rts/embedded/functions.txt` for the checker's
 did-you-mean suggestions. `make generate` handles it.
 
-Code snippets in the user docs are run through `rad check` by tests
-(`core/testing/docs_snippets_test.go`), so docs edits can fail the suite. They
-are checked, never executed - a snippet may shell out or hit the network
-without CI doing either. A snippet that is *meant* to be invalid (error docs
-are full of them) needs an entry in `core/testing/docs_snippet_tolerances.go`
-naming the codes it may emit.
+Code snippets in the user docs and in the agent skill (`extras/skill/`) are run
+through `rad check` by tests (`core/testing/docs_snippets_test.go`), so docs
+edits can fail the suite. They are checked, never executed - a snippet may shell
+out or hit the network without CI doing either. A snippet that is *meant* to be
+invalid (error docs are full of them) needs an entry in
+`core/testing/docs_snippet_tolerances.go` naming the codes it may emit.
 
 ### Error codes
 
