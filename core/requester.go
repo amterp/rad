@@ -279,6 +279,35 @@ func (r *Requester) request(req *http.Request, insecureOverride bool, quiet bool
 	return NewResponseDef(&resp.StatusCode, &headers, &bodyStr, nil, durationSeconds)
 }
 
+// appendQueryParams adds params to rawUrl's query string, after any query it
+// already has and before any fragment. Keys and values are encoded here, so a
+// value containing & or = stays one parameter; sanitizeUrlString later decodes
+// and re-encodes each pair to the same text.
+func appendQueryParams(rawUrl string, params [][2]string) string {
+	if len(params) == 0 {
+		return rawUrl
+	}
+	base, fragment, hasFragment := strings.Cut(rawUrl, "#")
+
+	pairs := make([]string, len(params))
+	for i, p := range params {
+		pairs[i] = safeQueryEscape(p[0]) + "=" + safeQueryEscape(p[1])
+	}
+
+	sep := "&"
+	if !strings.Contains(base, "?") {
+		sep = "?"
+	} else if strings.HasSuffix(base, "?") || strings.HasSuffix(base, "&") {
+		sep = ""
+	}
+
+	result := base + sep + strings.Join(pairs, "&")
+	if hasFragment {
+		result += "#" + fragment
+	}
+	return result
+}
+
 // safeQueryEscape encodes for query components using %20 for spaces.
 // This eliminates ambiguity: literal '+' becomes %2B, space becomes %20.
 func safeQueryEscape(s string) string {
