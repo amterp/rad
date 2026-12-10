@@ -3,7 +3,7 @@
   "alias": "infinite-recursion",
   "alias_explicit": false,
   "area": "core",
-  "column": "backlog-lo",
+  "column": "done",
   "created_at_millis": 1796872851010,
   "creator": "Alexander Terp",
   "description": "Re-verified 2026-12-09 (rad v0.12.1): no call-depth guard exists in `core/`; unbounded self-recursion crashes with a raw Go `fatal error: stack overflow` (exit 2) instead of a clean Rad error.\n\nAdd a call-depth counter in the interpreter and emit a clean Rad error past a limit.",
@@ -13,14 +13,15 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "b2h",
+  "position": "Zk",
   "related": [
     "a_3EdgNxpmv"
   ],
   "title": "Infinite recursion has no depth limit - hits Go stack overflow crash",
   "type": "bug",
-  "updated_at_millis": 1796873748006,
+  "updated_at_millis": 1796880605916,
   "history": [
-    {"field":"column","value":"backlog-lo","at":1796872851010}
+    {"field":"column","value":"backlog-lo","at":1796872851010},
+    {"field":"column","value":"done","at":1796880605916}
   ]
 }

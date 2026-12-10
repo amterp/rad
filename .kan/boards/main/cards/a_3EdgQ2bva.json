@@ -3,7 +3,7 @@
   "alias": "zip-fill-null",
   "alias_explicit": false,
   "area": "core",
-  "column": "backlog-lo",
+  "column": "done",
   "created_at_millis": 1796872850573,
   "creator": "Alexander Terp",
   "description": "Re-verified 2026-12-09 (rad v0.12.1): `zip([1, 2, 3], [4, 5], fill=null)` returns `[ [ 1, 4 ], [ 2, 5 ] ]` instead of padding with `null`, while `fill=0`, `fill=false`, and `fill=\"\"` all pad to the longest list.\n\n**Root cause:** `core/funcs.go` defaults `fill` to `null` and checks `IsNull()` to decide truncate-vs-pad, conflating explicit `fill=null` with omitted `fill`. Track whether `fill` was explicitly passed instead.",
@@ -13,11 +13,12 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "b2e",
+  "position": "Zj",
   "title": "zip(fill=null) behaves same as no fill argument",
   "type": "bug",
-  "updated_at_millis": 1796873748181,
+  "updated_at_millis": 1796880606017,
   "history": [
-    {"field":"column","value":"backlog-lo","at":1796872850573}
+    {"field":"column","value":"backlog-lo","at":1796872850573},
+    {"field":"column","value":"done","at":1796880606017}
   ]
 }

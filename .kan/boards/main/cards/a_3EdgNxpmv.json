@@ -3,7 +3,7 @@
   "alias": "circular-data",
   "alias_explicit": false,
   "area": "core",
-  "column": "backlog-lo",
+  "column": "done",
   "created_at_millis": 1796872849273,
   "creator": "Alexander Terp",
   "description": "Re-verified 2026-12-09 (rad v0.12.1): no cycle guard exists in `core/` value printing or equality.\n\nCreating a circular map or list and printing or comparing it triggers a Go runtime `fatal error: stack overflow` instead of a clean Rad error:\n\n```rad\nm = {}\nm[\"self\"] = m\nprint(m)   // fatal error: stack overflow\n```\n\nAdd a depth guard or visited-set cycle detection in value printing and equality (`core/type_visitor.go`, `core/type_rad_value.go`).",
@@ -13,11 +13,12 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "b2Y",
+  "position": "Zl",
   "title": "Circular data structures cause stack overflow crash",
   "type": "bug",
-  "updated_at_millis": 1796873747832,
+  "updated_at_millis": 1796880605798,
   "history": [
-    {"field":"column","value":"backlog-lo","at":1796872849273}
+    {"field":"column","value":"backlog-lo","at":1796872849273},
+    {"field":"column","value":"done","at":1796880605798}
   ]
 }
