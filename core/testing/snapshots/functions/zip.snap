@@ -83,3 +83,25 @@ Zip empty lists
 print(zip([], [], []))
 ### STDOUT ###
 [ ]
+
+### TITLE ###
+Zip fills with null when fill is explicitly null
+### INPUT ###
+print(zip([1, 2, 3], [4, 5], fill=null))
+### STDOUT ###
+[ [ 1, 4 ], [ 2, 5 ], [ 3, null ] ]
+
+### TITLE ###
+Zip errors if strict and fill is explicitly null
+### INPUT ###
+print(zip([1, 2, 3], [4, 5], strict=true, fill=null))
+### STDERR ###
+error[RAD20014]: Cannot enable 'strict' with 'fill' specified
+  --> <script>:1:7
+  |
+1 | print(zip([1, 2, 3], [4, 5], strict=true, fill=null))
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = info: rad docs RAD20014
+### EXIT ###
+1
