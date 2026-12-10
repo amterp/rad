@@ -2885,12 +2885,21 @@ print(time.epoch.seconds)     // -> epoch at midnight local time
 time = parse_date("2026-03-22T14:30:00Z")
 print(time.hour)              // -> 14 (or local equivalent)
 
+time = parse_date("2026-05-04T23:35:52.000+0000")  // offset without a colon, as Jira writes it
+time = parse_date("2026-03-22 14:30")              // seconds are optional
+
+// A bare time of day means today
+time = parse_date("14:30")
+print(time.date)              // -> today's date
+
 // Custom format for non-standard date strings
 time = parse_date("22/03/2026", format="DD/MM/YYYY")
 print(time.date)              // -> "2026-03-22"
 
 time = parse_date("22.03.2026 14:30", format="DD.MM.YYYY HH:mm")
 print(time.hour, time.minute) // -> 14 30
+
+time = parse_date("22/03/2026 14:30 +0530", format="DD/MM/YYYY HH:mm ZZ")
 
 // Timezone conversion
 time = parse_date("2026-03-22T14:30:00Z", tz="America/Chicago")
@@ -2913,9 +2922,12 @@ time = parse_date("bad input") catch:
 
 - `YYYY-MM-DD` (e.g., `2026-03-22`)
 - `YYYY-MM-DDTHH:mm:ss` (e.g., `2026-03-22T14:30:00`)
-- `YYYY-MM-DDTHH:mm:ssZ` or with offset (e.g., `2026-03-22T14:30:00+05:00`)
+- `YYYY-MM-DDTHH:mm:ssZ` or with offset, with or without a colon (e.g., `2026-03-22T14:30:00+05:00`,
+  `2026-03-22T14:30:00+0500`)
 - `YYYY-MM-DD HH:mm:ss` (space-separated)
-- All of the above with optional fractional seconds (e.g., `.123456`)
+- All of the above with optional fractional seconds (e.g., `.123456`), or without seconds (e.g.,
+  `2026-03-22 14:30`)
+- `HH:mm` or `HH:mm:ss` alone (e.g., `14:30`), meaning that time today in the `tz` timezone
 
 **Format tokens** (for the `format` parameter):
 
@@ -2927,6 +2939,7 @@ time = parse_date("bad input") catch:
 | `HH`   | 2-digit hour, 24h    | `14`    |
 | `mm`   | 2-digit minute       | `30`    |
 | `ss`   | 2-digit second       | `00`    |
+| `ZZ`   | UTC offset without a colon, or `Z` | `+0530` |
 
 All other characters in the format string are treated as literal separators. Format strings should
 contain only tokens and separators - avoid embedding prose text, as tokens like `mm` and `ss` will be
