@@ -698,6 +698,8 @@ Relational constraints let you express logical relationships **between your scri
 
 You can optionally precede these with the `mutually` keyword to indicate that the constraint applies in both directions.
 
+Constraints name args by the name your script uses. For a renamed arg like `from_ "from" str?`, write `from_` (its flag name, `from`, also works). In a command block, a constraint can also name the args of enclosing commands and the top-level `args:` block. If a constraint names an arg that doesn't exist, `rad check` reports it before the script runs.
+
 #### Exclusion
 
 Use `excludes` to prevent arguments from being specified together. For example, consider a script that accepts either a file (`--file`) or a URL (`--url`), but not both:
