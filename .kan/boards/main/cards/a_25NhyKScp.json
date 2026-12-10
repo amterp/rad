@@ -10,6 +10,12 @@
       "body": "#153 batch 9 hit this again: a CLI fanning out over ~100 hosts could not use http_get at all because one dead host hangs the TCP connect for minutes, so its whole network layer became `$[\"curl\", \"-sS\", \"-m\", ...]` plus parse_json. The rad block's URL source was unusable for the same reason, so it wants a matching rad-block option. Suggested shape: `timeout: float?` in seconds, default unlimited.",
       "author": "Alexander Terp",
       "created_at_millis": 1792957706094
+    },
+    {
+      "id": "c_3EeBDtzhd",
+      "body": "API shape settled (2026-12-09): accept `int|float|str?` matching `sleep()` (numbers as seconds, strings like `\"500ms\"` / `\"1.5s\"`).",
+      "author": "Alexander Terp",
+      "created_at_millis": 1796874034650
     }
   ],
   "created_at_millis": 1786343579201,
@@ -27,7 +33,7 @@
   ],
   "title": "http: add timeout=",
   "type": "feature",
-  "updated_at_millis": 1796873751437,
+  "updated_at_millis": 1796874034650,
   "history": [
     {"field":"column","value":"p1","at":1786343579201}
   ]
