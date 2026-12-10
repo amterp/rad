@@ -2297,7 +2297,12 @@ func httpQueryParams(f FuncInvocation, query *RadMap) ([][2]string, *RadError) {
 	var params [][2]string
 	for _, key := range query.Keys() {
 		value, _ := query.Get(key)
-		keyStr := key.RequireStr(f.i, f.callNode).Plain()
+		keyStr, ok := queryValueString(key)
+		if !ok {
+			return nil, NewErrorStrf(
+				"Query key must be a str, int, float, or bool, got %s",
+				TypeAsString(key.Val)).SetCode(rl.ErrInvalidArgType).SetSpan(nodeSpanPtr(f.callNode))
+		}
 		values := []RadValue{value}
 		if list, ok := value.Val.(*RadList); ok {
 			values = list.Values

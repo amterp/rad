@@ -66,3 +66,8 @@ func Test_HttpQuery_RejectsNullValue(t *testing.T) {
 	setupAndRunCode(t, script, "--mock-response", ".*:./responses/id_name.json", "--color=never")
 	assertErrorContains(t, 1, "RAD30006", `Query value for key "a" must be a str, int, float, bool, or a list of them`)
 }
+
+func Test_HttpQuery_StringifiesScalarKeys(t *testing.T) {
+	url := runHttpGetCapturingUrl(t, `http_get("https://x.test/p", query={1: "a", 1.5: "b", true: "c"})`)
+	assert.Equal(t, "https://x.test/p?1=a&1.5=b&true=c", url)
+}
