@@ -837,8 +837,8 @@ x = round(3.14159, -2)  // Error: precision must be non-negative
 #### How to Fix
 
 Check that values are within the bounds the operation accepts. For example,
-`round` requires a non-negative precision, `to_json` a non-negative indent, and
-`range` a non-zero step.
+`round` requires a non-negative precision, `to_json` a non-negative indent,
+`range` a non-zero step, and the `http_*` functions a positive `timeout`.
 
 (An integer *literal* that doesn't fit in an int64 is a separate, compile-time
 error - see RAD40015.)
@@ -1407,7 +1407,8 @@ As a workaround, try restructuring the problematic code - sometimes a different 
 
 ### RAD20043: Failed to Parse Duration
 
-A string passed to `parse_duration` could not be interpreted as a valid duration.
+A string passed to `parse_duration`, or as the `timeout` of an `http_*` function, could not be
+interpreted as a valid duration.
 
 #### Example
 

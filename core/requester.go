@@ -12,6 +12,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/amterp/rad/rts/rl"
 )
@@ -41,6 +42,7 @@ type RequestDef struct {
 	Body     *string
 	Insecure bool
 	Quiet    bool
+	Timeout  time.Duration // zero means no timeout
 }
 
 func NewRequestDef(method, url string, headers map[string][]string, body *string) RequestDef {
@@ -169,6 +171,12 @@ func (r *Requester) SetCaptureCallback(cb func(HttpRequest)) {
 // if it fires (e.g. SIGINT), the in-flight request is aborted. Tests can pass
 // context.Background() if signal handling is not relevant.
 func (r *Requester) Request(ctx context.Context, def RequestDef) ResponseDef {
+	signalCtx := ctx
+	if def.Timeout > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, def.Timeout)
+		defer cancel()
+	}
 
 	sanitizedURL, err := sanitizeUrlString(def.Url)
 	if err != nil {
@@ -192,6 +200,10 @@ func (r *Requester) Request(ctx context.Context, def RequestDef) ResponseDef {
 	}
 
 	response := r.request(req, def.Insecure, def.Quiet)
+	if response.Error != nil && ctx.Err() == context.DeadlineExceeded && signalCtx.Err() == nil {
+		msg := fmt.Sprintf("Request timed out after %s", def.Timeout)
+		response.Error = &msg
+	}
 
 	if r.captureRequest != nil {
 		// Capture what was actually sent (with sanitized URL)
@@ -201,6 +213,7 @@ func (r *Requester) Request(ctx context.Context, def RequestDef) ResponseDef {
 			Headers:  def.Headers,
 			Body:     def.Body,
 			Insecure: def.Insecure,
+			Timeout:  def.Timeout,
 		}
 		r.captureRequest(HttpRequest{
 			RequestDef:  actualDef,
