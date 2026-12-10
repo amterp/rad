@@ -152,6 +152,8 @@ const (
 	ErrArgDefaultViolatesConstraint     Error = "40027"
 	ErrShellCmdWholeInterpolation       Error = "40028"
 	ErrMatchesAnchoredPartial           Error = "40029"
+	ErrLoopUnpackScalar                 Error = "40030"
+	ErrLoopUnpackArity                  Error = "40031"
 	ErrUndeclaredConstraintArg          Error = "40032"
 )
 

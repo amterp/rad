@@ -1022,6 +1022,7 @@ func (tc *typeChecker) walkForLoop(n *rl.ForLoop) {
 	iterType := tc.synth(n.Iter)
 
 	vars := tc.resolved.ForLoopVars[n]
+	tc.checkLoopUnpack(len(n.Vars), n.Iter, iterType)
 	switch {
 	case len(vars) == 1:
 		tc.bindLoopVar(vars[0], loopElementType(iterType))
@@ -2828,6 +2829,10 @@ func (tc *typeChecker) synth(n rl.Node) rl.TypingT {
 		return tc.synthLitMap(v)
 	case *rl.Lambda:
 		return tc.synthLambda(v)
+	case *rl.ListComp:
+		// The comprehension's own vars aren't typed yet; only its iterable
+		// is, so the unpack check sees the same shapes a for loop does.
+		tc.checkLoopUnpack(len(v.Vars), v.Iter, tc.synth(v.Iter))
 	}
 	for _, child := range n.Children() {
 		_ = tc.synth(child)
@@ -2948,6 +2953,8 @@ func (tc *typeChecker) refineBuiltinReturn(
 		return refineReadFile(call, typing, ret)
 	case "index_of":
 		return tc.refineIndexOf(call, recv, ret)
+	case "zip":
+		return refineZip(call, args, ret)
 	case "clamp", "min", "max", "abs":
 		// These select/transform among numeric inputs without changing
 		// int-ness, so all-int scalar args produce an int result. The
@@ -3088,6 +3095,44 @@ func refineMap(args []rl.TypingT, ret rl.TypingT) rl.TypingT {
 		return rl.NewAnyMapType()
 	}
 	return ret
+}
+
+// refineZip types `zip(a, b, ...)` as a list of fixed-length rows, one
+// position per list argument. The row length is what lets a loop that unpacks
+// more variables than there are lists be reported (RAD40031).
+//
+// With `fill` passed, a row position can hold the fill value as well as the
+// list's element, so positions are left dynamic rather than modeling fill;
+// the row length doesn't depend on it.
+func refineZip(call *rl.Call, args []rl.TypingT, ret rl.TypingT) rl.TypingT {
+	if len(args) == 0 {
+		return ret
+	}
+	filled := callHasNamedArg(call, "fill")
+	row := make([]rl.TypingT, len(args))
+	for i, a := range args {
+		switch lt := a.(type) {
+		case *rl.TypingListT:
+			row[i] = lt.Elem()
+		case *rl.TypingAnyListT:
+			row[i] = rl.NewDynamicType()
+		default:
+			return ret
+		}
+		if filled {
+			row[i] = rl.NewDynamicType()
+		}
+	}
+	out := []rl.TypingT{rl.NewListType(rl.NewTupleType(row...))}
+	for _, arm := range unionArms(ret) {
+		if isError(arm) {
+			out = append(out, arm)
+		}
+	}
+	if len(out) == 1 {
+		return out[0]
+	}
+	return rl.NewUnionType(out...)
 }
 
 // refineFilter types `filter`, which keeps a subset of its collection. Both

@@ -3676,6 +3676,83 @@ The hint stays quiet when the pattern ends in `$`, `\z`, `.*` or `.+`, when it
 uses the `(?m)` flag, and when `partial` is anything other than a literal
 `false`.
 
+### RAD40030: Loop Unpacks Plain Values
+
+A `for` loop names two or more variables, but each element it iterates is a
+single value, so there is nothing to unpack.
+
+```rad
+names = ["alice", "bob"]
+for i, name in names:   // Error: each element is one str
+    print(i, name)
+```
+
+With several loop variables, Rad unpacks each element as a list across them, as
+in `for name, age in [["alice", 30]]`. A string, number or map element can't be
+split that way, and the loop fails on its first iteration.
+
+#### How to Fix
+
+The example above is the index-first loop Rad used before v0.7. To get the index
+now, name the loop context with `with` and read `idx` from it:
+
+```rad
+names = ["alice", "bob"]
+for name in names with loop:
+    print(loop.idx, name)
+```
+
+If the elements are maps and you meant to read two fields, take one variable and
+index into it:
+
+```rad
+people = [{"name": "alice", "age": 30}]
+for person in people:
+    print(person.name, person.age)
+```
+
+#### See Also
+
+- `rad docs migrations/v0.7` - why index-first loops were replaced
+- `rad docs RAD40031` - the elements are lists, but too short
+
+### RAD40031: Loop Unpacks More Values Than Each Element Has
+
+A `for` loop names more variables than each element holds, so the loop fails on
+its first iteration.
+
+```rad
+names = ["alice", "bob"]
+ages = [30, 40]
+for name, age, city in zip(names, ages):   // Error: each row has 2 values
+    print(name, age, city)
+```
+
+Each element is unpacked across the loop variables in order, and it needs at
+least one value per variable. Extra values are fine; too few are not. `zip`
+returns one value per list it was given, and a list of list literals has a known
+length too.
+
+A map loop is a special case: it yields a key and a value, so it takes one or
+two variables, never three.
+
+#### How to Fix
+
+Unpack as many variables as each element holds:
+
+```rad
+names = ["alice", "bob"]
+ages = [30, 40]
+for name, age in zip(names, ages):
+    print(name, age)
+```
+
+or add the missing data to the rows, such as a third list to `zip`.
+
+#### See Also
+
+- `rad docs RAD40030` - the elements aren't lists at all
+
 ### RAD40032: Constraint Names an Undeclared Arg
 
 A `requires` or `excludes` constraint names an arg that the script never

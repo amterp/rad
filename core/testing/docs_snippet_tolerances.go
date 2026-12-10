@@ -221,6 +221,14 @@ var docSnippetTolerances = map[string]Tolerance{
 		ExpectedCodes: []string{"RAD40029"},
 		Reason:        "demo: the prefix search missing partial=true, the hint being documented.",
 	},
+	"core/error_docs/40030.md#686661d4": {
+		ExpectedCodes: []string{"RAD40030"},
+		Reason:        "demo: the pre-v0.7 index-first loop, the error being documented.",
+	},
+	"core/error_docs/40031.md#a97008e8": {
+		ExpectedCodes: []string{"RAD40031"},
+		Reason:        "demo: three loop variables over two-value zip rows, the error being documented.",
+	},
 	"core/error_docs/40009.md#ad4b7b09": {
 		ExpectedCodes: []string{"RAD40009"},
 		Reason:        "demo: duplicate parameter name in a fn signature.",
