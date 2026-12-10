@@ -2885,8 +2885,8 @@ string, so it is the wrong tool if you also need `{name}` to expand.
 #### Why This Is a Warning
 
 The rule is syntactic: it fires only when the interpolated expression is
-itself a literal. Interpolating a variable that happens to hold a constant
-is fine and stays quiet.
+itself a literal with no format spec. Interpolating a variable that happens to
+hold a constant is fine and stays quiet.
 
 ```rad
 digits = 4
@@ -2894,6 +2894,7 @@ name = "ana"
 print("{digits}")      // no warning
 print("{2 + 2}")       // no warning
 print("{name:<12}|")   // no warning - 12 is a format width, not the value
+print("{'Name':<12}|") // no warning - the format spec is the effect
 ```
 
 ### RAD40018: Misleading Shell Capture Name

@@ -358,6 +358,11 @@ func (c *RadCheckerImpl) addConstantInterpolationWarnings(d *[]Diagnostic) {
 			if seg.IsLiteral || !isConstantScalarLiteral(seg.Expr) {
 				continue
 			}
+			// A format spec is the effect: "{'Name':<10}" is how a padded
+			// table header gets written.
+			if seg.Format != nil {
+				continue
+			}
 			literal := safeSlice(c.src, seg.Expr.Span().StartByte, seg.Expr.Span().EndByte)
 			msg := "Interpolating the literal " + truncate(literal, 20) + " has no effect"
 			suggestion := "Write the value directly, or escape a literal brace as '\\{'."
