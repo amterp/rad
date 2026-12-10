@@ -1,16 +1,17 @@
 {
   "_v": 4,
-  "alias": "rad-check-misses-two",
+  "alias": "rad-check-rad40016",
   "alias_explicit": false,
   "area": "check",
   "column": "backlog-lo",
   "created_at_millis": 1792957703823,
   "creator": "Alexander Terp",
-  "description": "From #153, batch 12, item 2.\n\nTwo pre-v0.12 idioms change meaning silently under v0.12 and `rad check` says nothing about either.\n\n**A lone `_` capture now discards stdout.** Older scripts used `_` to drop the exit code and let output reach the terminal:\n\n```rad\n_ = $`echo visible-diff` catch:\n    pass\nprint(\"done\")\n```\n\nOn main, `visible-diff` never prints and the script exits 0. RAD40018 only looks at names that promise a stream, and `_` promises none. The migration guide mentions `_` only for the multi-slot silencing forms. A single `_` target always means \"discard stdout\" now, so it is worth a hint of its own.\n\n**An escaped `'\\\\n'` split pattern.** `split(stdout, '\\\\n')`, written when patterns were regexes, now splits on the two literal characters, so every row collapses into one (len 1 for two lines). RAD40016 does not treat an escaped-backslash-n pattern as regex-looking.\n\nWhere: the RAD40018 and RAD40016 checks in `rts/check/`.",
+  "description": "From #153, batch 12, item 2 (narrowed 2026-12-09).\n\n`split(stdout, '\\\\n')`, written when `split()` took regex patterns by default, now splits on the two literal characters `\\` and `n`, silently returning the whole string as a 1-element list. `RAD40016` in `rts/check/` does not currently treat an escaped-backslash-n (or `\\\\t`/`\\\\r`) pattern as regex-looking.\n\nAdd `\\\\n` (and matching escape-like regex patterns) to `RAD40016`.\n\n(The original card also suggested warning on a lone `_ = $`cmd`` capture; dropped because `guide/shell-commands.md` explicitly teaches `_ = $cmd` as the official idiom to swallow stdout.)",
   "effort": "s",
   "id": "a_2o8vZFGjn",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "ag",
   "related": [
@@ -19,9 +20,9 @@
   "source": [
     "friction-153"
   ],
-  "title": "rad check misses two v0.12 migration traps: a lone `_` capture and a `'\\\\n'` split pattern",
+  "title": "rad check: RAD40016 misses escaped '\\\\n' split pattern",
   "type": "enhancement",
-  "updated_at_millis": 1796873752262,
+  "updated_at_millis": 1796874805414,
   "history": [
     {"field":"column","value":"p2","at":1792957703823}
   ]
