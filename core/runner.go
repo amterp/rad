@@ -353,7 +353,7 @@ func (r *RadRunner) parseAndExecute(invocationType InvocationType) error {
 		pattern := split[0]
 		path := split[1]
 		RReq.AddMockedResponse(pattern, path)
-		RP.RadDebugf(fmt.Sprintf("Mock response added: %q -> %q", pattern, path))
+		RP.RadDebugf("Mock response added: %q -> %q", pattern, path)
 	}
 
 	if FlagTlsInsecure.Value {
@@ -765,7 +765,7 @@ func (r *RadRunner) handleReplCommand(args []string) error {
 // These are used both when handling valid scripts and when checking flags before error exit
 
 func printVersion() {
-	RP.Printf(fmt.Sprintf("rad %s\n", Version))
+	RP.Printf("rad %s\n", Version)
 }
 
 func printSource(src string, prependNewline bool) {
@@ -773,7 +773,7 @@ func printSource(src string, prependNewline bool) {
 		RP.Printf("\n")
 	}
 	if !com.IsBlank(ScriptPath) && com.IsTty {
-		RP.RadStderrf(com.YellowS("%s:\n", ScriptPath))
+		RP.RadStderrf("%s", com.YellowS("%s:\n", ScriptPath))
 	}
 	RP.Print(src + "\n")
 }

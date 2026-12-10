@@ -55,13 +55,13 @@ func ExtractMetadata(src string) *ScriptData {
 
 	var args []*ScriptArg
 	if ast != nil && ast.Args != nil {
-		RP.RadDebugf(fmt.Sprintf("Found arg block with %d declarations", len(ast.Args.Decls)))
+		RP.RadDebugf("Found arg block with %d declarations", len(ast.Args.Decls))
 		args = extractArgsFromAST(ast.Args, src)
 	}
 
 	var commands []*ScriptCommand
 	if ast != nil && len(ast.Cmds) > 0 {
-		RP.RadDebugf(fmt.Sprintf("Found %d command blocks", len(ast.Cmds)))
+		RP.RadDebugf("Found %d command blocks", len(ast.Cmds))
 		commands = extractCommandsFromAST(ast.Cmds, src)
 	}
 

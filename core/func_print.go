@@ -40,7 +40,7 @@ var FuncDebug = BuiltInFunc{
 var FuncPrintErr = BuiltInFunc{
 	Name: FUNC_PRINT_ERR,
 	Execute: func(f FuncInvocation) RadValue {
-		RP.ScriptStderrf(resolvePrintStr(f))
+		RP.ScriptStderrf("%s", resolvePrintStr(f))
 		return VOID_SENTINEL
 	},
 }

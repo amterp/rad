@@ -16,11 +16,11 @@ var FuncExit = BuiltInFunc{
 func exit(i *Interpreter, errorCode int64) {
 	if FlagShell.Value {
 		if errorCode == 0 {
-			RP.RadDebugf(fmt.Sprintf("Printing shell exports"))
+			RP.RadDebugf("Printing shell exports")
 			i.env.PrintShellExports()
 		} else {
 			// error scenario, we want the shell script to exit, so just print a shell exit to be eval'd
-			RP.RadDebugf(fmt.Sprintf("Printing shell exit %d", errorCode))
+			RP.RadDebugf("Printing shell exit %d", errorCode)
 			RP.PrintForShellEval(fmt.Sprintf("exit %d\n", errorCode))
 		}
 	}
