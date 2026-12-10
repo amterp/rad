@@ -24,7 +24,7 @@ http
 ## Notes
 
 Every character except letters, digits and `-`, `_`, `.`, `~` is encoded, including `/`, `&`, `=`,
-`?`, `#` and `+`. Spaces become `%20`, not `+`. This matches JavaScript's `encodeURIComponent`.
+`?`, `#` and `+`. Spaces become `%20`, not `+`.
 
 A URL built with `url_encode` is safe to pass to the `http_*` functions: they leave
 already-encoded values as they are rather than encoding them twice. For query parameters,

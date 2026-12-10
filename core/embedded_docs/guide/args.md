@@ -667,7 +667,7 @@ Relational constraints let you express logical relationships **between your scri
 
 You can optionally precede these with the `mutually` keyword to indicate that the constraint applies in both directions.
 
-Constraints name args by the name your script uses. For a renamed arg like `from_ "from" str?`, write `from_` (its flag name, `from`, also works). In a command block, a constraint can also name the args of enclosing commands and the top-level `args:` block. If a constraint names an arg that doesn't exist, `rad check` reports it before the script runs.
+Constraints name args by the name your script uses. For a renamed arg like `from_ "from" str?`, write `from_` (its flag name, `from`, also works). In a command block, the right-hand side of a constraint can also name the args of enclosing commands and the top-level `args:` block (the left-hand side must be an arg declared on that command, and `mutually` only enforces the reverse direction when both args belong to the command). If a constraint names an arg that doesn't exist, `rad check` reports it before the script runs.
 
 #### Exclusion
 
