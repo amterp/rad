@@ -3,7 +3,7 @@
   "alias": "rad-114-invoking-mock",
   "alias_explicit": false,
   "area": "cli",
-  "column": "backlog-lo",
+  "column": "done",
   "created_at_millis": 1767762149496,
   "creator": "Alexander Terp",
   "id": "3d86PibU",
@@ -11,11 +11,12 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "b0f",
+  "position": "Ze",
   "title": "RAD-114: Invoking MOCK-RESPONSE with \"asd\" i.e. invalid format gives segfault error",
   "type": "bug",
-  "updated_at_millis": 1796873749046,
+  "updated_at_millis": 1796880699406,
   "history": [
-    {"field":"column","value":"low","at":1767762149496}
+    {"field":"column","value":"low","at":1767762149496},
+    {"field":"column","value":"done","at":1796880699406}
   ]
 }
