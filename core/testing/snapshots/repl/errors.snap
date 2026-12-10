@@ -127,3 +127,42 @@ result
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 -1
+
+### TITLE ###
+UnconvertibleInputIsADiagnosticNotACrash
+### DESCRIPTION ###
+Both lines parse without an error node but can't be converted: the int
+overflows int64, and the grammar lexes the space after ':' into the format
+spec's padding. Each is reported as the checker reports it for a script, and
+the session carries on.
+### ARGS ###
+repl
+### STDIN ###
+x = 9223372036854775808
+y = '{"id": 2}'
+print("still here")
+### NO_TERMINAL ###
+### STDOUT ###
+🤙 Rad REPL v0.12.1
+Type ':help' for help, ':exit' or Ctrl+D to quit.
+
+still here
+### STDERR ###
+error[RAD40015]: Integer literal is out of range
+  --> <repl>:1:5
+  |
+1 | x = 9223372036854775808
+  |     ^^^^^^^^^^^^^^^^^^^
+  |
+  = help: ints are signed 64-bit (max 9223372036854775807) - use a float for larger magnitudes, or
+          write the minimum as `-9223372036854775807 - 1`.
+  = info: rad docs RAD40015
+
+error[RAD10001]: Unexpected whitespace in format specifier
+  --> <repl>:1:12
+  |
+1 | y = '{"id": 2}'
+  |            ^^
+  |
+  = help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
+  = info: rad docs RAD10001

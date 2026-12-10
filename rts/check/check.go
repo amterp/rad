@@ -3,6 +3,7 @@ package check
 import (
 	"errors"
 	"strconv"
+	"unicode"
 
 	"github.com/amterp/rad/rts"
 	"github.com/amterp/rad/rts/rl"
@@ -79,6 +80,7 @@ func (c *RadCheckerImpl) Check() (Result, error) {
 	diagnostics := make([]Diagnostic, 0)
 	c.addInvalidNodes(&diagnostics)
 	c.addIntLiteralOutOfRangeErrors(&diagnostics)
+	c.addFormatSpecWhitespaceErrors(&diagnostics)
 	c.addIntScientificNotationErrors(&diagnostics)
 	c.addFnParamScientificNotationErrors(&diagnostics)
 
@@ -286,6 +288,30 @@ func (c *RadCheckerImpl) addIntLiteralOutOfRangeErrors(d *[]Diagnostic) {
 			"larger magnitudes, or write the minimum as `-9223372036854775807 - 1`."
 		*d = append(*d, NewDiagnosticErrorWithSuggestion(
 			node, c.src, "Integer literal is out of range", rl.ErrIntLiteralOutOfRange, &suggestion))
+	}
+}
+
+// addFormatSpecWhitespaceErrors flags whitespace right after the ':' of an
+// interpolation format spec. The grammar lexes that whitespace into the next
+// token, so '{"id": 2}' carries a padding of " 2" - which rts.convertInt
+// cannot parse and panics on, outside any recovery on the interpret path - and
+// '{x: <3}' carries an alignment of " <", which silently right-aligns. Like
+// addIntLiteralOutOfRangeErrors, this runs on the CST so it fires even when the
+// failed conversion left c.ast nil. Whitespace elsewhere in a spec ('{x:>  3}')
+// is skipped by the grammar and works, so only a child token that starts with
+// whitespace is flagged.
+func (c *RadCheckerImpl) addFormatSpecWhitespaceErrors(d *[]Diagnostic) {
+	for _, spec := range c.tree.FindNodes(rl.K_FORMAT_SPECIFIER) {
+		for _, child := range spec.Children(spec.Walk()) {
+			text := nodeSrc(&child, c.src)
+			if text == "" || !unicode.IsSpace(rune(text[0])) {
+				continue
+			}
+			suggestion := "Remove the space after ':', or escape the '{' as '\\{' if it's meant literally."
+			*d = append(*d, NewDiagnosticErrorWithSuggestion(
+				&child, c.src, "Unexpected whitespace in format specifier", rl.ErrInvalidSyntax, &suggestion))
+			break
+		}
 	}
 }
 

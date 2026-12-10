@@ -1,0 +1,57 @@
+### TITLE ###
+SpaceAfterFormatColon
+### DESCRIPTION ###
+'{"id": 2}' reads as an interpolation of "id" with the format spec ' 2'. The
+grammar lexes the space into the padding token, which used to panic the
+converter. It is now a clean syntax error, pointing at the escape for a
+literal brace.
+### INPUT ###
+x = '{"id": 2}'
+print(x)
+### STDERR ###
+error[RAD10001]: Unexpected whitespace in format specifier
+  --> <script>:1:12
+  |
+1 | x = '{"id": 2}'
+  |            ^^
+2 | print(x)
+  |
+  = help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
+  = info: rad docs RAD10001
+### EXIT ###
+1
+
+### TITLE ###
+SpaceBeforeAlignment
+### DESCRIPTION ###
+The same leak turns '<' into ' <', which used to right-align silently.
+### INPUT ###
+x = 1
+print('[{x: <3}]')
+### STDERR ###
+error[RAD10001]: Unexpected whitespace in format specifier
+  --> <script>:2:12
+  |
+1 | x = 1
+2 | print('[{x: <3}]')
+  |            ^^
+  |
+  = help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
+  = info: rad docs RAD10001
+### EXIT ###
+1
+
+### TITLE ###
+WhitespaceTheGrammarSkipsStillWorks
+### DESCRIPTION ###
+Whitespace after an alignment or the precision dot is skipped by the grammar
+and formats as written, so it is not flagged.
+### INPUT ###
+x = 1.0
+print('[{x:>  6}]')
+print('[{x:. 2}]')
+print('[{"id":4}]')
+### STDOUT ###
+[     1]
+[1.00]
+[  id]
