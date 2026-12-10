@@ -102,6 +102,7 @@ func (c *RadCheckerImpl) Check() (Result, error) {
 	c.addDeprecatedBlockKeywordErrors(&diagnostics)
 	c.addRadOptionNoEffectWarnings(&diagnostics)
 	c.addShellInterpolationQuoteErrors(&diagnostics)
+	c.addShellWholeInterpolationWarnings(resolved, typeInfo, &diagnostics)
 	c.addCommandBlockErrors(&diagnostics)
 	c.addArgConstraintErrors(&diagnostics)
 	c.addRelationalConstraintNameErrors(&diagnostics)
