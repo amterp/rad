@@ -55,14 +55,18 @@ func ExtractMetadata(src string) *ScriptData {
 
 	var args []*ScriptArg
 	if ast != nil && ast.Args != nil {
-		RP.RadDebugf(fmt.Sprintf("Found arg block with %d declarations", len(ast.Args.Decls)))
+		RP.RadDebugf("Found arg block with %d declarations", len(ast.Args.Decls))
 		args = extractArgsFromAST(ast.Args, src)
 	}
 
 	var commands []*ScriptCommand
 	if ast != nil && len(ast.Cmds) > 0 {
-		RP.RadDebugf(fmt.Sprintf("Found %d command blocks", len(ast.Cmds)))
-		commands = extractCommandsFromAST(ast.Cmds, src)
+		RP.RadDebugf("Found %d command blocks", len(ast.Cmds))
+		var topLevelDecls []rl.ArgDecl
+		if ast.Args != nil {
+			topLevelDecls = ast.Args.Decls
+		}
+		commands = extractCommandsFromAST(ast.Cmds, src, argScope{}.with(topLevelDecls))
 	}
 
 	return &ScriptData{
@@ -150,8 +154,9 @@ func extractArgsFromAST(argBlock *rl.ArgBlock, src string) []*ScriptArg {
 		return nil
 	}
 
-	requires := buildRelationMap(argBlock.Requirements)
-	excludes := buildRelationMap(argBlock.Exclusions)
+	scope := argScope{}.with(argBlock.Decls)
+	requires := buildRelationMap(argBlock.Requirements, scope)
+	excludes := buildRelationMap(argBlock.Exclusions, scope)
 
 	var args []*ScriptArg
 	for _, decl := range argBlock.Decls {
@@ -169,19 +174,49 @@ func extractArgsFromAST(argBlock *rl.ArgBlock, src string) []*ScriptArg {
 	return args
 }
 
-// buildRelationMap builds a map from internal arg name to related external
+// argScope maps the names a constraint may use for an arg - its script name, or its
+// external name when renamed - to the arg's declaration. A command's scope extends its
+// parent's, since a command's constraints can name args it inherits.
+type argScope map[string]rl.ArgDecl
+
+func (parent argScope) with(decls []rl.ArgDecl) argScope {
+	scope := make(argScope, len(parent)+2*len(decls))
+	for name, decl := range parent {
+		scope[name] = decl
+	}
+	for _, decl := range decls {
+		scope[decl.ExternalName()] = decl
+	}
+	// Script names go in last so one wins over another arg's identical external name.
+	for _, decl := range decls {
+		scope[decl.Name] = decl
+	}
+	return scope
+}
+
+// resolve returns the script name and the external (CLI-visible) name of the arg a
+// constraint refers to. A name that matches no arg, which the checker reports before
+// anything runs, falls back to its own hyphenated form.
+func (scope argScope) resolve(name string) (scriptName, externalName string) {
+	if decl, ok := scope[name]; ok {
+		return decl.Name, decl.ExternalName()
+	}
+	return name, rts.ToExternalName(name)
+}
+
+// buildRelationMap builds a map from script arg name to related external
 // (CLI-visible) arg names, expanding mutual relations in both directions.
-// Keys are internal names (matching decl.Name for lookup), values are external
+// Keys are script names (matching decl.Name for lookup), values are external
 // names (matching how Ra registers constraints).
-func buildRelationMap(relations []rl.ArgRelation) map[string][]string {
+func buildRelationMap(relations []rl.ArgRelation, scope argScope) map[string][]string {
 	result := make(map[string][]string)
 	for _, rel := range relations {
+		left, leftExternal := scope.resolve(rel.Arg)
 		for _, related := range rel.Related {
-			rightExternal := rts.ToExternalName(related)
-			result[rel.Arg] = append(result[rel.Arg], rightExternal)
+			right, rightExternal := scope.resolve(related)
+			result[left] = append(result[left], rightExternal)
 			if rel.IsMutual {
-				leftExternal := rts.ToExternalName(rel.Arg)
-				result[related] = append(result[related], leftExternal)
+				result[right] = append(result[right], leftExternal)
 			}
 		}
 	}
@@ -208,11 +243,11 @@ func defaultTruthyMacroToggle(macroMap map[string]string, macro string) bool {
 	return radVal.TruthyFalsy()
 }
 
-func extractCommandsFromAST(cmdBlocks []*rl.CmdBlock, src string) []*ScriptCommand {
+func extractCommandsFromAST(cmdBlocks []*rl.CmdBlock, src string, scope argScope) []*ScriptCommand {
 	commands := make([]*ScriptCommand, 0, len(cmdBlocks))
 
 	for _, cmdBlock := range cmdBlocks {
-		cmd, err := FromCmdBlock(cmdBlock, src)
+		cmd, err := FromCmdBlock(cmdBlock, src, scope)
 		if err != nil {
 			span := cmdBlock.Span()
 			RP.CtxErrorExit(NewCtxFromSpan(src, span, fmt.Sprintf("Failed to extract command: %s", err.Error()), ""))

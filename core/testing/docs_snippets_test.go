@@ -42,6 +42,9 @@ func anyMarkdown(filename string) bool {
 var docSnippetRoots = []snippetRoot{
 	{Path: "docs-web/docs", IncludeFile: anyMarkdown},
 	{Path: "core/error_docs", IncludeFile: startsWithDigit},
+	// Installed verbatim as the agent skill, so a broken example there
+	// teaches every agent that loads it to write broken Rad.
+	{Path: "extras/skill", IncludeFile: anyMarkdown},
 }
 
 // excludedDocPaths skips an entire file from validation. Prefer per-snippet

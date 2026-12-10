@@ -1,6 +1,7 @@
 package core
 
 import (
+	"bytes"
 	"context"
 	"crypto/tls"
 	"encoding/json"
@@ -11,6 +12,7 @@ import (
 	"os"
 	"regexp"
 	"strings"
+	"time"
 
 	"github.com/amterp/rad/rts/rl"
 )
@@ -21,10 +23,16 @@ var (
 )
 
 type Requester struct {
-	insecure                  bool
-	insecureClient            *http.Client // cached; created lazily to reuse http.Transport connection pool
-	jsonPathsByMockedUrlRegex map[string]string
-	captureRequest            func(HttpRequest)
+	insecure       bool
+	insecureClient *http.Client // cached; created lazily to reuse http.Transport connection pool
+	// Ordered so that when several patterns match a URL, the first one given wins.
+	mockedResponses []mockedResponse
+	captureRequest  func(HttpRequest)
+}
+
+type mockedResponse struct {
+	urlRegex *regexp.Regexp
+	jsonPath string
 }
 
 type RequestDef struct {
@@ -34,6 +42,7 @@ type RequestDef struct {
 	Body     *string
 	Insecure bool
 	Quiet    bool
+	Timeout  time.Duration // zero means no timeout
 }
 
 func NewRequestDef(method, url string, headers map[string][]string, body *string) RequestDef {
@@ -116,9 +125,7 @@ func (r ResponseDef) ToRadMap(i *Interpreter, callNode rl.Node) *RadMap {
 }
 
 func NewRequester() *Requester {
-	return &Requester{
-		jsonPathsByMockedUrlRegex: make(map[string]string),
-	}
+	return &Requester{}
 }
 
 func (r *Requester) SetInsecure(insecure bool) {
@@ -143,12 +150,17 @@ func (r *Requester) getClient(insecureOverride bool) *http.Client {
 	return http.DefaultClient
 }
 
-func (r *Requester) AddMockedResponse(urlRegex string, jsonPath string) {
-	r.jsonPathsByMockedUrlRegex[urlRegex] = jsonPath
+func (r *Requester) AddMockedResponse(urlRegex string, jsonPath string) error {
+	re, err := regexp.Compile(urlRegex)
+	if err != nil {
+		return err
+	}
+	r.mockedResponses = append(r.mockedResponses, mockedResponse{urlRegex: re, jsonPath: jsonPath})
+	return nil
 }
 
 func (r *Requester) ClearMockedResponses() {
-	r.jsonPathsByMockedUrlRegex = make(map[string]string)
+	r.mockedResponses = nil
 }
 
 func (r *Requester) SetCaptureCallback(cb func(HttpRequest)) {
@@ -159,6 +171,12 @@ func (r *Requester) SetCaptureCallback(cb func(HttpRequest)) {
 // if it fires (e.g. SIGINT), the in-flight request is aborted. Tests can pass
 // context.Background() if signal handling is not relevant.
 func (r *Requester) Request(ctx context.Context, def RequestDef) ResponseDef {
+	signalCtx := ctx
+	if def.Timeout > 0 {
+		var cancel context.CancelFunc
+		ctx, cancel = context.WithTimeout(ctx, def.Timeout)
+		defer cancel()
+	}
 
 	sanitizedURL, err := sanitizeUrlString(def.Url)
 	if err != nil {
@@ -182,6 +200,10 @@ func (r *Requester) Request(ctx context.Context, def RequestDef) ResponseDef {
 	}
 
 	response := r.request(req, def.Insecure, def.Quiet)
+	if response.Error != nil && ctx.Err() == context.DeadlineExceeded && signalCtx.Err() == nil {
+		msg := fmt.Sprintf("Request timed out after %s", def.Timeout)
+		response.Error = &msg
+	}
 
 	if r.captureRequest != nil {
 		// Capture what was actually sent (with sanitized URL)
@@ -191,6 +213,7 @@ func (r *Requester) Request(ctx context.Context, def RequestDef) ResponseDef {
 			Headers:  def.Headers,
 			Body:     def.Body,
 			Insecure: def.Insecure,
+			Timeout:  def.Timeout,
 		}
 		r.captureRequest(HttpRequest{
 			RequestDef:  actualDef,
@@ -228,8 +251,11 @@ func (r *Requester) RequestJson(ctx context.Context, url string, insecure bool, 
 		return nil, fmt.Errorf("received invalid JSON in response (truncated max 50 chars): [%s]", preview)
 	}
 
+	// UseNumber keeps ints above 2^53 exact, matching http_* and parse_json.
 	var data interface{}
-	if err := json.Unmarshal(bodyBytes, &data); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(bodyBytes))
+	decoder.UseNumber()
+	if err := decoder.Decode(&data); err != nil {
 		return nil, fmt.Errorf("error unmarshalling JSON: %w", err)
 	}
 	return data, nil
@@ -264,6 +290,35 @@ func (r *Requester) request(req *http.Request, insecureOverride bool, quiet bool
 	headers := map[string][]string(resp.Header)
 
 	return NewResponseDef(&resp.StatusCode, &headers, &bodyStr, nil, durationSeconds)
+}
+
+// appendQueryParams adds params to rawUrl's query string, after any query it
+// already has and before any fragment. Keys and values are encoded here, so a
+// value containing & or = stays one parameter; sanitizeUrlString later decodes
+// and re-encodes each pair to the same text.
+func appendQueryParams(rawUrl string, params [][2]string) string {
+	if len(params) == 0 {
+		return rawUrl
+	}
+	base, fragment, hasFragment := strings.Cut(rawUrl, "#")
+
+	pairs := make([]string, len(params))
+	for i, p := range params {
+		pairs[i] = safeQueryEscape(p[0]) + "=" + safeQueryEscape(p[1])
+	}
+
+	sep := "&"
+	if !strings.Contains(base, "?") {
+		sep = "?"
+	} else if strings.HasSuffix(base, "?") || strings.HasSuffix(base, "&") {
+		sep = ""
+	}
+
+	result := base + sep + strings.Join(pairs, "&")
+	if hasFragment {
+		result += "#" + fragment
+	}
+	return result
 }
 
 // safeQueryEscape encodes for query components using %20 for spaces.
@@ -323,19 +378,12 @@ func sanitizeUrlString(rawUrl string) (string, error) {
 }
 
 func (r *Requester) resolveMockedResponse(url string) (string, bool) {
-	for urlRegex, jsonPath := range r.jsonPathsByMockedUrlRegex {
-		re, err := regexp.Compile(urlRegex)
-		if err != nil {
-			RP.ErrorExit(fmt.Sprintf("Failed to compile mock response regex %q: %v\n", urlRegex, err))
+	for _, mock := range r.mockedResponses {
+		if mock.urlRegex.MatchString(url) {
+			RP.RadStderrf("Mocking response for url (matched %q): %s\n", mock.urlRegex.String(), url)
+			return r.loadMockedResponse(mock.jsonPath), true
 		}
-
-		if re.MatchString(url) {
-			RP.RadStderrf("Mocking response for url (matched %q): %s\n", urlRegex, url)
-			data := r.loadMockedResponse(jsonPath)
-			return data, true
-		} else {
-			RP.RadDebugf(fmt.Sprintf("No match for url %q against regex %q", url, urlRegex))
-		}
+		RP.RadDebugf("No match for url %q against regex %q", url, mock.urlRegex.String())
 	}
 	return "", false
 }

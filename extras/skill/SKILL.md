@@ -66,11 +66,38 @@ print("Hello {name}!")
 - **Comments** are `//` in the body (`#` is only for arg help text).
 - **Shell commands** use `$` + backticks (`` $`cmd` ``) and are *critical by
   default*: a non-zero exit propagates as an error unless you add a `catch:`.
-  Capture forms: `code = $`cmd``, `code, stdout = $`cmd``, plus stderr.
+- **Shell capture is positional: `(stdout, stderr, code)`.** Write
+  ``out = $`cmd` ``, ``out, err = $`cmd` ``, or ``out, err, code = $`cmd` ``.
+  Targets bind by name only when every one of them is named `code`, `stdout`
+  or `stderr`; rename even one and all of them fall back to position, so
+  ``_, dir = $`mktemp -d` `` puts stderr in `dir`.
+- **Shell interpolation is auto-quoted.** Don't wrap `{var}` in quotes
+  (RAD40023). A multi-word string interpolated as ``$`{prefix} arg` `` stays
+  one word, so build the whole command string or a list instead.
+- **Braces interpolate in every non-raw string.** Write JSON literals as raw
+  strings: `r'{"id": 2}'`.
 - **Errors**: `x = risky() ?? fallback` for a default, or a `catch:` block for
   richer handling.
+- **`args:` and `command` blocks come first**, before any other statement.
 - **Arg names** use underscores (`dry_run`); Rad exposes them hyphenated
   (`--dry-run`) automatically.
+- **A `str[]` arg is required** unless it has a default: `names str[] = []`.
+- **List flags take one value per occurrence**: `--names a --names b`.
+  `--names a,b` is the single value `"a,b"`.
+- **Functions rebind lists but mutate maps.** `xs += [x]` inside a `fn` leaves
+  the caller's list unchanged; `m[k] = v` changes the caller's map. Return
+  the new list.
+- **Switch arms are expressions**: `case 1 -> return "a"` is a syntax error.
+  Assign the switch to a variable and return that.
+- **`for i, x in xs` unpacks each item**; it does not give the index. Use
+  `for x in xs with loop:` and `loop.idx`.
+- **`matches()` matches the whole string**; pass `partial=true` to search.
+- **`sort` with several lists returns them sorted** and leaves the inputs
+  alone: `ages, names = sort(ages, names)`.
+- **Prompts need a terminal (RAD20046).** A script that calls `input`,
+  `confirm`, `pick` and the like refuses to start without one; answer up front
+  with `--reply <line>:<value>`, or `--reply-na <line>` for a prompt that won't
+  run. `@enable_global_options = false` in the file header removes both flags.
 - **UFCS**: prefer `text.trim().upper()` over `upper(trim(text))`.
 
 ## Style
@@ -89,12 +116,22 @@ Mutually exclusive verbs, each with its own args - like `git`, `docker`.
 
 ```rad
 command build:
-    ---Build the project.---
+    ---
+    Build the project.
+    ---
     calls do_build
 
 command test:
-    ---Run tests.---
+    ---
+    Run tests.
+    ---
     calls do_test
+
+fn do_build():
+    print("building")
+
+fn do_test():
+    print("testing")
 ```
 Usage: `./script build` or `./script test` (pick one).
 
@@ -113,6 +150,15 @@ if frontend:
     do_frontend()
 if test:
     do_test()
+
+fn do_build():
+    print("building")
+
+fn do_frontend():
+    print("building frontend")
+
+fn do_test():
+    print("testing")
 ```
 Usage: `./script -bf` (build + frontend), `./script -bft` (all three).
 

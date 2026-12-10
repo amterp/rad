@@ -271,14 +271,14 @@ func reduceColWidths(colWidths []int, termWidth int) []int {
 		}
 	}
 
-	RP.RadDebugf(fmt.Sprintf(
+	RP.RadDebugf(
 		"CharsToReduce: %d, EachColEntitldChars: %d, CharsOverEntitl: %v, TotCharsOverEntitl: %d, ColWidthsAfter: %v",
 		charsToReduce,
 		eachColumnEntitledChars,
 		charsOverEntitlement,
 		totalCharsOverEntitlement,
 		result,
-	))
+	)
 	return result
 }
 

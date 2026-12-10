@@ -1,0 +1,56 @@
+### TITLE ###
+Rad block keeps JSON ints above 2^53 exact
+### INPUT ###
+url = "https://example.com/items"
+id = json[].id
+score = json[].score
+rad url:
+    fields id, score
+### ARGS ###
+--mock-response
+.*:./responses/big_ints.json
+### STDOUT ###
+\"id                   score "
+\"230428225367445504   1.5    "
+\"-230428225367445505  2      "
+### STDERR ###
+Mocking response for url (matched ".*"): https://example.com/items
+
+### TITLE ###
+Rad block JSON numbers match http_get body
+### INPUT ###
+url = "https://example.com/items"
+id = json[].id
+score = json[].score
+huge = json[].huge
+rad url:
+    fields id, score, huge
+    noprint
+print(id, type_of(id[0]))
+print(score, type_of(score[1]))
+print(huge, type_of(huge[0]))
+body = http_get(url).body
+print([body[0].id, body[1].id])
+### ARGS ###
+--mock-response
+.*:./responses/big_ints.json
+### STDOUT ###
+[ 230428225367445504, -230428225367445505 ] int
+[ 1.5, 2 ] int
+[ 100000000000000000000, 100000000000000000000 ] float
+[ 230428225367445504, -230428225367445505 ]
+### STDERR ###
+Mocking response for url (matched ".*"): https://example.com/items
+Mocking response for url (matched ".*"): https://example.com/items
+
+### TITLE ###
+Rad block over an in-memory list keeps ints above 2^53 exact
+### INPUT ###
+data = [{"id": 1792183561123456789}, {"id": 1792183561123456790}]
+id = json[].id
+rad data:
+    fields id
+### STDOUT ###
+\"id                  "
+\"1792183561123456789  "
+\"1792183561123456790  "

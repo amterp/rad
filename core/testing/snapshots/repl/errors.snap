@@ -13,7 +13,7 @@ x
 print("still here")
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.0
+🤙 Rad REPL v0.12.1
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 5
@@ -42,7 +42,7 @@ this is not rad!!!
 x
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.0
+🤙 Rad REPL v0.12.1
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 1
@@ -52,30 +52,6 @@ error[RAD10009]: Unexpected 'this is not rad!!!'
   |
 1 | this is not rad!!!
   | ^^^^^^^^^^^^^^^^^^
-  |
-  = info: rad docs RAD10009
-
-error[RAD10009]: Unexpected 'is'
-  --> <repl>:1:6
-  |
-1 | this is not rad!!!
-  |      ^^
-  |
-  = info: rad docs RAD10009
-
-error[RAD10001]: Expected 'in'
-  --> <repl>:1:12
-  |
-1 | this is not rad!!!
-  |            ^
-  |
-  = info: rad docs RAD10001
-
-error[RAD10009]: Unexpected '!!!'
-  --> <repl>:1:16
-  |
-1 | this is not rad!!!
-  |                ^^^
   |
   = info: rad docs RAD10009
 
@@ -95,7 +71,7 @@ for i in range(3):
 total
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.0
+🤙 Rad REPL v0.12.1
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 0
@@ -123,7 +99,95 @@ result = int("abc") catch:
 result
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.0
+🤙 Rad REPL v0.12.1
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 -1
+
+### TITLE ###
+UnconvertibleInputIsADiagnosticNotACrash
+### DESCRIPTION ###
+Both lines parse without an error node but can't be converted: the int
+overflows int64, and the grammar lexes the space after ':' into the format
+spec's padding. Each is reported as the checker reports it for a script, and
+the session carries on.
+### ARGS ###
+repl
+### STDIN ###
+x = 9223372036854775808
+y = '{"id": 2}'
+print("still here")
+### NO_TERMINAL ###
+### STDOUT ###
+🤙 Rad REPL v0.12.1
+Type ':help' for help, ':exit' or Ctrl+D to quit.
+
+still here
+### STDERR ###
+error[RAD40015]: Integer literal is out of range
+  --> <repl>:1:5
+  |
+1 | x = 9223372036854775808
+  |     ^^^^^^^^^^^^^^^^^^^
+  |
+  = help: ints are signed 64-bit (max 9223372036854775807) - use a float for larger magnitudes, or
+          write the minimum as `-9223372036854775807 - 1`.
+  = info: rad docs RAD40015
+
+error[RAD10001]: Unexpected whitespace in format specifier
+  --> <repl>:1:12
+  |
+1 | y = '{"id": 2}'
+  |            ^^
+  |
+  = help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
+  = info: rad docs RAD10001
+
+### TITLE ###
+HittingTheCallDepthLimitDoesNotLeakDepthIntoLaterTurns
+### DESCRIPTION ###
+A turn ended by the call-depth limit unwinds through every call frame, so the
+next turn can recurse just as deep again.
+### ARGS ###
+repl
+### STDIN ###
+fn forever(n):
+    return forever(n + 1)
+
+forever(0)
+fn depth(n):
+    if n == 0:
+        return 0
+    return 1 + depth(n - 1)
+
+depth(9999)
+### NO_TERMINAL ###
+### STDOUT ###
+🤙 Rad REPL v0.12.1
+Type ':help' for help, ':exit' or Ctrl+D to quit.
+
+9999
+### STDERR ###
+error[RAD20051]: Maximum call depth (10000) exceeded calling 'forever'
+  --> <repl>:2:12
+  |
+1 | forever(0)
+  |
+  = stack:
+    at forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    ... 9985 more frames ...
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:1:1)
+  = info: rad docs RAD20051

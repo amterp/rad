@@ -70,8 +70,8 @@ var docSnippetTolerances = map[string]Tolerance{
 		Reason:        "demo: `x + 1 = 6` - assigning to an expression. Parser fires generic RAD10009 (rather than the more-specific RAD10001) for this shape.",
 	},
 	"core/error_docs/10002.md#3b209c28": {
-		ExpectedCodes: []string{"RAD10002", "RAD10009"},
-		Reason:        "demo: missing-colon after if. RAD10002 is the specific diagnostic, RAD10009 is the cascading parser report on the unexpected following token.",
+		ExpectedCodes: []string{"RAD10002"},
+		Reason:        "demo: missing-colon after if; the wrong half has to fire RAD10002.",
 	},
 	"core/error_docs/10008.md#075bba28": {
 		ExpectedCodes: []string{"RAD10008"},
@@ -205,6 +205,30 @@ var docSnippetTolerances = map[string]Tolerance{
 		ExpectedCodes: []string{"RAD40016"},
 		Reason:        "demo: the silent-wrong-answer a v0.11 script gets after the literal-default flip.",
 	},
+	"core/error_docs/40016.md#6d67b289": {
+		ExpectedCodes: []string{"RAD40016"},
+		Reason:        "demo: the doubled-backslash '\\\\n' a v0.11 script split on; the wrong half has to warn.",
+	},
+	"core/error_docs/40027.md#c1eb96a0": {
+		ExpectedCodes: []string{"RAD40027"},
+		Reason:        "demo: the default fails its own regex, the error being documented.",
+	},
+	"core/error_docs/40028.md#4297f4e6": {
+		ExpectedCodes: []string{"RAD40028"},
+		Reason:        "demo: a string command run as one interpolation, the warning being documented.",
+	},
+	"core/error_docs/40029.md#5fd3b918": {
+		ExpectedCodes: []string{"RAD40029"},
+		Reason:        "demo: the prefix search missing partial=true, the hint being documented.",
+	},
+	"core/error_docs/40030.md#686661d4": {
+		ExpectedCodes: []string{"RAD40030"},
+		Reason:        "demo: the pre-v0.7 index-first loop, the error being documented.",
+	},
+	"core/error_docs/40031.md#a97008e8": {
+		ExpectedCodes: []string{"RAD40031"},
+		Reason:        "demo: three loop variables over two-value zip rows, the error being documented.",
+	},
 	"core/error_docs/40009.md#ad4b7b09": {
 		ExpectedCodes: []string{"RAD40009"},
 		Reason:        "demo: duplicate parameter name in a fn signature.",
@@ -333,6 +357,7 @@ var docSnippetTolerances = map[string]Tolerance{
 	"core/error_docs/40026.md#f515e1ea":              {ExpectedCodes: []string{"RAD40026"}, Reason: "error_docs demo: shows the pre-v0.12 computed-command spelling"},
 	"core/error_docs/40026.md#86daec83":              {ExpectedCodes: []string{"RAD20028"}, Reason: "error_docs fix example: `parts` stands in for the reader's own variable"},
 	"core/error_docs/40026.md#ca1b628a":              {ExpectedCodes: []string{"RAD20028"}, Reason: "error_docs fix example: `cmds` stands in for the reader's own variable"},
+	"core/error_docs/40032.md#5d123f92":              {ExpectedCodes: []string{"RAD40032"}, Reason: "error_docs demo: a typo naming an undeclared arg in an excludes constraint"},
 	// ---- docs-web/docs/examples/* ----------------------------------
 	// Tutorial pages build up scripts incrementally. Intermediate
 	// snippets call into functions defined later, show fragments
@@ -405,7 +430,7 @@ var docSnippetTolerances = map[string]Tolerance{
 	"docs-web/docs/reference/syntax.md#06decb32": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: switch examples reference placeholder helpers"},
 	"docs-web/docs/reference/syntax.md#0e09fee1": {ExpectedCodes: []string{"RAD10021"}, Reason: "syntax-reference fragment: named-parameter declaration shown out of function context"},
 	"docs-web/docs/reference/syntax.md#1b5cdde1": {ExpectedCodes: []string{"RAD10001", "RAD10009", "RAD10021", "RAD20028"}, Reason: "syntax-reference fragment: function-parameter syntax, not a runnable call"},
-	"docs-web/docs/reference/syntax.md#27f0df7a": {ExpectedCodes: []string{"RAD10001", "RAD10009", "RAD10020"}, Reason: "syntax-reference fragment: function-signature shape, not runnable Rad. Lost RAD10021 when $ stopped binding a whole expression - error recovery over these lines got cleaner"},
+	"docs-web/docs/reference/syntax.md#27f0df7a": {ExpectedCodes: []string{"RAD10009", "RAD10020"}, Reason: "syntax-reference fragment: function-signature shape, not runnable Rad. Lost RAD10021 when $ stopped binding a whole expression - error recovery over these lines got cleaner"},
 	"docs-web/docs/reference/syntax.md#2d0ec832": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: references placeholder helper functions"},
 	"docs-web/docs/reference/syntax.md#2e1f5722": {ExpectedCodes: []string{"RAD10001", "RAD10002", "RAD10009"}, Reason: "syntax-reference fragment: parser bails on incomplete header"},
 	"docs-web/docs/reference/syntax.md#31052d6a": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: references placeholder helper functions"},
@@ -419,7 +444,7 @@ var docSnippetTolerances = map[string]Tolerance{
 	"docs-web/docs/reference/syntax.md#6ff9cb8a": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: placeholder identifier"},
 	"docs-web/docs/reference/syntax.md#71772390": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: references placeholder helper functions"},
 	"docs-web/docs/reference/syntax.md#740a28b0": {ExpectedCodes: []string{"RAD10001"}, Reason: "syntax-reference fragment: parser bails on incomplete shape"},
-	"docs-web/docs/reference/syntax.md#749ba2bc": {ExpectedCodes: []string{"RAD10001", "RAD10009", "RAD10021"}, Reason: "syntax-reference fragment: type-annotation shape, not a complete statement"},
+	"docs-web/docs/reference/syntax.md#749ba2bc": {ExpectedCodes: []string{"RAD10009", "RAD10021"}, Reason: "syntax-reference fragment: type-annotation shape, not a complete statement"},
 	"docs-web/docs/reference/syntax.md#80300185": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: placeholder identifier"},
 	"docs-web/docs/reference/syntax.md#85cb197a": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: references placeholder helper functions"},
 	"docs-web/docs/reference/syntax.md#8ab053dc": {ExpectedCodes: []string{"RAD20028"}, Reason: "syntax-reference fragment: references placeholder helper functions"},
@@ -576,7 +601,7 @@ var docSnippetTolerances = map[string]Tolerance{
 	// from JSON paths defined in earlier snippets.
 
 	"docs-web/docs/guide/rad-blocks.md#022c66af": {
-		ExpectedCodes: []string{"RAD10001", "RAD10009", "RAD10020"},
+		ExpectedCodes: []string{"RAD10009", "RAD10020"},
 		Reason:        "field-modifier fragment: multi-column modifier shown without enclosing rad block, parser fails.",
 	},
 	"docs-web/docs/guide/rad-blocks.md#0560b3e1": {
@@ -616,7 +641,7 @@ var docSnippetTolerances = map[string]Tolerance{
 		Reason:        "field-modifier fragment: 'Population: / map fn(p) ...' shown outside its enclosing rad block.",
 	},
 	"docs-web/docs/guide/rad-blocks.md#ad6e335e": {
-		ExpectedCodes: []string{"RAD10001", "RAD10009", "RAD10021"},
+		ExpectedCodes: []string{"RAD10009", "RAD10021"},
 		Reason:        "field-modifier fragment: filter modifier shown outside its enclosing rad block.",
 	},
 	"docs-web/docs/guide/rad-blocks.md#c16433f2": {

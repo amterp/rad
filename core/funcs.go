@@ -129,6 +129,9 @@ const (
 	FUNC_LOAD_STASH_FILE    = "load_stash_file"
 	FUNC_WRITE_STASH_FILE   = "write_stash_file"
 	FUNC_GET_ENV            = "get_env"
+	FUNC_SET_ENV            = "set_env"
+	FUNC_UNSET_ENV          = "unset_env"
+	FUNC_URL_ENCODE         = "url_encode"
 	FUNC_GET_PID            = "get_pid"
 	FUNC_HASH               = "hash"
 	FUNC_ENCODE_BASE64      = "encode_base64"
@@ -182,6 +185,8 @@ const (
 	namedArgNumRandomChars = "num_random_chars"
 	namedArgAlphabet       = "alphabet"
 	namedArgInsecure       = "insecure"
+	namedArgQuery          = "query"
+	namedArgTimeout        = "timeout"
 	namedArgUrlSafe        = "url_safe"
 	namedArgPadding        = "padding"
 	namedArgReload         = "reload"
@@ -253,6 +258,13 @@ func NewFnInvocation(
 		namedArgs:    namedArgs,
 		panicIfError: !(funcName == FUNC_ERROR && isBuiltIn),
 	}
+}
+
+// IsNamedArgSet reports whether the caller passed the named argument, which tells
+// an explicit null apart from an omitted argument that defaulted to null.
+func (f FuncInvocation) IsNamedArgSet(name string) bool {
+	_, ok := f.namedArgs[name]
+	return ok
 }
 
 func (f FuncInvocation) GetArg(name string) RadValue {
@@ -816,6 +828,32 @@ func init() {
 			},
 		},
 		{
+			Name: FUNC_SET_ENV,
+			Execute: func(f FuncInvocation) RadValue {
+				name := f.GetStr("_var").Plain()
+				if err := validateEnvVarName(f, name); err != nil {
+					return f.Return(err)
+				}
+				if err := os.Setenv(name, f.GetStr("_value").Plain()); err != nil {
+					return f.ReturnErrf(rl.ErrGenericRuntime, "Failed to set environment variable %q: %v", name, err)
+				}
+				return f.Return()
+			},
+		},
+		{
+			Name: FUNC_UNSET_ENV,
+			Execute: func(f FuncInvocation) RadValue {
+				name := f.GetStr("_var").Plain()
+				if err := validateEnvVarName(f, name); err != nil {
+					return f.Return(err)
+				}
+				if err := os.Unsetenv(name); err != nil {
+					return f.ReturnErrf(rl.ErrGenericRuntime, "Failed to unset environment variable %q: %v", name, err)
+				}
+				return f.Return()
+			},
+		},
+		{
 			Name: FUNC_GET_PID,
 			Execute: func(f FuncInvocation) RadValue {
 				return f.Return(int64(os.Getpid()))
@@ -938,9 +976,10 @@ func init() {
 			Name: FUNC_ZIP,
 			Execute: func(f FuncInvocation) RadValue {
 				strict := f.GetBool("strict")
-				fill := f.GetArg("fill")
+				fill := f.GetArg(namedArgFill)
+				fillSet := f.IsNamedArgSet(namedArgFill)
 
-				if strict && !fill.IsNull() {
+				if strict && fillSet {
 					return f.ReturnErrf(rl.ErrMutualExclArgs, "Cannot enable 'strict' with 'fill' specified")
 				}
 
@@ -959,7 +998,7 @@ func init() {
 							return f.ReturnErrf(rl.ErrZipStrict,
 								"Strict mode enabled: all lists must have the same length, but got %d and %d", length, list.Len())
 						}
-						if fill.IsNull() {
+						if !fillSet {
 							length = com.Int64Min(length, list.Len())
 						} else {
 							length = com.Int64Max(length, list.Len())
@@ -1058,9 +1097,14 @@ func init() {
 				list := f.GetList("_nums")
 
 				sum := 0.0
+				// Ints are also summed separately because float64 can't hold every int64
+				// exactly. Overflow wraps, like int `+`.
+				var intSum int64
 				allInts := true
 				for idx, item := range list.Values {
-					if _, isInt := item.Val.(int64); !isInt {
+					if i, isInt := item.Val.(int64); isInt {
+						intSum += i
+					} else {
 						allInts = false
 					}
 					num, ok := item.TryGetFloatAllowingInt()
@@ -1075,7 +1119,7 @@ func init() {
 				}
 
 				if allInts {
-					return f.Return(int64(sum))
+					return f.Return(intSum)
 				}
 				return f.Return(sum)
 			},
@@ -1233,12 +1277,16 @@ func init() {
 		{
 			Name: FUNC_ROUND,
 			Execute: func(f FuncInvocation) RadValue {
-				num := f.GetFloat("_num")
 				precision := f.GetInt("_decimals")
 				if precision < 0 {
 					return f.ReturnErrf(rl.ErrNumInvalidRange, "Precision must be non-negative, got %d", precision)
 				}
 
+				if i, isInt := f.GetArg("_num").Val.(int64); isInt && precision == 0 {
+					return f.Return(i)
+				}
+
+				num := f.GetFloat("_num")
 				if precision == 0 {
 					return f.Return(int64(math.Round(num)))
 				}
@@ -1251,6 +1299,9 @@ func init() {
 		{
 			Name: FUNC_CEIL,
 			Execute: func(f FuncInvocation) RadValue {
+				if i, isInt := f.GetArg("_num").Val.(int64); isInt {
+					return f.Return(i)
+				}
 				num := f.GetFloat("_num")
 				return f.Return(int64(math.Ceil(num)))
 			},
@@ -1258,6 +1309,9 @@ func init() {
 		{
 			Name: FUNC_FLOOR,
 			Execute: func(f FuncInvocation) RadValue {
+				if i, isInt := f.GetArg("_num").Val.(int64); isInt {
+					return f.Return(i)
+				}
 				num := f.GetFloat("_num")
 				return f.Return(int64(math.Floor(num)))
 			},
@@ -1270,13 +1324,17 @@ func init() {
 					return *errVal
 				}
 
-				minVal := math.MaxFloat64
-				for _, val := range nums {
-					minVal = math.Min(minVal, val)
+				if allInts {
+					minVal := nums[0].Val.(int64)
+					for _, val := range nums[1:] {
+						minVal = min(minVal, val.Val.(int64))
+					}
+					return f.Return(minVal)
 				}
 
-				if allInts {
-					return f.Return(int64(minVal))
+				minVal := math.MaxFloat64
+				for _, val := range nums {
+					minVal = math.Min(minVal, val.RequireFloatAllowingInt(f.i, f.callNode))
 				}
 				return f.Return(minVal)
 			},
@@ -1289,13 +1347,17 @@ func init() {
 					return *errVal
 				}
 
-				maxVal := -math.MaxFloat64
-				for _, val := range nums {
-					maxVal = math.Max(maxVal, val)
+				if allInts {
+					maxVal := nums[0].Val.(int64)
+					for _, val := range nums[1:] {
+						maxVal = max(maxVal, val.Val.(int64))
+					}
+					return f.Return(maxVal)
 				}
 
-				if allInts {
-					return f.Return(int64(maxVal))
+				maxVal := -math.MaxFloat64
+				for _, val := range nums {
+					maxVal = math.Max(maxVal, val.RequireFloatAllowingInt(f.i, f.callNode))
 				}
 				return f.Return(maxVal)
 			},
@@ -1307,6 +1369,16 @@ func init() {
 				minArg := f.GetArg("min")
 				maxArg := f.GetArg("max")
 
+				valInt, valIsInt := valArg.Val.(int64)
+				minInt, minIsInt := minArg.Val.(int64)
+				maxInt, maxIsInt := maxArg.Val.(int64)
+				if valIsInt && minIsInt && maxIsInt {
+					if minInt > maxInt {
+						return f.ReturnErrf(rl.ErrArgsContradict, "min must be <= max, got %d and %d", minInt, maxInt)
+					}
+					return f.Return(min(max(valInt, minInt), maxInt))
+				}
+
 				valNum := valArg.RequireFloatAllowingInt(f.i, f.callNode)
 				minNum := minArg.RequireFloatAllowingInt(f.i, f.callNode)
 				maxNum := maxArg.RequireFloatAllowingInt(f.i, f.callNode)
@@ -1315,15 +1387,7 @@ func init() {
 					return f.ReturnErrf(rl.ErrArgsContradict, "min must be <= max, got %f and %f", minNum, maxNum)
 				}
 
-				result := math.Min(math.Max(valNum, minNum), maxNum)
-
-				_, valIsInt := valArg.Val.(int64)
-				_, minIsInt := minArg.Val.(int64)
-				_, maxIsInt := maxArg.Val.(int64)
-				if valIsInt && minIsInt && maxIsInt {
-					return f.Return(int64(result))
-				}
-				return f.Return(result)
+				return f.Return(math.Min(math.Max(valNum, minNum), maxNum))
 			},
 		},
 		{
@@ -1570,6 +1634,12 @@ func init() {
 
 				encoded := encoder.EncodeToString([]byte(content))
 				return f.Return(newRadValueStr(encoded))
+			},
+		},
+		{
+			Name: FUNC_URL_ENCODE,
+			Execute: func(f FuncInvocation) RadValue {
+				return f.Return(newRadValueStr(safeQueryEscape(f.GetStr("_s").Plain())))
 			},
 		},
 		{
@@ -1945,7 +2015,6 @@ func createHttpFunctions() []BuiltInFunc {
 	for idx, httpFunc := range httpFuncs {
 		// todo handle exceptions?
 		//   - auth?
-		//   - query params help?
 		//   - generic http for other/all methods?
 		funcs[idx] = BuiltInFunc{
 			Name: httpFunc,
@@ -1971,6 +2040,15 @@ func createHttpFunctions() []BuiltInFunc {
 					}
 				}
 
+				queryArg := f.GetArg(namedArgQuery)
+				if !queryArg.IsNull() {
+					params, err := httpQueryParams(f, queryArg.RequireMap(f.i, f.callNode))
+					if err != nil {
+						return f.Return(err)
+					}
+					url = appendQueryParams(url, params)
+				}
+
 				var body *string
 				bodyArg := f.GetArg(namedArgBody)
 				jsonArg := f.GetArg(namedArgJson)
@@ -1985,12 +2063,24 @@ func createHttpFunctions() []BuiltInFunc {
 					bodyStr := ToPrintableQuoteStr(bodyArg.Val, false)
 					body = &bodyStr
 				} else if !jsonArg.IsNull() {
-					// Convert to JSON and set default Content-Type header, if no headers provided
-					bodyStr := JsonToString(RadToJsonType(jsonArg))
+					bodyStr := JsonToString(RadToJsonType(f.i, f.callNode, jsonArg))
 					body = &bodyStr
 
-					if headersArg.IsNull() {
+					if !hasHeader(headers, "Content-Type") {
 						headers["Content-Type"] = []string{"application/json"}
+					}
+				}
+
+				var timeout time.Duration
+				timeoutArg := f.GetArg(namedArgTimeout)
+				if !timeoutArg.IsNull() {
+					var ok bool
+					timeout, ok = durationFromRadValue(timeoutArg)
+					if !ok {
+						return f.ReturnErrf(rl.ErrParseDuration, "Invalid timeout %q", ToPrintableQuoteStr(timeoutArg.Val, false))
+					}
+					if timeout <= 0 {
+						return f.ReturnErrf(rl.ErrNumInvalidRange, "Timeout must be positive, got %s", ToPrintableQuoteStr(timeoutArg.Val, true))
 					}
 				}
 
@@ -1998,6 +2088,7 @@ func createHttpFunctions() []BuiltInFunc {
 
 				reqDef := NewRequestDef(method, url, headers, body)
 				reqDef.Insecure = insecure
+				reqDef.Timeout = timeout
 				response := RReq.Request(f.i.signals.Ctx(), reqDef)
 				radMap := response.ToRadMap(f.i, f.callNode)
 				return f.Return(radMap)
@@ -2040,12 +2131,12 @@ func runTrim(f FuncInvocation, trimFunc func(str RadString, chars string) RadStr
 	return f.Return(subject)
 }
 
-// extractMinMaxNums extracts float values from min/max variadic arguments.
+// extractMinMaxNums extracts the numbers from min/max variadic arguments.
 // Supports two calling patterns:
 // - Single list argument: min([1, 2, 3]) - iterates over the list's elements
 // - Multiple number arguments: min(1, 2, 3) - uses each argument as a number
-// Returns the float values, whether all values were integers, and any error.
-func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *RadValue) {
+// Returns the validated numbers (int or float), whether all of them are ints, and any error.
+func extractMinMaxNums(f FuncInvocation, funcName string) ([]RadValue, bool, *RadValue) {
 	args := f.GetList("_nums")
 
 	if args.Len() == 0 {
@@ -2060,13 +2151,13 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 				errVal := f.ReturnErrf(rl.ErrEmptyList, "Cannot find %s of empty list", funcName)
 				return nil, false, &errVal
 			}
-			nums := make([]float64, 0, innerList.LenInt())
+			nums := make([]RadValue, 0, innerList.LenInt())
 			allInts := true
 			for idx, item := range innerList.Values {
 				if _, isInt := item.Val.(int64); !isInt {
 					allInts = false
 				}
-				val, ok := item.TryGetFloatAllowingInt()
+				_, ok := item.TryGetFloatAllowingInt()
 				if !ok {
 					errVal := f.ReturnErrf(
 						rl.ErrBugTypeCheck,
@@ -2074,7 +2165,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 						funcName, TypeAsString(item), idx)
 					return nil, false, &errVal
 				}
-				nums = append(nums, val)
+				nums = append(nums, item)
 			}
 			return nums, allInts, nil
 		}
@@ -2082,7 +2173,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 
 	// Multiple arguments mode: min(1, 2, 3)
 	// Each argument must be a number (not a list)
-	nums := make([]float64, 0, args.LenInt())
+	nums := make([]RadValue, 0, args.LenInt())
 	allInts := true
 	for idx, item := range args.Values {
 		// Check if any argument is a list (error: should use single-list mode)
@@ -2096,7 +2187,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 		if _, isInt := item.Val.(int64); !isInt {
 			allInts = false
 		}
-		val, ok := item.TryGetFloatAllowingInt()
+		_, ok := item.TryGetFloatAllowingInt()
 		if !ok {
 			errVal := f.ReturnErrf(
 				rl.ErrBugTypeCheck,
@@ -2104,7 +2195,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 				funcName, TypeAsString(item), idx+1)
 			return nil, false, &errVal
 		}
-		nums = append(nums, val)
+		nums = append(nums, item)
 	}
 	return nums, allInts, nil
 }
@@ -2186,4 +2277,67 @@ func nthFromPositions(positions []int, n int) any {
 		return nil
 	}
 	return int64(positions[idx])
+}
+
+// hasHeader matches names case-insensitively, as HTTP does: the requester adds
+// each map entry as its own header, so "content-type" next to "Content-Type"
+// would send two.
+func hasHeader(headers map[string][]string, name string) bool {
+	for key := range headers {
+		if strings.EqualFold(key, name) {
+			return true
+		}
+	}
+	return false
+}
+
+// httpQueryParams flattens a query map into ordered key/value pairs; a list
+// value repeats its key, the usual convention for multi-valued parameters.
+func httpQueryParams(f FuncInvocation, query *RadMap) ([][2]string, *RadError) {
+	var params [][2]string
+	for _, key := range query.Keys() {
+		value, _ := query.Get(key)
+		keyStr, ok := queryValueString(key)
+		if !ok {
+			return nil, NewErrorStrf(
+				"Query key must be a str, int, float, or bool, got %s",
+				TypeAsString(key.Val)).SetCode(rl.ErrInvalidArgType).SetSpan(nodeSpanPtr(f.callNode))
+		}
+		values := []RadValue{value}
+		if list, ok := value.Val.(*RadList); ok {
+			values = list.Values
+		}
+		for _, v := range values {
+			str, ok := queryValueString(v)
+			if !ok {
+				return nil, NewErrorStrf(
+					"Query value for key %q must be a str, int, float, bool, or a list of them, got %s",
+					keyStr, TypeAsString(v.Val)).SetCode(rl.ErrInvalidArgType).SetSpan(nodeSpanPtr(f.callNode))
+			}
+			params = append(params, [2]string{keyStr, str})
+		}
+	}
+	return params, nil
+}
+
+func queryValueString(v RadValue) (string, bool) {
+	switch coerced := v.Val.(type) {
+	case RadString:
+		return coerced.Plain(), true
+	case int64, float64, bool:
+		return ToPrintableQuoteStr(coerced, false), true
+	default:
+		return "", false
+	}
+}
+
+// validateEnvVarName rejects names no environment can hold. os.Setenv refuses
+// them with a bare "invalid argument" while os.Unsetenv silently accepts them,
+// so both functions check here and give the same message.
+func validateEnvVarName(f FuncInvocation, name string) *RadError {
+	if name == "" || strings.ContainsAny(name, "=\x00") {
+		return NewErrorStrf("Invalid environment variable name %q", name).
+			SetCode(rl.ErrGenericRuntime).SetSpan(nodeSpanPtr(f.callNode))
+	}
+	return nil
 }

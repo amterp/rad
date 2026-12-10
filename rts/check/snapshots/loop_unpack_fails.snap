@@ -1,0 +1,255 @@
+### TITLE ###
+IndexFirstLoopFromBeforeV07
+### DESCRIPTION ###
+Index-first unpacking was removed in v0.7. Each element here is a plain value,
+so two loop variables fail on the first iteration.
+### INPUT ###
+fn f(names: str[], nums: int[], word: str):
+    for i, name in names:
+        print(i, name)
+    for idx, n in nums:
+        print(idx, n)
+    for i, c in word:
+        print(i, c)
+    xs = [x for i, x in nums]
+for i, item in ["a", "b"]:
+    print(i, item)
+### CHECK ###
+# Identifier types
+  names @ 2:20 -> str[]
+  print @ 3:9 -> dynamic
+  i @ 3:15 -> str
+  name @ 3:18 -> null
+  nums @ 4:19 -> int[]
+  print @ 5:9 -> dynamic
+  idx @ 5:15 -> int
+  n @ 5:20 -> null
+  word @ 6:17 -> str
+  print @ 7:9 -> dynamic
+  i @ 7:15 -> str
+  c @ 7:18 -> null
+  xs @ 8:5 -> <no-type>
+  x @ 8:11 -> dynamic
+  nums @ 8:25 -> int[]
+  print @ 10:5 -> dynamic
+  i @ 10:11 -> str
+  item @ 10:14 -> null
+
+# Symbol types
+  c (loop): null
+  f (fn): fn(str[], int[], str) -> void
+  i (loop): str
+  i (loop): str
+  idx (loop): int
+  item (loop): null
+  n (loop): null
+  name (loop): null
+  names (param): str[]
+  nums (param): int[]
+  word (param): str
+  x (loop): <no-type>
+  xs (local): dynamic
+
+# Diagnostics
+  [error] RAD40030 @ 2:20 - Cannot unpack str into 2 values
+    help: Use `for item in items with loop` and read `loop.idx`. See https://amterp.dev/rad/migrations/v0.7/
+  [error] RAD40030 @ 4:19 - Cannot unpack int into 2 values
+    help: Use `for item in items with loop` and read `loop.idx`. See https://amterp.dev/rad/migrations/v0.7/
+  [error] RAD40030 @ 6:17 - Cannot unpack str into 2 values
+    help: Use `for item in items with loop` and read `loop.idx`. See https://amterp.dev/rad/migrations/v0.7/
+  [error] RAD40030 @ 8:25 - Cannot unpack int into 2 values
+    help: Use `for item in items with loop` and read `loop.idx`. See https://amterp.dev/rad/migrations/v0.7/
+  [error] RAD40030 @ 9:16 - Cannot unpack str into 2 values
+    help: Use `for item in items with loop` and read `loop.idx`. See https://amterp.dev/rad/migrations/v0.7/
+
+### TITLE ###
+RowsTooShortForTheLoopVars
+### DESCRIPTION ###
+zip yields one value per list, and a list of short list literals has a known
+row length too. Unpacking more variables than a row holds fails.
+### INPUT ###
+fn f(a: int[], b: str[]):
+    for x, y, z in zip(a, b):
+        print(x, y, z)
+for p, q, r in [[1, 2], [3, 4]]:
+    print(p, q, r)
+m = {"a": 1}
+for k, v, extra in m:
+    print(k, v, extra)
+### CHECK ###
+# Identifier types
+  zip @ 2:20 -> dynamic
+  a @ 2:24 -> int[]
+  b @ 2:27 -> str[]
+  print @ 3:9 -> dynamic
+  x @ 3:15 -> int
+  y @ 3:18 -> str
+  z @ 3:21 -> null
+  print @ 5:5 -> dynamic
+  p @ 5:11 -> int
+  q @ 5:14 -> int
+  r @ 5:17 -> int
+  m @ 6:1 -> <no-type>
+  m @ 7:20 -> { str: int }
+  print @ 8:5 -> dynamic
+  k @ 8:11 -> str
+  v @ 8:14 -> null
+  extra @ 8:17 -> null
+
+# Symbol types
+  a (param): int[]
+  b (param): str[]
+  extra (loop): null
+  f (fn): fn(int[], str[]) -> void
+  k (loop): str
+  m (local): { str: int }
+  p (loop): int
+  q (loop): int
+  r (loop): int
+  v (loop): null
+  x (loop): int
+  y (loop): str
+  z (loop): null
+
+# Diagnostics
+  [error] RAD40031 @ 2:20 - Each element has 2 values, but the loop unpacks 3
+    help: Unpack fewer variables, or iterate over rows that hold enough values.
+  [error] RAD40031 @ 4:16 - Each element has 2 values, but the loop unpacks 3
+    help: Unpack fewer variables, or iterate over rows that hold enough values.
+  [error] RAD40031 @ 7:20 - A map loop takes at most 2 variables (key, value), not 3
+    help: Iterate over the map's keys and values with `for key, value in map`.
+
+### TITLE ###
+UnpacksThatCanWorkStayQuiet
+### DESCRIPTION ###
+Rows of unknown length, rows long enough, dynamic data, maps with two variables,
+a union with a list arm, zip into as many variables as lists (or fewer), and an
+empty literal all may run, so nothing is reported.
+### INPUT ###
+fn f(rows: int[][], a: int[], b: str[]):
+    for x, y, z in rows:
+        print(x, y, z)
+    for x, y in zip(a, b):
+        print(x, y)
+    for x in zip(a, b):
+        print(x)
+    for x, y in zip(a, b, fill=0):
+        print(x, y)
+mixed = [1, [2, 3]]
+for x, y in mixed:
+    print(x, y)
+data = parse_json("[]")
+for x, y in data:
+    print(x, y)
+for p, q in [[1, 2, 3]]:
+    print(p, q)
+for k, v in {"a": 1}:
+    print(k, v)
+for x, y in []:
+    print(x, y)
+### CHECK ###
+# Identifier types
+  rows @ 2:20 -> int[][]
+  print @ 3:9 -> dynamic
+  x @ 3:15 -> int
+  y @ 3:18 -> int
+  z @ 3:21 -> int
+  zip @ 4:17 -> dynamic
+  a @ 4:21 -> int[]
+  b @ 4:24 -> str[]
+  print @ 5:9 -> dynamic
+  x @ 5:15 -> int
+  y @ 5:18 -> str
+  zip @ 6:14 -> dynamic
+  a @ 6:18 -> int[]
+  b @ 6:21 -> str[]
+  print @ 7:9 -> dynamic
+  x @ 7:15 -> [int, str]
+  zip @ 8:17 -> dynamic
+  a @ 8:21 -> int[]
+  b @ 8:24 -> str[]
+  print @ 9:9 -> dynamic
+  x @ 9:15 -> dynamic
+  y @ 9:18 -> dynamic
+  mixed @ 10:1 -> <no-type>
+  mixed @ 11:13 -> (int|int[])[]
+  print @ 12:5 -> dynamic
+  x @ 12:11 -> int
+  y @ 12:14 -> null|int
+  data @ 13:1 -> <no-type>
+  parse_json @ 13:8 -> dynamic
+  data @ 14:13 -> any
+  print @ 15:5 -> dynamic
+  x @ 15:11 -> dynamic
+  y @ 15:14 -> dynamic
+  print @ 17:5 -> dynamic
+  p @ 17:11 -> int
+  q @ 17:14 -> int
+  print @ 19:5 -> dynamic
+  k @ 19:11 -> str
+  v @ 19:14 -> int
+  print @ 21:5 -> dynamic
+  x @ 21:11 -> dynamic
+  y @ 21:14 -> dynamic
+
+# Symbol types
+  a (param): int[]
+  b (param): str[]
+  data (local): any
+  f (fn): fn(int[][], int[], str[]) -> void
+  k (loop): str
+  mixed (local): (int|int[])[]
+  p (loop): int
+  q (loop): int
+  rows (param): int[][]
+  v (loop): int
+  x (loop): dynamic
+  x (loop): dynamic
+  y (loop): dynamic
+  y (loop): dynamic
+  z (loop): int
+
+# Diagnostics
+  (none)
+
+### TITLE ###
+ZipTupleRowsAssignableToTypedListOfLists
+### INPUT ###
+fn count_rows(rs: int[][]) -> int:
+    return len(rs)
+
+a = [1, 2]
+b = [3, 4]
+rows: int[][] = zip(a, b)
+n = count_rows(zip(a, b))
+print(len(rows), n)
+### CHECK ###
+# Identifier types
+  len @ 2:12 -> dynamic
+  rs @ 2:16 -> int[][]
+  a @ 4:1 -> <no-type>
+  b @ 5:1 -> <no-type>
+  rows @ 6:1 -> <no-type>
+  zip @ 6:17 -> dynamic
+  a @ 6:21 -> int[]
+  b @ 6:24 -> int[]
+  n @ 7:1 -> <no-type>
+  count_rows @ 7:5 -> fn(int[][]) -> int
+  zip @ 7:16 -> dynamic
+  a @ 7:20 -> int[]
+  b @ 7:23 -> int[]
+  print @ 8:1 -> dynamic
+  len @ 8:7 -> dynamic
+  rows @ 8:11 -> [int, int][]
+  n @ 8:18 -> int
+
+# Symbol types
+  a (local): int[]
+  b (local): int[]
+  count_rows (fn): fn(int[][]) -> int
+  n (local): int
+  rows (local): int[][]
+  rs (param): int[][]
+
+# Diagnostics
+  (none)

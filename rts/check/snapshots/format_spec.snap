@@ -1,0 +1,49 @@
+### TITLE ###
+WhitespaceLexedIntoTheSpec
+### DESCRIPTION ###
+After ':' the grammar lexes whitespace into the next token: padding ' 2',
+alignment ' <'. Each spec reports once, on the token carrying the space.
+### INPUT ###
+x = 1
+a = '{"id": 2}'
+b = '{x: <3}'
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  (none)
+
+# Diagnostics
+  [error] RAD10001 @ 2:12 - Unexpected whitespace in format specifier
+    help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
+  [error] RAD10001 @ 3:9 - Unexpected whitespace in format specifier
+    help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
+
+### TITLE ###
+WhitespaceTheGrammarSkips
+### DESCRIPTION ###
+Whitespace after an alignment or the precision dot never reaches a token, so
+these convert and format correctly and must stay quiet.
+### INPUT ###
+x = 1.0
+a = '{x:>  3}'
+b = '{x:. 2}'
+c = '{"id":2}'
+### CHECK ###
+# Identifier types
+  x @ 1:1 -> <no-type>
+  a @ 2:1 -> <no-type>
+  x @ 2:7 -> <no-type>
+  b @ 3:1 -> <no-type>
+  x @ 3:7 -> <no-type>
+  c @ 4:1 -> <no-type>
+
+# Symbol types
+  a (local): str
+  b (local): str
+  c (local): str
+  x (local): float
+
+# Diagnostics
+  (none)

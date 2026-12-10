@@ -135,7 +135,7 @@ Done! You've now got a great, convenient helper script for installing things wit
 | File header (rad docs guide/getting-started)           | Script description for `--help` |
 | Args block (rad docs guide/args)                       | `formula str`, `cask c bool`    |
 | Short flags (rad docs guide/args)                      | `cask c bool` gives `-c`        |
-| Shell commands (rad docs guide/shell-commands)         | `$\`brew info {formula}\``      |
+| Shell commands (rad docs guide/shell-commands)         | `` $`brew info {formula}` ``    |
 | String interpolation (rad docs guide/strings-advanced) | `{formula}` in shell command    |
 | `confirm()` (rad docs confirm)                         | Interactive yes/no prompt       |
 | Ternary operator (rad docs guide/basics)               | `cask ? " --cask" : ""`         |

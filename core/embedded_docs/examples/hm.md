@@ -430,7 +430,7 @@ Your notes live at `~/.rad/stashes/J8xKmN3pQrT/files/entries/` and your preferen
 | `read_file()` (rad docs read_file)               | Reading entry content in `do_show()`               |
 | `get_stash_path()` (rad docs get_stash_path)     | Getting entries paths                              |
 | Script commands (rad docs guide/script-commands) | `command show:`, `command edit:`, `command list:`  |
-| Shell commands (rad docs guide/shell-commands)   | `$\`{editor} {result.full_path}\``                 |
+| Shell commands (rad docs guide/shell-commands)   | `` $`{editor} {result.full_path}` ``               |
 | `find_paths()` (rad docs find_paths)             | Listing files in the entries directory             |
 | `get_path()` (rad docs get_path)                 | Checking if directory exists, extracting base name |
 | Custom functions (rad docs guide/functions)      | `fn do_show():`, etc.                              |

@@ -151,3 +151,22 @@ myidx = 2
 print(mylist[max(myidx, 0)])
 ### STDOUT ###
 30
+
+### TITLE ###
+Max keeps ints above 2^53 exact
+### INPUT ###
+xs = [1792183561123456789, 1792183561123456790]
+print(max(xs), type_of(max(xs)))
+print(max(1792183561123456790, 1792183561123456789))
+print(max([-1792183561123456789, -1792183561123456790]))
+### STDOUT ###
+1792183561123456790 int
+1792183561123456790
+-1792183561123456789
+
+### TITLE ###
+Max of large ints mixed with a float returns float
+### INPUT ###
+print(type_of(max([1792183561123456789, 1.5])))
+### STDOUT ###
+float

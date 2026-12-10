@@ -106,6 +106,8 @@ const (
 	ErrPromptUnanswerable             = "20047"
 	ErrShellNonZeroExit               = "20048"
 	ErrReplUnsupportedConstruct       = "20049"
+	ErrCircularData                   = "20050"
+	ErrMaxCallDepth                   = "20051"
 
 	// 3xxxx Type Errors
 	ErrTypeMismatch              Error = "30001"
@@ -147,6 +149,12 @@ const (
 	ErrConstraintTypeMismatch           Error = "40024"
 	ErrShellExprNoAccessor              Error = "40025"
 	ErrShellPostfixNotAccessor          Error = "40026"
+	ErrArgDefaultViolatesConstraint     Error = "40027"
+	ErrShellCmdWholeInterpolation       Error = "40028"
+	ErrMatchesAnchoredPartial           Error = "40029"
+	ErrLoopUnpackScalar                 Error = "40030"
+	ErrLoopUnpackArity                  Error = "40031"
+	ErrUndeclaredConstraintArg          Error = "40032"
 )
 
 func (e Error) String() string {

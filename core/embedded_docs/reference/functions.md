@@ -478,7 +478,7 @@ See also: `red`, `green`, `color_rgb`
 Sends an HTTP CONNECT to `url` and returns the response as a map. Typically used for tunnelling through a proxy.
 
 ```rad
-http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -496,7 +496,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -505,7 +509,7 @@ if r.success:
 Sends an HTTP DELETE to `url` and returns the response as a map.
 
 ```rad
-http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -523,7 +527,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -532,7 +540,7 @@ if r.success:
 Sends an HTTP GET to `url` and returns the response as a map. See `## Notes` for the response shape.
 
 ```rad
-http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -550,7 +558,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -559,7 +571,7 @@ if r.success:
 Sends an HTTP HEAD to `url` and returns the response as a map. The server returns headers without a body; the response map's `body` is omitted.
 
 ```rad
-http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -577,7 +589,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -586,7 +602,7 @@ if r.success:
 Sends an HTTP OPTIONS request to `url` and returns the response as a map. Typically used to discover the methods supported by a resource.
 
 ```rad
-http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -604,7 +620,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -613,7 +633,7 @@ if r.success:
 Sends an HTTP PATCH to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -631,7 +651,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -640,7 +664,7 @@ if r.success:
 Sends an HTTP POST to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -658,7 +682,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -667,7 +695,7 @@ if r.success:
 Sends an HTTP PUT to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -685,7 +713,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -694,7 +726,7 @@ if r.success:
 Sends an HTTP TRACE to `url` and returns the response as a map. Often disabled at the server for security; expect failures against modern endpoints.
 
 ```rad
-http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -712,9 +744,36 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
+
+### url_encode
+
+Percent-encodes a string so it can be placed in a URL as a query key or value.
+
+```rad
+url_encode(_s: str) -> str
+```
+
+```rad
+url_encode("a b&c")              // -> "a%20b%26c"
+url_encode("x=1/2?")             // -> "x%3D1%2F2%3F"
+url_encode("café")               // -> "caf%C3%A9"
+
+url = "https://api.example.com/search?q={url_encode('rock & roll')}"
+```
+
+Every character except letters, digits and `-`, `_`, `.`, `~` is encoded, including `/`, `&`, `=`,
+`?`, `#` and `+`. Spaces become `%20`, not `+`.
+
+A URL built with `url_encode` is safe to pass to the `http_*` functions: they leave
+already-encoded values as they are rather than encoding them twice. For query parameters,
+the `http_*` functions' `query` argument does this encoding for you.
 
 ## IO
 
@@ -1360,6 +1419,7 @@ zip([1, 2, 3, 4], ["a", "b"])             // -> [[1, "a"], [2, "b"]]
 
 // With fill value for unequal lengths
 zip([1, 2, 3, 4], ["a", "b"], fill="-")   // -> [[1, "a"], [2, "b"], [3, "-"], [4, "-"]]
+zip([1, 2, 3], ["a"], fill=null)        // -> [[1, "a"], [2, null], [3, null]]
 
 // Strict mode (errors on length mismatch)  
 zip([1, 2, 3], ["a", "b"], strict=true)   // -> Error: Lists must have the same length
@@ -1374,6 +1434,7 @@ zip([1, 2, 3], ["a", "b"], strict=true)   // -> Error: Lists must have the same 
 | `fill`    | `any?`         | Value to fill shorter lists (optional)   |
 
 - By default, truncates to the shortest list length
+- Passing `fill`, even `fill=null`, pads shorter lists to the longest list length
 - Cannot use `strict=true` with `fill` parameter (mutually exclusive)
 - Returns error if `strict=true` and lists have different lengths
 
@@ -1729,6 +1790,9 @@ JSON: strings are escaped and quoted, including top-level ones. HTML characters
 (`<`, `>`, `&`) are not escaped. `null` serializes to `"null"`.
 
 Map keys are currently emitted in alphabetical order, not insertion order.
+
+A list or map that contains itself has no JSON form and stops the script with
+RAD20050.
 
 See also: `parse_json`, `pprint`
 
@@ -2098,6 +2162,9 @@ matches("abc", "(")                    // -> error: invalid regex
 Unlike `split` and `replace`, `matches` has no `regex` parameter and always treats `_pattern`
 as a regex. A literal `matches` would just be `==` (full match) or a substring test (partial),
 neither of which needs a function.
+
+Full-string mode wraps the pattern as `^(?:pattern)$`, so a leading `^` adds nothing there. For
+a prefix check, keep the `^` and pass `partial=true`: `matches(line, "^#", partial=true)`.
 
 See also: `replace`, `split`
 
@@ -2498,6 +2565,25 @@ is_defined("name")     // -> true
 is_defined("age")      // -> false
 ```
 
+### set_env
+
+Sets an environment variable for the rest of the script and every command it runs afterward.
+
+```rad
+set_env(_var: str, _value: str) -> error?
+```
+
+```rad
+set_env("API_URL", "https://staging.example.com")
+print(get_env("API_URL"))      // -> "https://staging.example.com"
+set_env("RETRIES", str(3))     // -> values are strings; convert others with str()
+```
+
+Overwrites the variable if it is already set. The change is visible to `get_env` and to shell
+commands the script runs later, but not to the shell that started the script.
+
+Returns an error if the name is empty or contains `=` or a NUL character.
+
 ### signal_ignore
 
 Installs OS-level `SIG_IGN` for one or more signals, so the process is not woken
@@ -2649,6 +2735,24 @@ type_of(fn() 1)          // -> "function"
 // type_of(parse_int("xx")) // -> "error"
 ```
 
+### unset_env
+
+Removes an environment variable for the rest of the script and every command it runs afterward.
+
+```rad
+unset_env(_var: str) -> error?
+```
+
+```rad
+unset_env("HTTP_PROXY")
+print(get_env("HTTP_PROXY"))   // -> ""
+```
+
+Unsetting a variable that is not set does nothing. Like `set_env`, the change does not reach the
+shell that started the script.
+
+Returns an error if the name is empty or contains `=` or a NUL character.
+
 ## Time
 
 ### format_epoch
@@ -2774,12 +2878,21 @@ print(time.epoch.seconds)     // -> epoch at midnight local time
 time = parse_date("2026-03-22T14:30:00Z")
 print(time.hour)              // -> 14 (or local equivalent)
 
+time = parse_date("2026-05-04T23:35:52.000+0000")  // offset without a colon, as Jira writes it
+time = parse_date("2026-03-22 14:30")              // seconds are optional
+
+// A bare time of day means today
+time = parse_date("14:30")
+print(time.date)              // -> today's date
+
 // Custom format for non-standard date strings
 time = parse_date("22/03/2026", format="DD/MM/YYYY")
 print(time.date)              // -> "2026-03-22"
 
 time = parse_date("22.03.2026 14:30", format="DD.MM.YYYY HH:mm")
 print(time.hour, time.minute) // -> 14 30
+
+time = parse_date("22/03/2026 14:30 +0530", format="DD/MM/YYYY HH:mm ZZ")
 
 // Timezone conversion
 time = parse_date("2026-03-22T14:30:00Z", tz="America/Chicago")
@@ -2802,20 +2915,24 @@ time = parse_date("bad input") catch:
 
 - `YYYY-MM-DD` (e.g., `2026-03-22`)
 - `YYYY-MM-DDTHH:mm:ss` (e.g., `2026-03-22T14:30:00`)
-- `YYYY-MM-DDTHH:mm:ssZ` or with offset (e.g., `2026-03-22T14:30:00+05:00`)
+- `YYYY-MM-DDTHH:mm:ssZ` or with offset, with or without a colon (e.g., `2026-03-22T14:30:00+05:00`,
+  `2026-03-22T14:30:00+0500`)
 - `YYYY-MM-DD HH:mm:ss` (space-separated)
-- All of the above with optional fractional seconds (e.g., `.123456`)
+- All of the above with optional fractional seconds (e.g., `.123456`), or without seconds (e.g.,
+  `2026-03-22 14:30`)
+- `HH:mm` or `HH:mm:ss` alone (e.g., `14:30`), meaning that time today in the `tz` timezone
 
 **Format tokens** (for the `format` parameter):
 
-| Token  | Meaning               | Example |
-| ------ | --------------------- | ------- |
-| `YYYY` | 4-digit year          | `2026`  |
-| `MM`   | 2-digit month (01-12) | `03`    |
-| `DD`   | 2-digit day (01-31)   | `22`    |
-| `HH`   | 2-digit hour, 24h     | `14`    |
-| `mm`   | 2-digit minute        | `30`    |
-| `ss`   | 2-digit second        | `00`    |
+| Token  | Meaning                            | Example |
+| ------ | ---------------------------------- | ------- |
+| `YYYY` | 4-digit year                       | `2026`  |
+| `MM`   | 2-digit month (01-12)              | `03`    |
+| `DD`   | 2-digit day (01-31)                | `22`    |
+| `HH`   | 2-digit hour, 24h                  | `14`    |
+| `mm`   | 2-digit minute                     | `30`    |
+| `ss`   | 2-digit second                     | `00`    |
+| `ZZ`   | UTC offset without a colon, or `Z` | `+0530` |
 
 All other characters in the format string are treated as literal separators. Format strings should
 contain only tokens and separators - avoid embedding prose text, as tokens like `mm` and `ss` will be

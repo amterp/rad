@@ -62,7 +62,7 @@ var (
 	FlagCstTree              BoolRadArg
 	FlagAstTree              BoolRadArg
 	FlagRadArgsDump          BoolRadArg
-	FlagMockResponse         StringRadArg
+	FlagMockResponse         StringListRadArg
 	FlagTlsInsecure          BoolRadArg
 	FlagInteractive          BoolRadArg
 	FlagReply                StringListRadArg
@@ -233,19 +233,17 @@ func CreateAndRegisterGlobalFlags(invocationType InvocationType) []RadArg {
 	FlagRadArgsDump.SetBypassValidation(true)
 	hideFromUsageIfHaveScript(&FlagRadArgsDump.hidden)
 
-	// todo more descriptive placeholder than ra's default "str", via
-	//  SetUsagePlaceholder("pattern:filePath")
-	FlagMockResponse = NewStringRadArg(
+	FlagMockResponse = NewStringListRadArg(
 		FLAG_MOCK_RESPONSE,
 		"",
-		"Add mock response for json requests (pattern:filePath)",
-		false,
-		"",
-		nil,
-		nil,
+		"Add mock response for json requests. Repeatable; the first matching pattern wins.",
+		// As with --reply: an empty default keeps a global flag from being treated as required.
+		true,
+		[]string{},
 		NO_CONSTRAINTS,
 		NO_CONSTRAINTS,
 	)
+	FlagMockResponse.SetUsagePlaceholder("regex:path")
 	hideFromUsageIfHaveScript(&FlagMockResponse.hidden)
 
 	FlagReply = NewStringListRadArg(

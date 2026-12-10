@@ -41,8 +41,8 @@ func TestStructurePreserved(t *testing.T) {
 		in := in
 		t.Run(in.name, func(t *testing.T) {
 			t.Parallel()
-			raw, _, _, ok := formatRaw(normalizeLineEndings(in.src))
-			if !ok {
+			raw, _, _, err := formatRaw(normalizeLineEndings(in.src))
+			if err != nil {
 				t.Skipf("input has parse errors: %s", in.name)
 			}
 			before := dumpStructure(t, normalizeLineEndings(in.src))

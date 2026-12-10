@@ -655,7 +655,7 @@ Full list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 ### RAD20010: User Input Error
 
-An error occurred while reading user input from an interactive prompt - such as `input()`, `confirm()`, or the confirmation prompt shown before a shell command (`confirm $\`...\`` or `--confirm-shell`).
+An error occurred while reading user input from an interactive prompt - such as `input()`, `confirm()`, or the confirmation prompt shown before a shell command (``confirm $`...` `` or `--confirm-shell`).
 
 This usually happens in one of two ways:
 
@@ -837,8 +837,8 @@ x = round(3.14159, -2)  // Error: precision must be non-negative
 #### How to Fix
 
 Check that values are within the bounds the operation accepts. For example,
-`round` requires a non-negative precision, `to_json` a non-negative indent, and
-`range` a non-zero step.
+`round` requires a non-negative precision, `to_json` a non-negative indent,
+`range` a non-zero step, and the `http_*` functions a positive `timeout`.
 
 (An integer *literal* that doesn't fit in an int64 is a separate, compile-time
 error - see RAD40015.)
@@ -1407,7 +1407,8 @@ As a workaround, try restructuring the problematic code - sometimes a different 
 
 ### RAD20043: Failed to Parse Duration
 
-A string passed to `parse_duration` could not be interpreted as a valid duration.
+A string passed to `parse_duration`, or as the `timeout` of an `http_*` function, could not be
+interpreted as a valid duration.
 
 #### Example
 
@@ -1446,11 +1447,11 @@ parse_date("22/03/2026", format="DD/MM/YYYY")      // OK: custom format
 
 When no `format` is specified, `parse_date` tries these formats:
 
-- `YYYY-MM-DDTHH:mm:ssZ` or `...+HH:MM` (RFC 3339, with optional fractional seconds)
-- `YYYY-MM-DD HH:mm:ss+HH:MM` (space-separated with timezone offset, with optional fractional seconds)
-- `YYYY-MM-DDTHH:mm:ss` (ISO datetime, with optional fractional seconds)
-- `YYYY-MM-DD HH:mm:ss` (space-separated, with optional fractional seconds)
+- `YYYY-MM-DDTHH:mm:ss` or `YYYY-MM-DD HH:mm:ss`, with optional fractional seconds
+- The same without seconds (e.g. `2026-03-22 14:30`)
+- Any of the above with `Z` or an offset, with or without a colon (`+05:00`, `+0500`)
 - `YYYY-MM-DD` (date only)
+- `HH:mm` or `HH:mm:ss` alone, meaning that time today in the `tz` timezone
 
 #### Format Tokens
 
@@ -1464,6 +1465,7 @@ When using the `format` parameter, these tokens are available:
 | `HH`   | 2-digit hour (24h)| `14`    |
 | `mm`   | 2-digit minute    | `30`    |
 | `ss`   | 2-digit second    | `00`    |
+| `ZZ`   | UTC offset without a colon, or `Z` | `+0530` |
 
 Note: `MM` (uppercase) is month, `mm` (lowercase) is minute. Mixing these
 up will produce wrong results or parse errors.
@@ -1588,7 +1590,7 @@ Answers are matched by kind, which is what the blank names. Nothing needs escapi
 
 | Prompt | Blank | Answer |
 |---|---|---|
-| `confirm`, `confirm $\`...\`` | `<yes\|no>` | `yes` / `no` (also `y`, `n`, `true`, `false`) |
+| `confirm`, ``confirm $`...` `` | `<yes\|no>` | `yes` / `no` (also `y`, `n`, `true`, `false`) |
 | `input` | `<value>` | the rest of the value, taken verbatim |
 | `pick`, `pick_kv`, `pick_from_resource` | `<option>` | one option, matched exactly |
 | `multipick` | `<option,...>` | comma-separated; `\,` for a literal comma, `\\` for a backslash |
@@ -1886,6 +1888,89 @@ rad greet.rad --name world
 
 - `rad docs guide/repl` - what a session can and cannot do
 - `rad docs guide/args` - declaring a script's command-line interface
+
+### RAD20050: Circular Data Cannot Become JSON
+
+A list or map contains itself, directly or through other lists and maps, and
+something tried to turn it into JSON. JSON has no way to refer back to a value
+it already holds, so circular data has no JSON form.
+
+`to_json`, `pprint`, the `json=` argument of the `http_*` functions, saving
+stash state, and `rad` blocks over a list or map all convert to JSON.
+
+#### Example
+
+```rad
+node = {"name": "root"}
+node["parent"] = node   // node now contains itself
+
+print(to_json(node))
+```
+
+`print(node)` still works and shows the loop as `{...}`:
+
+```
+{ "name": "root", "parent": {...} }
+```
+
+#### How to Fix
+
+Store something that identifies the other value, such as its name or index,
+instead of the value itself:
+
+```rad
+nodes = {"root": {"name": "root", "parent": null}}
+nodes["child"] = {"name": "child", "parent": "root"}
+
+print(to_json(nodes))
+```
+
+### RAD20051: Maximum Call Depth Exceeded
+
+A chain of function calls went more than 10,000 calls deep without returning.
+This almost always means a recursive function never reaches the case that
+stops it.
+
+#### Example
+
+```rad
+fn countdown(n):
+    print(n)
+    return countdown(n - 1)   // nothing stops at 0
+
+countdown(3)
+```
+
+The error's stack shows the most recent calls first, so the function that
+keeps calling itself is usually at the top. The middle of a deep stack is
+left out.
+
+#### How to Fix
+
+Give the recursion a base case that returns without calling again:
+
+```rad
+fn countdown(n):
+    if n < 0:
+        return
+    print(n)
+    return countdown(n - 1)
+
+countdown(3)
+```
+
+Two functions that call each other (`a` calls `b`, `b` calls `a`) need the
+same: some path through one of them has to return.
+
+If the recursion is correct but genuinely needs to go deeper than 10,000
+calls, rewrite it as a loop:
+
+```rad
+n = 20000
+while n >= 0:
+    print(n)
+    n -= 1
+```
 
 ## Type Errors (RAD3xxxx)
 
@@ -2199,6 +2284,10 @@ Functions like `parse_int`, `parse_float`, and `parse_json` return a union of a
 success type and `error` (e.g. `int | error`). At runtime, if the call fails and
 nothing handles the error, the script halts. The checker points this out so the
 failure path is a deliberate choice rather than an accident.
+
+Calls whose arguments rule out the failure stay quiet: `clamp(x, 0, 10)`,
+`round(x)`, `truncate(s, 20)`, and `min(a, b)` over numbers. `round(x, n)` with a
+variable `n` is still flagged, since a negative `n` would fail.
 
 Note this is a hint, not an error: the script still runs, and succeeds whenever
 the call succeeds. The success type flows on (`port` above is `int`), so later
@@ -2835,13 +2924,28 @@ version = "1.2.3"
 print(replace(version, ".", "-"))   // -> "1-2-3", no escaping needed
 ```
 
+##### Doubled Backslashes
+
+Old scripts often split output on `'\\n'`. Under the regex default that matched a
+newline. Read literally, it is a backslash followed by an `n`, which real output
+never contains, so every line comes back as one element:
+
+```rad
+out = "a\nb\nc"
+print(split(out, '\\n'))   // -> ["a\nb\nc"], one element
+print(split(out, "\n"))    // -> ["a", "b", "c"]
+```
+
+Write the escape with a single backslash. The same applies to `\\t` and `\\r\\n`.
+
 #### Ignore It When
 
 The heuristic looks for constructs that rarely appear in literal text: `\d`,
 `\s`, a bracketed class, a group, a quantifier, alternation with branches on both
-sides, or a leading `^` / trailing `$`. Real text does sometimes contain those -
-`"C++"` and `"a|b"` are perfectly good literal separators. The warning is advice,
-not a verdict.
+sides, a leading `^` / trailing `$`, or a pattern made only of doubled-backslash
+escapes like `'\\n'`. Real text does sometimes contain those - `"C++"` and
+`"a|b"` are perfectly good literal separators. The warning is advice, not a
+verdict.
 
 See `rad docs migrations/v0.12` for the full picture, and
 `rad check --from-logs all` to sweep every script you've run recently.
@@ -2885,8 +2989,8 @@ string, so it is the wrong tool if you also need `{name}` to expand.
 #### Why This Is a Warning
 
 The rule is syntactic: it fires only when the interpolated expression is
-itself a literal. Interpolating a variable that happens to hold a constant
-is fine and stays quiet.
+itself a literal with no format spec. Interpolating a variable that happens to
+hold a constant is fine and stays quiet.
 
 ```rad
 digits = 4
@@ -2894,6 +2998,7 @@ name = "ana"
 print("{digits}")      // no warning
 print("{2 + 2}")       // no warning
 print("{name:<12}|")   // no warning - 12 is a format width, not the value
+print("{'Name':<12}|") // no warning - the format spec is the effect
 ```
 
 ### RAD40018: Misleading Shell Capture Name
@@ -3435,3 +3540,257 @@ has no meaning at all. There's no version of them worth keeping working.
 - `rad docs migrations/v0.12` - the full change and its rationale
 - `rad docs RAD40025` - using a command as a value with no accessor
 - `rad docs guide/shell-commands` - the three command forms
+
+### RAD40027: Default Breaks Its Own Constraint
+
+An arg's default value fails a constraint declared on that same arg.
+
+```rad
+args:
+    start str = ""
+    start regex r"^[0-9]{2}$"   // Error: "" isn't two digits
+```
+
+#### How to Fix
+
+Make the two agree. Either pick a default the constraint accepts:
+
+```rad
+args:
+    start str = "00"
+    start regex r"^[0-9]{2}$"
+```
+
+or relax the constraint so the default fits. For an "unset" default, an optional
+arg is often what you meant:
+
+```rad
+args:
+    start str?
+    start regex r"^[0-9]{2}$"
+```
+
+Every constraint is checked the same way: `enum` and `regex` on a `str` default,
+`range` on an `int` or `float` default, and `len` on how many values a list
+default holds. A list default is checked element by element, like values passed
+on the command line.
+
+#### Why This Is an Error
+
+For `enum` and `regex`, Rad validates the default when it registers the arg, so
+the script fails on every run - `--help` included - before any of its code runs.
+
+A `range` or `len` default isn't validated at registration, so the script runs
+with it. But a user who typed that same value would be rejected, which means the
+constraint doesn't describe what the script actually accepts. Either the default
+or the constraint is wrong.
+
+A `regex` that doesn't compile is reported as RAD20024, the same code the
+runtime uses.
+
+#### See Also
+
+- `rad docs guide/args` - declaring args and their constraints
+- `rad docs RAD40024` - a constraint that doesn't fit the arg's type
+
+### RAD40028: Shell Command Is One Interpolation
+
+A shell command's whole body is a single string variable, so the string runs as
+one quoted word instead of as a command line.
+
+```rad
+cmd = "echo hi there"
+$`{cmd}`   // looks for a program named "echo hi there", exits 127
+```
+
+Rad quotes every interpolated value as one argument, which is what keeps a path
+with spaces in one piece. When the interpolation is the whole command, that one
+argument is the program name.
+
+#### How to Fix
+
+Run a command held in a string with `$` directly:
+
+```rad
+cmd = "echo hi there"
+$cmd
+```
+
+`$cmd` hands the string to the shell as written, so it splits into words the way
+the command line would. For a command assembled from parts, a list is safer,
+since each element stays one argument however many spaces it holds:
+
+```rad
+path = "my file.txt"
+cmd = ["wc", "-l", path]
+$cmd
+```
+
+#### Ignore It When
+
+The variable always holds a single word with no spaces, such as `editor =
+"vim"`. `` $`{editor}` `` runs fine then, which is why this is a warning and not
+an error - but `$editor` works too and keeps working if the value grows a flag.
+
+A list variable never triggers this: `` $`{argv}` `` expands to one argument per
+element, which is the right way to run an argv list.
+
+See `rad docs migrations/v0.12` for the quoting change behind this.
+
+### RAD40029: matches() Pattern Starts With `^`
+
+`matches()` checks the whole string by default, so a pattern that starts with `^`
+but has an open end usually means a prefix search that forgot `partial=true`.
+
+```rad
+line = "# Heading"
+matches(line, r"^#{1,6}\s")   // false: the pattern must cover the whole line
+```
+
+`matches()` wraps the pattern as `^(?:pattern)$`, so the `^` you wrote adds
+nothing, and `#{1,6}\s` has to match all of `"# Heading"` - which it doesn't.
+
+#### How to Fix
+
+For a prefix (or any substring) search, pass `partial=true`:
+
+```rad
+line = "# Heading"
+matches(line, r"^#{1,6}\s", partial=true)   // true
+```
+
+If you did mean the whole string, drop the `^`, which is already implied:
+
+```rad
+code = "42"
+matches(code, r"\d+")   // true
+```
+
+#### Ignore It When
+
+The pattern already covers the whole string and the `^` is only redundant, as in
+`r"^\d+"` checked against `"42"`. That call works; this is a hint, not a
+warning, for exactly that reason.
+
+The hint stays quiet when the pattern ends in `$`, `\z`, `.*` or `.+`, when it
+uses the `(?m)` flag, and when `partial` is anything other than a literal
+`false`.
+
+### RAD40030: Loop Unpacks Plain Values
+
+A `for` loop names two or more variables, but each element it iterates is a
+single value, so there is nothing to unpack.
+
+```rad
+names = ["alice", "bob"]
+for i, name in names:   // Error: each element is one str
+    print(i, name)
+```
+
+With several loop variables, Rad unpacks each element as a list across them, as
+in `for name, age in [["alice", 30]]`. A string, number or map element can't be
+split that way, and the loop fails on its first iteration.
+
+#### How to Fix
+
+The example above is the index-first loop Rad used before v0.7. To get the index
+now, name the loop context with `with` and read `idx` from it:
+
+```rad
+names = ["alice", "bob"]
+for name in names with loop:
+    print(loop.idx, name)
+```
+
+If the elements are maps and you meant to read two fields, take one variable and
+index into it:
+
+```rad
+people = [{"name": "alice", "age": 30}]
+for person in people:
+    print(person.name, person.age)
+```
+
+#### See Also
+
+- `rad docs migrations/v0.7` - why index-first loops were replaced
+- `rad docs RAD40031` - the elements are lists, but too short
+
+### RAD40031: Loop Unpacks More Values Than Each Element Has
+
+A `for` loop names more variables than each element holds, so the loop fails on
+its first iteration.
+
+```rad
+names = ["alice", "bob"]
+ages = [30, 40]
+for name, age, city in zip(names, ages):   // Error: each row has 2 values
+    print(name, age, city)
+```
+
+Each element is unpacked across the loop variables in order, and it needs at
+least one value per variable. Extra values are fine; too few are not. `zip`
+returns one value per list it was given, and a list of list literals has a known
+length too.
+
+A map loop is a special case: it yields a key and a value, so it takes one or
+two variables, never three.
+
+#### How to Fix
+
+Unpack as many variables as each element holds:
+
+```rad
+names = ["alice", "bob"]
+ages = [30, 40]
+for name, age in zip(names, ages):
+    print(name, age)
+```
+
+or add the missing data to the rows, such as a third list to `zip`.
+
+#### See Also
+
+- `rad docs RAD40030` - the elements aren't lists at all
+
+### RAD40032: Constraint Names an Undeclared Arg
+
+A `requires` or `excludes` constraint names an arg that the script never
+declared, usually because of a typo.
+
+```rad
+args:
+    since str?
+    until str?
+    since excludes untill   // Error: there's no arg called 'untill'
+```
+
+#### How to Fix
+
+Name an arg that's declared and in scope:
+
+```rad
+args:
+    since str?
+    until str?
+    since excludes until
+```
+
+A renamed arg can be named by the name the script uses or by its flag name, so
+both of these work:
+
+```rad
+args:
+    since str?
+    from_ "from" str?
+    since excludes from_    // the script's name
+    since excludes from     // the flag name, --from
+```
+
+Inside a `command` block, a constraint can name the command's own args, the
+args of the commands it sits inside, and the top-level `args:`. It can't name
+args that belong to a sibling command.
+
+#### See Also
+
+- `rad docs guide/args` - declaring args and their constraints

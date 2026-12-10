@@ -26,5 +26,5 @@ func Test_Fmt_Check_MixedListsOnlyUnformatted(t *testing.T) {
 
 func Test_Fmt_Check_UnparseableErrorsOnStderr(t *testing.T) {
 	setupAndRunArgs(t, "fmt", "--check", "./rad_scripts/invalid.rad", "--color=never")
-	assertError(t, 1, "./rad_scripts/invalid.rad: could not parse, skipping.\n")
+	assertError(t, 1, "./rad_scripts/invalid.rad: syntax error at 1:9 near '2', skipping (run 'rad check ./rad_scripts/invalid.rad' for details).\n")
 }

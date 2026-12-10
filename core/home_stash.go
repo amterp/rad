@@ -74,7 +74,7 @@ func (r *RadHome) SaveState(i *Interpreter, node rl.Node, value RadValue) *RadEr
 
 	path := r.resolveScriptStatePath()
 
-	json := RadToJsonType(value)
+	json := RadToJsonType(i, node, value)
 	err := com.CreateFilePathAndWriteJson(path, json)
 	if err != nil {
 		i.emitErrorf(rl.ErrFileWrite, node, "Failed to save state: %s", err)

@@ -274,11 +274,12 @@ a = parse_date("not-a-date") catch:
 	print(a)
 a = parse_date("not-a-date")
 ### STDOUT ###
-Failed to parse date "not-a-date". Supported formats: YYYY-MM-DD, YYYY-MM-DDTHH:mm:ss, YYYY-MM-DD HH:mm:ss (with optional timezone offset and fractional seconds). Use 'format' to specify a custom format, e.g. parse_date("not-a-date", format="DD/MM/YYYY").
+Failed to parse date "not-a-date". Supported formats: YYYY-MM-DD, YYYY-MM-DDTHH:mm[:ss], YYYY-MM-DD HH:mm[:ss] (with optional timezone offset and fractional seconds), and HH:mm[:ss] for a time today. Use 'format' to specify a custom format, e.g. parse_date("not-a-date", format="DD/MM/YYYY").
 ### STDERR ###
 error[RAD20044]: Failed to parse date "not-a-date". Supported formats: YYYY-MM-DD,
-  YYYY-MM-DDTHH:mm:ss, YYYY-MM-DD HH:mm:ss (with optional timezone offset and fractional seconds).
-  Use 'format' to specify a custom format, e.g. parse_date("not-a-date", format="DD/MM/YYYY").
+  YYYY-MM-DDTHH:mm[:ss], YYYY-MM-DD HH:mm[:ss] (with optional timezone offset and fractional
+  seconds), and HH:mm[:ss] for a time today. Use 'format' to specify a custom format, e.g.
+  parse_date("not-a-date", format="DD/MM/YYYY").
   --> <script>:3:5
   |
 2 |     print(a)
@@ -400,3 +401,77 @@ Func_ParseEpochWeekday
 print(parse_epoch(1712345678, tz="UTC").weekday)
 ### STDOUT ###
 5
+
+### TITLE ###
+Func ParseDateNumericOffsetWithoutColon
+### INPUT ###
+print(parse_date("2026-05-04T23:35:52.000+0000", tz="UTC"))
+print(parse_date("2026-05-04T23:35:52+0530", tz="UTC").time)
+print(parse_date("2026-05-04T23:35:52-0500", tz="UTC").time)
+print(parse_date("2026-05-04 23:35:52+0000", tz="UTC").time)
+### STDOUT ###
+{ "date": "2026-05-04", "year": 2026, "month": 5, "day": 4, "weekday": 1, "hour": 23, "minute": 35, "second": 52, "time": "23:35:52", "epoch": { "seconds": 1777937752, "millis": 1777937752000, "nanos": 1777937752000000000 } }
+18:05:52
+04:35:52
+23:35:52
+
+### TITLE ###
+Func ParseDateMinutePrecision
+### INPUT ###
+print(parse_date("2026-05-04T14:30", tz="UTC").time)
+print(parse_date("2026-05-04 14:30", tz="UTC").time)
+print(parse_date("2026-05-04T14:30Z", tz="UTC").time)
+print(parse_date("2026-05-04T14:30+02:00", tz="UTC").time)
+print(parse_date("2026-05-04 14:30-0500", tz="UTC").time)
+### STDOUT ###
+14:30:00
+14:30:00
+14:30:00
+12:30:00
+19:30:00
+
+### TITLE ###
+Func ParseDateBareTimeIsToday
+### INPUT ###
+a = parse_date("14:30")
+print(a.date, a.time)
+a = parse_date("09:05:12")
+print(a.date, a.time)
+a = parse_date("09:05:12.5")
+print(a.date, a.time)
+### STDOUT ###
+2019-12-13 14:30:00
+2019-12-13 09:05:12
+2019-12-13 09:05:12
+
+### TITLE ###
+Func ParseDateBareTimeUsesTodayInTz
+### INPUT ###
+// The fixed clock is 2019-12-13 14:15 UTC, already the 14th at UTC+14.
+a = parse_date("09:00", tz="Pacific/Kiritimati")
+print(a.date, a.time)
+### STDOUT ###
+2019-12-14 09:00:00
+
+### TITLE ###
+Func ParseDateFormatNumericOffset
+### INPUT ###
+a = parse_date("04/05/2026 23:35 +0530", format="DD/MM/YYYY HH:mm ZZ", tz="UTC")
+print(a.date, a.time)
+a = parse_date("2026-05-04T23:35:52Z", format="YYYY-MM-DDTHH:mm:ssZZ", tz="UTC")
+print(a.date, a.time)
+### STDOUT ###
+2026-05-04 18:05:00
+2026-05-04 23:35:52
+
+### TITLE ###
+Func ParseDateRejectsMalformedTimes
+### INPUT ###
+for s in ["25:00", "14:3", "2026-05-04T14", "2026-05-04T14:30+05:3"]:
+    a = parse_date(s) catch:
+        print("error:", s)
+### STDOUT ###
+error: 25:00
+error: 14:3
+error: 2026-05-04T14
+error: 2026-05-04T14:30+05:3

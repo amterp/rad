@@ -286,6 +286,26 @@ func TestAssign_TuplesMatchPositionwise(t *testing.T) {
 	assert.False(t, intStr.IsAssignableFrom(intStrBool))
 }
 
+func TestAssign_ListAcceptsMatchingTuple(t *testing.T) {
+	intList := rl.NewListType(rl.NewIntType())
+	floatList := rl.NewListType(rl.NewFloatType())
+	intOrStrList := rl.NewListType(rl.NewUnionType(rl.NewIntType(), rl.NewStrType()))
+	intInt := rl.NewTupleType(rl.NewIntType(), rl.NewIntType())
+	intStr := rl.NewTupleType(rl.NewIntType(), rl.NewStrType())
+	unionElemTup := rl.NewTupleType(rl.NewUnionType(rl.NewIntType(), rl.NewStrType()), rl.NewIntType())
+
+	assert.True(t, intList.IsAssignableFrom(intInt))
+	assert.True(t, floatList.IsAssignableFrom(intInt))
+	assert.True(t, intOrStrList.IsAssignableFrom(intStr))
+	assert.True(t, intOrStrList.IsAssignableFrom(unionElemTup))
+	assert.False(t, intList.IsAssignableFrom(intStr))
+	assert.False(t, intList.IsAssignableFrom(unionElemTup))
+
+	// Nested: zip(int[], int[]) produces [int, int][], which must flow into int[][].
+	assert.True(t, rl.NewListType(intList).IsAssignableFrom(rl.NewListType(intInt)))
+	assert.False(t, rl.NewListType(intList).IsAssignableFrom(rl.NewListType(intStr)))
+}
+
 func TestAssign_MapsInvariant(t *testing.T) {
 	mapStrInt := rl.NewMapType(rl.NewStrType(), rl.NewIntType())
 	mapStrFloat := rl.NewMapType(rl.NewStrType(), rl.NewFloatType())

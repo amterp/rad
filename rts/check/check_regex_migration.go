@@ -62,18 +62,34 @@ func (c *RadCheckerImpl) addRegexPatternWithoutRegexArgWarnings(resolved *Resolv
 			return
 		}
 		text := patternText(pattern)
-		signal, found := regexSignal(text)
-		if !found {
+		var msg, suggestion string
+		if controlEscapeOnly(text) {
+			// Quote the source rather than the processed text: the user wrote
+			// '\\n', and echoing back `\n` would read as the newline they meant.
+			written := truncate(safeSlice(c.src, pattern.Span().StartByte, pattern.Span().EndByte), 20)
+			if len(text) == 2 {
+				what := controlEscapeNames[text[1]]
+				msg = written + " is a backslash and a letter, not a " + what + ", and " +
+					name + "() matches it literally"
+				suggestion = "Use a single backslash ('" + text + "') for a real " + what
+			} else {
+				msg = written + " is backslashes and letters, not control characters, and " +
+					name + "() matches it literally"
+				suggestion = "Use single backslashes ('" + text + "') for the real characters"
+			}
+			suggestion += ", or pass regex=true - otherwise it silently matches nothing. " +
+				"See https://amterp.dev/rad/migrations/v0.12/"
+		} else if signal, found := regexSignal(text); found {
+			msg = "'" + truncate(text, 20) + "' reads as a regex ('" + signal + "'), but " +
+				name + "() matches it literally"
+			// "Silently" is the load-bearing word and stays inline: the failure
+			// mode is a wrong answer with no error, so a reader who skims this
+			// and moves on has no second chance to notice.
+			suggestion = "Pass regex=true, or ignore this if the text really is literal - " +
+				"otherwise it silently matches nothing. See https://amterp.dev/rad/migrations/v0.12/"
+		} else {
 			return
 		}
-
-		msg := "'" + truncate(text, 20) + "' reads as a regex ('" + signal + "'), but " +
-			name + "() matches it literally"
-		// "Silently" is the load-bearing word and stays inline: the failure mode
-		// is a wrong answer with no error, so a reader who skims this and moves
-		// on has no second chance to notice.
-		suggestion := "Pass regex=true, or ignore this if the text really is literal - " +
-			"otherwise it silently matches nothing. See https://amterp.dev/rad/migrations/v0.12/"
 
 		diag := NewDiagnosticWarnFromSpan(pattern.Span(), c.src, msg, rl.ErrRegexPatternWithoutRegexArg)
 		diag.Suggestion = &suggestion
@@ -228,6 +244,33 @@ func regexSignal(pattern string) (string, bool) {
 	}
 
 	return "", false
+}
+
+var controlEscapeNames = map[byte]string{
+	'n': "newline",
+	't': "tab",
+	'r': "carriage return",
+}
+
+// controlEscapeOnly reports whether a pattern is made only of backslash escapes
+// for newline, tab and carriage return - `\n`, `\r\n`, `\t` as two characters
+// each, which is what a source string like '\\n' holds. Under the old regex
+// default those split on real line breaks; literally they match a backslash
+// followed by a letter, which plain text almost never contains.
+//
+// Only the whole-pattern form fires. A Windows path such as `C:\new\temp`
+// contains the same pairs alongside ordinary text, and flagging it would cost
+// the warning its precision.
+func controlEscapeOnly(pattern string) bool {
+	if len(pattern) < 2 || len(pattern)%2 != 0 {
+		return false
+	}
+	for i := 0; i < len(pattern); i += 2 {
+		if pattern[i] != '\\' || controlEscapeNames[pattern[i+1]] == "" {
+			return false
+		}
+	}
+	return true
 }
 
 // repetitionWidth returns the byte length of a `{n}`, `{n,}` or `{n,m}`

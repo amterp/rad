@@ -13,3 +13,14 @@ print("there", end="")
 print("claire", end="")
 ### STDOUT ###
 hellothereclaire
+
+### TITLE ###
+PrintErrKeepsLiteralPercentSigns
+### INPUT ###
+print_err("100% used")
+print_err("a%40nb 100%d")
+print_err("50%", "done")
+### STDERR ###
+100% used
+a%40nb 100%d
+50% done

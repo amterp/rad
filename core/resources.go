@@ -2,7 +2,6 @@ package core
 
 import (
 	"encoding/json"
-	"fmt"
 	"os"
 	"path/filepath"
 
@@ -71,6 +70,6 @@ func resolveFinalPath(pathFromRadScript string) string {
 	}
 
 	finalPath := filepath.Clean(filepath.Join(ScriptDir, pathFromRadScript))
-	RP.RadDebugf(fmt.Sprintf("Joined %q and %q to get %q", ScriptDir, pathFromRadScript, finalPath))
+	RP.RadDebugf("Joined %q and %q to get %q", ScriptDir, pathFromRadScript, finalPath)
 	return NormalizePath(finalPath)
 }

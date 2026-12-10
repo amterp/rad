@@ -459,6 +459,8 @@ If a user gives an input which doesn't meet one of the listed constraints, Rad w
 
 2. The usage string.
 
+A default has to satisfy its own arg's constraints too. If it doesn't, `rad check` reports it as an error, since a user who typed that same value would be rejected.
+
 ### Enums
 
 If you have a string argument where you really only want to accept some limited number of known values, you can use an **enum constraint**.
@@ -697,6 +699,8 @@ Relational constraints let you express logical relationships **between your scri
 - `requires` (an argument depends on another argument also being provided)
 
 You can optionally precede these with the `mutually` keyword to indicate that the constraint applies in both directions.
+
+Constraints name args by the name your script uses. For a renamed arg like `from_ "from" str?`, write `from_` (its flag name, `from`, also works). In a command block, the right-hand side of a constraint can also name the args of enclosing commands and the top-level `args:` block (the left-hand side must be an arg declared on that command, and `mutually` only enforces the reverse direction when both args belong to the command). If a constraint names an arg that doesn't exist, `rad check` reports it before the script runs.
 
 #### Exclusion
 

@@ -67,16 +67,32 @@ func (l *RadList) Contains(val RadValue) bool {
 
 func (l *RadList) JoinWith(other *RadList) RadValue {
 	newList := NewRadList()
-	newList.Values = append(l.Values, other.Values...)
+	newList.Values = make([]RadValue, 0, len(l.Values)+len(other.Values))
+	newList.Values = append(newList.Values, l.Values...)
+	newList.Values = append(newList.Values, other.Values...)
 	return newRadValue(nil, nil, newList)
 }
 
 func (l *RadList) Equals(r *RadList) bool {
+	return l.equals(r, nil)
+}
+
+func (l *RadList) equals(r *RadList, comparing comparingPairs) bool {
 	if len(l.Values) != len(r.Values) {
 		return false
 	}
+	pair := [2]any{l, r}
+	if comparing[pair] {
+		return true
+	}
+	if comparing == nil {
+		comparing = comparingPairs{}
+	}
+	comparing[pair] = true
+	defer delete(comparing, pair)
+
 	for i, elem := range l.Values {
-		if !elem.Equals(r.Values[i]) {
+		if !elem.equals(r.Values[i], comparing) {
 			return false
 		}
 	}
@@ -84,16 +100,28 @@ func (l *RadList) Equals(r *RadList) bool {
 }
 
 func (l *RadList) ToString() string {
+	return l.toString(nil)
+}
+
+func (l *RadList) toString(path containerPath) string {
 	if l.Len() == 0 {
 		return "[ ]"
 	}
+	if path[l] {
+		return "[...]"
+	}
+	if path == nil {
+		path = containerPath{}
+	}
+	path[l] = true
+	defer delete(path, l)
 
 	out := "[ "
 	for i, elem := range l.Values {
 		if i > 0 {
 			out += ", "
 		}
-		out += ToPrintable(elem)
+		out += toPrintable(elem, true, path)
 	}
 	return out + " ]"
 }
@@ -143,9 +171,20 @@ func (l *RadList) Join(sep string, prefix string, suffix string) RadString {
 }
 
 func (l *RadList) ToGoList() []interface{} {
+	return l.toGoList(nil)
+}
+
+func (l *RadList) toGoList(built goValues) []interface{} {
+	if out, ok := built[l]; ok {
+		return out.([]interface{})
+	}
+	if built == nil {
+		built = goValues{}
+	}
 	out := make([]interface{}, len(l.Values))
+	built[l] = out
 	for idx, val := range l.Values {
-		out[idx] = val.ToGoValue()
+		out[idx] = val.toGoValue(built)
 	}
 	return out
 }

@@ -66,9 +66,9 @@ func (h *RadExitHandler) Exit(code int) {
 
 // ExitWith is Exit with the reason attached, for the callers that know it.
 func (h *RadExitHandler) ExitWith(code int, reason ExitReason, signal string) {
-	RP.RadDebugf("Exit handler called with code %d", code)
+	debugExit("Exit handler called with code %d", code)
 	if h.exiting {
-		RP.RadDebugf("Already exiting")
+		debugExit("Already exiting")
 		// we're already exiting. if we're here again, it's probably because one of the deferred
 		// statements is calling exit again (perhaps because it failed). we should keep running
 		// all the deferred statements, however, and *then* exit.
@@ -82,18 +82,18 @@ func (h *RadExitHandler) ExitWith(code int, reason ExitReason, signal string) {
 	h.exiting = true
 	h.codeToExitWith = code
 	// todo gets executed *after* any error is printed (if error), should delay error print until after (i think?)
-	RP.RadDebugf("Executing deferred statements")
+	debugExit("Executing deferred statements")
 	h.executeDeferredStmts(h.codeToExitWith)
-	RP.RadDebugf("Executing pre exit callbacks")
+	debugExit("Executing pre exit callbacks")
 	for _, cb := range h.preExitCallbacks {
-		RP.RadDebugf("Executing next pre exit callback")
+		debugExit("Executing next pre exit callback")
 		cb()
 	}
 	if h.unwind {
-		RP.RadDebugf("Unwinding with code %d instead of exiting", h.codeToExitWith)
+		debugExit("Unwinding with code %d instead of exiting", h.codeToExitWith)
 		panic(&RadAbort{Code: h.codeToExitWith, Reason: reason, Signal: signal})
 	}
-	RP.RadDebugf("Executing exit delegate with code %d", h.codeToExitWith)
+	debugExit("Executing exit delegate with code %d", h.codeToExitWith)
 	h.delegate(h.codeToExitWith)
 }
 
@@ -103,4 +103,12 @@ func (h *RadExitHandler) AddPreExitCallback(cb func()) {
 
 func (h *RadExitHandler) SetExecuteDeferredStmtsFunc(f func(code int)) {
 	h.executeDeferredStmts = f
+}
+
+// debugExit logs through RP when it exists. Rad can exit before RP is set up,
+// such as when it cannot find its home directory while setting up globals.
+func debugExit(format string, args ...interface{}) {
+	if RP != nil {
+		RP.RadDebugf(format, args...)
+	}
 }

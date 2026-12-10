@@ -90,8 +90,12 @@ func (m *RadMap) GetByKey(i *Interpreter, node rl.Node, key RadValue) RadValue {
 	return value
 }
 
+// Keys returns a copy, so a caller can delete from the map while ranging over
+// the result: Delete shifts the internal key slice in place.
 func (m *RadMap) Keys() []RadValue {
-	return m.keys
+	keys := make([]RadValue, len(m.keys))
+	copy(keys, m.keys)
+	return keys
 }
 
 func (m *RadMap) Values() []RadValue {
@@ -122,10 +126,14 @@ func (m *RadMap) Delete(key RadValue) {
 	}
 }
 
-// fn should return false when it wants to stop. True to continue.
+// fn should return false when it wants to stop. True to continue. Range visits
+// the keys present when it starts, skipping any that fn deletes before their turn.
 func (m *RadMap) Range(fn func(key, value RadValue) bool) {
-	for _, key := range m.keys {
-		val := m.mapping[key.Hash()]
+	for _, key := range m.Keys() {
+		val, exists := m.mapping[key.Hash()]
+		if !exists {
+			continue
+		}
 		if !fn(key, val) {
 			return
 		}
@@ -133,16 +141,28 @@ func (m *RadMap) Range(fn func(key, value RadValue) bool) {
 }
 
 func (m *RadMap) ToString() string {
+	return m.toString(nil)
+}
+
+func (m *RadMap) toString(path containerPath) string {
 	if m.Len() == 0 {
 		return "{ }"
 	}
+	if path[m] {
+		return "{...}"
+	}
+	if path == nil {
+		path = containerPath{}
+	}
+	path[m] = true
+	defer delete(path, m)
 
 	var sb strings.Builder
 	sb.WriteString("{ ")
 
 	for i, key := range m.keys {
 		value := m.mapping[key.Hash()]
-		sb.WriteString(fmt.Sprintf(`%s: %s`, ToPrintable(key), ToPrintable(value)))
+		sb.WriteString(fmt.Sprintf(`%s: %s`, toPrintable(key, true, path), toPrintable(value, true, path)))
 
 		if i < len(m.keys)-1 {
 			sb.WriteString(", ")
@@ -154,14 +174,27 @@ func (m *RadMap) ToString() string {
 }
 
 func (l *RadMap) Equals(right *RadMap) bool {
+	return l.equals(right, nil)
+}
+
+func (l *RadMap) equals(right *RadMap, comparing comparingPairs) bool {
 	if l.Len() != right.Len() {
 		return false
 	}
+	pair := [2]any{l, right}
+	if comparing[pair] {
+		return true
+	}
+	if comparing == nil {
+		comparing = comparingPairs{}
+	}
+	comparing[pair] = true
+	defer delete(comparing, pair)
 
 	for _, key := range l.Keys() {
 		if val, exists := right.Get(key); !exists {
 			return false
-		} else if !val.Equals(l.mapping[key.Hash()]) {
+		} else if !l.mapping[key.Hash()].equals(val, comparing) {
 			return false
 		}
 	}
@@ -184,9 +217,20 @@ func (m *RadMap) AsErrMsg(i *Interpreter, node rl.Node) string {
 }
 
 func (m *RadMap) ToGoMap() map[string]interface{} {
+	return m.toGoMap(nil)
+}
+
+func (m *RadMap) toGoMap(built goValues) map[string]interface{} {
+	if goMap, ok := built[m]; ok {
+		return goMap.(map[string]interface{})
+	}
+	if built == nil {
+		built = goValues{}
+	}
 	goMap := make(map[string]interface{}, len(m.mapping))
+	built[m] = goMap
 	for _, key := range m.keys {
-		goMap[key.GoMapKey()] = m.mapping[key.Hash()].ToGoValue()
+		goMap[key.GoMapKey()] = m.mapping[key.Hash()].toGoValue(built)
 	}
 	return goMap
 }

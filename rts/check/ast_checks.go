@@ -358,6 +358,11 @@ func (c *RadCheckerImpl) addConstantInterpolationWarnings(d *[]Diagnostic) {
 			if seg.IsLiteral || !isConstantScalarLiteral(seg.Expr) {
 				continue
 			}
+			// A format spec is the effect: "{'Name':<10}" is how a padded
+			// table header gets written.
+			if seg.Format != nil {
+				continue
+			}
 			literal := safeSlice(c.src, seg.Expr.Span().StartByte, seg.Expr.Span().EndByte)
 			msg := "Interpolating the literal " + truncate(literal, 20) + " has no effect"
 			suggestion := "Write the value directly, or escape a literal brace as '\\{'."
@@ -501,6 +506,63 @@ func (c *RadCheckerImpl) addArgConstraintErrors(d *[]Diagnostic) {
 	walk(c.ast.Cmds)
 }
 
+// Relational constraints that name an arg nobody declared.
+//
+// `requires`, `excludes` and their `mutually` forms name other args. A typo, or
+// any name that isn't an arg, used to pass here and then fail every run with
+// "Undefined flag". A constraint may name an arg by its script name or, for a
+// renamed arg, its external name. A command's constraints may also name args it
+// inherits from the namespaces above it and from the top-level args block.
+func (c *RadCheckerImpl) addRelationalConstraintNameErrors(d *[]Diagnostic) {
+	if c.ast == nil {
+		return
+	}
+
+	var topLevel []rl.ArgDecl
+	if c.ast.Args != nil {
+		topLevel = c.ast.Args.Decls
+		c.checkRelationNames(topLevel, c.ast.Args.Requirements, c.ast.Args.Exclusions, d)
+	}
+
+	var walk func(cmds []*rl.CmdBlock, inherited []rl.ArgDecl)
+	walk = func(cmds []*rl.CmdBlock, inherited []rl.ArgDecl) {
+		for _, cmd := range cmds {
+			inScope := append(append([]rl.ArgDecl{}, inherited...), cmd.Decls...)
+			c.checkRelationNames(inScope, cmd.Requirements, cmd.Exclusions, d)
+			walk(cmd.SubCmds, inScope)
+		}
+	}
+	walk(c.ast.Cmds, topLevel)
+}
+
+func (c *RadCheckerImpl) checkRelationNames(
+	inScope []rl.ArgDecl,
+	requirements, exclusions []rl.ArgRelation,
+	d *[]Diagnostic,
+) {
+	declared := make(map[string]bool, 2*len(inScope))
+	scriptNames := make([]string, 0, len(inScope))
+	for _, decl := range inScope {
+		declared[decl.Name] = true
+		declared[decl.ExternalName()] = true
+		scriptNames = append(scriptNames, decl.Name)
+	}
+
+	for _, rel := range append(append([]rl.ArgRelation{}, requirements...), exclusions...) {
+		for _, name := range append([]string{rel.Arg}, rel.Related...) {
+			if declared[name] {
+				continue
+			}
+			diag := NewDiagnosticErrorFromSpan(rel.Span_, c.src,
+				"'"+name+"' is not a declared arg", rl.ErrUndeclaredConstraintArg)
+			if didYouMean := formatDidYouMean(findSimilarInSet(scriptNames, name, 3)); didYouMean != "" {
+				diag = diag.WithSuggestion(didYouMean)
+			}
+			*d = append(*d, diag)
+		}
+	}
+}
+
 func (c *RadCheckerImpl) checkArgConstraints(
 	decls []rl.ArgDecl,
 	enums map[string]*rl.ArgEnumConstraint,
@@ -557,6 +619,8 @@ func (c *RadCheckerImpl) checkArgConstraints(
 			rl.ErrConstraintTypeMismatch,
 			"len needs a list ("+decl.TypeName+"[]) or a variadic (*"+name+")."))
 	}
+
+	found = append(found, c.argDefaultIssues(decls, enums, regexes, ranges, lens)...)
 
 	sort.Slice(found, func(i, j int) bool {
 		a, b := found[i].Range.Start, found[j].Range.Start

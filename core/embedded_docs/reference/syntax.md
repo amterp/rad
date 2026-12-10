@@ -268,7 +268,12 @@ pattern = r"\d{4}"     // \d{4}   -- or use a raw string
 ```
 
 Rad warns (`RAD40017`) when an interpolation holds a literal, since that is
-almost always this mistake.
+almost always this mistake. A literal with a format spec, like
+`"{'Name':<10}"`, is exempt, because the spec is the point.
+
+A format spec can't start with whitespace: `"{x: <3}"` and `'{"id": 2}'`
+are syntax errors (`RAD10001`). For JSON-like text, escape the brace
+(`'\{"id": 2}'`) or use a raw string.
 
 Exemption 2 is deliberately narrow. `"{name"` stays an error rather than
 printing itself, because a forgotten closing brace should be loud.
@@ -417,7 +422,7 @@ for item in items with loop:
 
 // Iterate with unpacking (for lists of lists)
 data = [["alice", 25], ["bob", 30], ["charlie", 35]]
-for name, age in data:
+for name, age in data:   // each row needs at least 2 values; extras are ignored
     print(name, age)
 
 // Unpacking WITH context
@@ -668,6 +673,10 @@ Relational constraints:
 - `a mutually requires b`
 - `a excludes b`
 - `a mutually excludes b`
+
+Constraint names use an arg's script name (`from_` for `from_ "from" str?`); the external name is also accepted. In a `command` block, the right-hand side may also name args of enclosing commands or the top-level `args:` block (the left-hand side must be an arg declared on that command). A name that matches no arg is a check error (RAD40032).
+
+A default must satisfy its own arg's `enum`, `regex`, `range` and `len` constraints; `rad check` reports one that doesn't (RAD40027).
 
 ## Script Commands
 

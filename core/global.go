@@ -35,7 +35,7 @@ func GetTermWidth() int {
 		// all. Losing the debug line is better than panicking on the way to
 		// reporting an error.
 		if RP != nil {
-			RP.RadDebugf(fmt.Sprintf("Error getting terminal width, defaulting to %d: %v\n", defaultTermWidth, err))
+			RP.RadDebugf("Error getting terminal width, defaulting to %d: %v\n", defaultTermWidth, err)
 		}
 		return defaultTermWidth
 	}
@@ -174,7 +174,7 @@ func ResetGlobals() {
 	FlagCstTree = BoolRadArg{}
 	FlagAstTree = BoolRadArg{}
 	FlagRadArgsDump = BoolRadArg{}
-	FlagMockResponse = StringRadArg{}
+	FlagMockResponse = StringListRadArg{}
 	FlagTlsInsecure = BoolRadArg{}
 	FlagInteractive = BoolRadArg{}
 	FlagReply = StringListRadArg{}
