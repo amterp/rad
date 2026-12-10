@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-26-allow-file-header-args",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1767762151560,
   "creator": "Alexander Terp",
   "description": "Then allow e.g. variable usage/interpolation in file header, arg comments, constraints, etc.",

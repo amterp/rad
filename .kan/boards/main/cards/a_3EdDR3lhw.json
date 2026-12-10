@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "extend-editor-ide",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1796871736441,
   "creator": "Alexander Terp",
   "description": "From https://github.com/amterp/rad/issues/79\n\nOpen RFC tracking editor and IDE plugin support beyond VS Code (Sublime, Neovim, Zed, JetBrains, etc.).",

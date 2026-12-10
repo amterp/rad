@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-371-rad-block-inline-json",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1767762151295,
   "creator": "Alexander Terp",
   "description": "Often, you don't really care to use the variable in json path capture for anything other than the Rad block which ensues. Perhaps we can inline?\n\n```\nrad url:\n    # Pick fields to display from the response\n    fields\n        json[].commit.author.date  as Time,\n        json[].commit.author.name  as Author,\n        json[].sha                 as SHA\n```",

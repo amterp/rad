@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-168-bundle-command",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1767762151351,
   "creator": "Alexander Terp",
   "description": "The ability to invoke `rad bundle \u003cscript\u003e` to produce a standalone executable.\n\nOptions:\n\n* Create a new Go executable with `rad` and the script embedded.\n    * Cons: leads to large ~12 MB scripts.\n    * Can perhaps look into minimizers e.g. TinyGo.\n\n* Implement my own compiler.",

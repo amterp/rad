@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-370-rad-check-from-logs",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1767762151015,
   "creator": "Alexander Terp",
   "description": "To make it easier to navigate to all of them. Maybe an interactive menu for which ones you wanna fix? Should this officially be part of Rad or just my own script?",

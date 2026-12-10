@@ -5,7 +5,7 @@
   "blocked_by": [
     "a_25Ni06X2R"
   ],
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1786343580466,
   "creator": "Alexander Terp",
   "description": "VISION.md sizes it at \"a quarter, not a sprint\" and calls it the single biggest engineering bet in the plan - it touches the checker, LSP cross-file resolution, the formatter, and namespacing. Starting it in a one-week sprint buys an unfinished quarter.\n\nThe RED is in stretch and is the part that fits.",

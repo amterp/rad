@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-15-ability-to-make-table",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1767762151579,
   "creator": "Alexander Terp",
   "description": "One use case is so you can pipe the table output to grep and still keep the header above the matched rows.",

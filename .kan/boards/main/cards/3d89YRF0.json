@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-91-add-integer-division",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1767762151445,
   "creator": "Alexander Terp",
   "description": "Clashes with `//` for comments.",

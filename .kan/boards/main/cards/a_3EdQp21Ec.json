@@ -1,0 +1,25 @@
+{
+  "_v": 4,
+  "alias": "add-is-tty-builtin",
+  "alias_explicit": false,
+  "column": "ideas",
+  "created_at_millis": 1796872251031,
+  "creator": "Alexander Terp",
+  "description": "Split from closed card 3d88Y3HF (RAD-343).\n\n`--reply` / `--reply-na` now cover non-interactive prompt answers, and `a_2o8vWfNhQ` tracks headless preflight handling. What did not ship from RAD-343 is an `is_tty()` builtin so scripts can inspect whether stdin/stdout is attached to a terminal and branch accordingly.",
+  "effort": "xs",
+  "id": "a_3EdQp21Ec",
+  "labels": [
+    "ai-hi"
+  ],
+  "position": "zzzzzzx",
+  "related": [
+    "a_2o8vWfNhQ",
+    "3d88Y3HF"
+  ],
+  "title": "Add is_tty() builtin to detect interactive terminal",
+  "type": "feature",
+  "updated_at_millis": 1796872251138,
+  "history": [
+    {"field":"column","value":"ideas","at":1796872251031}
+  ]
+}

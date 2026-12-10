@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "spawn-and-poll",
   "alias_explicit": false,
-  "column": "uncommitted",
+  "column": "ideas",
   "created_at_millis": 1786343580794,
   "creator": "Alexander Terp",
   "description": "Background handles with `.wait()` and `.done`, plus a `poll(every=, timeout=, fn)` helper. The report proposing it rates it low-to-medium confidence and recommends landing the cheaper proposals first, calling it design-heavy.\n\nNow adjacent to a prioritized item: the parallelism card in big-rocks covers fan-out, and the main board's `RAD-329: Spawn a separate background process` covers detached processes. If the parallelism design ends up needing a handle type, revisit this rather than inventing a second one.",
