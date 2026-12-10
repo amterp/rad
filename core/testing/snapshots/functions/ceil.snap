@@ -40,3 +40,12 @@ error[RAD30001]: Argument type 'str' is not assignable to expected type 'float'
   = info: rad docs RAD30001
 ### EXIT ###
 1
+
+### TITLE ###
+Ceil returns ints above 2^53 unchanged
+### INPUT ###
+print(ceil(1792183561123456789), type_of(ceil(1792183561123456789)))
+print(ceil(-1792183561123456789))
+### STDOUT ###
+1792183561123456789 int
+-1792183561123456789

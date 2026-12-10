@@ -44,3 +44,13 @@ Sum returns float when any float
 print(type_of(sum([1, 2.0, 3])))
 ### STDOUT ###
 float
+
+### TITLE ###
+Sum keeps ints above 2^53 exact
+### INPUT ###
+xs = [1792183561123456789, 1792183561123456790]
+print(sum(xs), type_of(sum(xs)))
+print(sum([-1792183561123456789, -1]))
+### STDOUT ###
+3584367122246913579 int
+-1792183561123456790

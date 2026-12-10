@@ -71,3 +71,36 @@ myidx = 7
 print(mylist[clamp(myidx, 0, 4)])
 ### STDOUT ###
 50
+
+### TITLE ###
+Clamp keeps ints above 2^53 exact
+### INPUT ###
+print(clamp(1792183561123456790, 0, 1792183561123456789))
+print(clamp(-1792183561123456790, -1792183561123456789, 0))
+print(clamp(1792183561123456789, 0, 1792183561123456790))
+### STDOUT ###
+1792183561123456789
+-1792183561123456789
+1792183561123456789
+
+### TITLE ###
+Clamp with large ints and a float bound returns float
+### INPUT ###
+print(type_of(clamp(1792183561123456789, 0, 2.5)))
+### STDOUT ###
+float
+
+### TITLE ###
+Clamp reports int bounds as ints when min exceeds max
+### INPUT ###
+print(clamp(5, 10, 1))
+### STDERR ###
+error[RAD20019]: min must be <= max, got 10 and 1
+  --> <script>:1:7
+  |
+1 | print(clamp(5, 10, 1))
+  |       ^^^^^^^^^^^^^^^
+  |
+  = info: rad docs RAD20019
+### EXIT ###
+1

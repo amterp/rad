@@ -151,3 +151,22 @@ myidx = 2
 print(mylist[min(myidx, 10)])
 ### STDOUT ###
 30
+
+### TITLE ###
+Min keeps ints above 2^53 exact
+### INPUT ###
+xs = [1792183561123456789, 1792183561123456790]
+print(min(xs), type_of(min(xs)))
+print(min(1792183561123456790, 1792183561123456789))
+print(min([-1792183561123456789, -1792183561123456790]))
+### STDOUT ###
+1792183561123456789 int
+1792183561123456789
+-1792183561123456790
+
+### TITLE ###
+Min of large ints mixed with a float returns float
+### INPUT ###
+print(type_of(min([1792183561123456789, 1.5])))
+### STDOUT ###
+float
