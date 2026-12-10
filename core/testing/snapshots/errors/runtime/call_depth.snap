@@ -1,0 +1,144 @@
+### TITLE ###
+Unbounded self-recursion stops at the call depth limit
+### INPUT ###
+fn forever(n):
+    return forever(n + 1)
+
+forever(0)
+### STDERR ###
+error[RAD20051]: Maximum call depth (10000) exceeded calling 'forever'
+  --> <script>:2:12
+  |
+1 | fn forever(n):
+2 |     return forever(n + 1)
+  |            ^^^^^^^^^^^^^^
+3 |
+4 | forever(0)
+  |
+  = stack:
+    at forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    ... 9985 more frames ...
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:2:12)
+    in forever (TestCase:4:1)
+  = info: rad docs RAD20051
+### EXIT ###
+1
+
+### TITLE ###
+Unbounded mutual recursion stops at the call depth limit
+### INPUT ###
+fn ping(n):
+    return pong(n + 1)
+
+fn pong(n):
+    return ping(n + 1)
+
+ping(0)
+### STDERR ###
+error[RAD20051]: Maximum call depth (10000) exceeded calling 'ping'
+  --> <script>:5:12
+  |
+4 | fn pong(n):
+5 |     return ping(n + 1)
+  |            ^^^^^^^^^^^
+6 |
+7 | ping(0)
+  |
+  = stack:
+    at pong (TestCase:2:12)
+    in ping (TestCase:5:12)
+    in pong (TestCase:2:12)
+    in ping (TestCase:5:12)
+    in pong (TestCase:2:12)
+    in ping (TestCase:5:12)
+    in pong (TestCase:2:12)
+    in ping (TestCase:5:12)
+    in pong (TestCase:2:12)
+    in ping (TestCase:5:12)
+    ... 9985 more frames ...
+    in ping (TestCase:5:12)
+    in pong (TestCase:2:12)
+    in ping (TestCase:5:12)
+    in pong (TestCase:2:12)
+    in ping (TestCase:7:1)
+  = info: rad docs RAD20051
+### EXIT ###
+1
+
+### TITLE ###
+Recursion just under the limit completes
+### INPUT ###
+fn depth(n):
+    if n == 0:
+        return 0
+    return 1 + depth(n - 1)
+
+print(depth(9999))
+### STDOUT ###
+9999
+
+### TITLE ###
+Recursion through lambdas and comprehensions stops at the limit
+### INPUT ###
+fn nest(n):
+    return [x for x in map([n], fn(v) nest(v + 1))]
+
+nest(0)
+### STDERR ###
+error[RAD20051]: Maximum call depth (10000) exceeded calling 'nest'
+  --> <script>:2:39
+  |
+1 | fn nest(n):
+2 |     return [x for x in map([n], fn(v) nest(v + 1))]
+  |                                       ^^^^^^^^^^^
+3 |
+4 | nest(0)
+  |
+  = stack:
+    at <anonymous> (TestCase:2:24)
+    in nest (TestCase:2:39)
+    in <anonymous> (TestCase:2:24)
+    in nest (TestCase:2:39)
+    in <anonymous> (TestCase:2:24)
+    in nest (TestCase:2:39)
+    in <anonymous> (TestCase:2:24)
+    in nest (TestCase:2:39)
+    in <anonymous> (TestCase:2:24)
+    in nest (TestCase:2:39)
+    ... 9985 more frames ...
+    in nest (TestCase:2:39)
+    in <anonymous> (TestCase:2:24)
+    in nest (TestCase:2:39)
+    in <anonymous> (TestCase:2:24)
+    in nest (TestCase:4:1)
+  = info: rad docs RAD20051
+### EXIT ###
+1
+
+### TITLE ###
+A caught error deep in recursion does not leak call depth
+### INPUT ###
+fn dive(n):
+    if n == 0:
+        return parse_int("not a number")
+    return dive(n - 1)
+
+for attempt in range(3):
+    r = dive(9000) catch:
+        print("caught", attempt)
+### STDOUT ###
+caught 0
+caught 1
+caught 2

@@ -142,3 +142,52 @@ error[RAD10001]: Unexpected whitespace in format specifier
   |
   = help: Remove the space after ':', or escape the '{' as '\{' if it's meant literally.
   = info: rad docs RAD10001
+
+### TITLE ###
+HittingTheCallDepthLimitDoesNotLeakDepthIntoLaterTurns
+### DESCRIPTION ###
+A turn ended by the call-depth limit unwinds through every call frame, so the
+next turn can recurse just as deep again.
+### ARGS ###
+repl
+### STDIN ###
+fn forever(n):
+    return forever(n + 1)
+
+forever(0)
+fn depth(n):
+    if n == 0:
+        return 0
+    return 1 + depth(n - 1)
+
+depth(9999)
+### NO_TERMINAL ###
+### STDOUT ###
+🤙 Rad REPL v0.12.1
+Type ':help' for help, ':exit' or Ctrl+D to quit.
+
+9999
+### STDERR ###
+error[RAD20051]: Maximum call depth (10000) exceeded calling 'forever'
+  --> <repl>:2:12
+  |
+1 | forever(0)
+  |
+  = stack:
+    at forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    ... 9985 more frames ...
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:2:12)
+    in forever (<repl>:1:1)
+  = info: rad docs RAD20051
