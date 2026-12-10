@@ -10,7 +10,7 @@
   "creator": "Alexander Terp",
   "description": "```\nrad url:\n  fields x, y\n  derive \"Area\" (x, y) -\u003e x * y\n```\n\nFor example\n\nPerhaps the ordering of these derived fields controls column ordering.",
   "id": "3d86Mdk2",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b0d",
   "title": "RAD-107: Add rad block syntax for deriving new columns",
   "type": "feature",
   "updated_at_millis": 1792958888777,

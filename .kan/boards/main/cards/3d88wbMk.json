@@ -10,7 +10,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzV",
+  "position": "b1u",
   "title": "RAD-380: support trailing commas on multiline function signature declaration",
   "type": "feature",
   "updated_at_millis": 1792958895512,

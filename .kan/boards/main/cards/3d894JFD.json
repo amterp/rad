@@ -10,7 +10,7 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b1y",
   "title": "RAD-388: regex constraint multi args invalid syntax, but not in LSP?",
   "type": "bug",
   "updated_at_millis": 1792958895821,

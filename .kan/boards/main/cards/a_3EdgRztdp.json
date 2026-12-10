@@ -8,7 +8,7 @@
   "creator": "Alexander Terp",
   "description": "From 2026-07-05 chat note: macOS occasionally shows a privacy prompt for folder access when running Rad scripts. Trigger is still unknown; record which folder, which script, and the binary's path the next time it happens.",
   "id": "a_3EdgRztdp",
-  "position": "zzzzzzz",
+  "position": "aW",
   "title": "macOS sometimes asks for folder access when running rad",
   "type": "bug",
   "updated_at_millis": 1796872851783,

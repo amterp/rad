@@ -10,7 +10,7 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b1N",
   "title": "RAD-293: `rad eval` - run commands/evaluate expressions from CLI",
   "type": "feature",
   "updated_at_millis": 1792958892208,

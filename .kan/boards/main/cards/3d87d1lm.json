@@ -10,7 +10,7 @@
   "creator": "Alexander Terp",
   "description": "Especially useful while rad is under development still, and we risk breaking scripts, and it's unclear which rad version a script is meant to run with.\n\nWhat about LSP?\n\nWhat about `rad` commands e.g. `format` or `validate`?",
   "id": "3d87d1lm",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzV",
+  "position": "b1L",
   "title": "RAD-283: Allow specifying rad version in script, and have rad download that version and run with it",
   "type": "feature",
   "updated_at_millis": 1792958892063,

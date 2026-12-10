@@ -10,7 +10,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b1h",
   "title": "RAD-330: sleep() input should have a 'translation' function for time",
   "type": "feature",
   "updated_at_millis": 1792958894472,

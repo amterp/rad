@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "Particularly for `rad`, because if you print it manually first, the 'Querying…' appears in between the header and the table.",
   "id": "3d88DNYX",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b1e",
   "title": "RAD-324: Allow title/header option in tables",
   "type": "feature",
   "updated_at_millis": 1792958894225,

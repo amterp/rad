@@ -9,7 +9,7 @@
   "labels": [
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzx",
+  "position": "b0e",
   "title": "RAD-108: Consider removing `request` ability to forego json field extraction - use http_get instead",
   "type": "feature",
   "updated_at_millis": 1792958888848,

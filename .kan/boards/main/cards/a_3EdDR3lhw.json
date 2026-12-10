@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "From https://github.com/amterp/rad/issues/79\n\nOpen RFC tracking editor and IDE plugin support beyond VS Code (Sublime, Neovim, Zed, JetBrains, etc.).",
   "id": "a_3EdDR3lhw",
-  "position": "zzzzzzt",
+  "position": "aU",
   "title": "Extend editor/IDE support via plugins (GH #79 RFC)",
   "type": "epic",
   "updated_at_millis": 1796871736441,

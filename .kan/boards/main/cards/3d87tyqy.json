@@ -10,7 +10,7 @@
     "ai-lo",
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b1U",
   "title": "RAD-304: destructuring a caught error should fail. Should destructuring a single value thus always fail?",
   "type": "feature",
   "updated_at_millis": 1792958892929,

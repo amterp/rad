@@ -10,7 +10,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "2u",
+  "position": "aO",
   "title": "RAD-398: http queries can fail on e.g. invalid certificate",
   "type": "feature",
   "updated_at_millis": 1770438112714,

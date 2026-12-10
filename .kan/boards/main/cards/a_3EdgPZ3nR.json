@@ -11,7 +11,7 @@
   "labels": [
     "needs-decision"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b2c",
   "title": "Void values silently dropped from collections",
   "type": "bug",
   "updated_at_millis": 1796872850276,

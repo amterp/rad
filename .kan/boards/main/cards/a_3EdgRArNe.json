@@ -11,7 +11,7 @@
   "labels": [
     "needs-decision"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzx",
+  "position": "b2i",
   "title": "int in str coerces but float in str and bool in str do not",
   "type": "bug",
   "updated_at_millis": 1796872851267,

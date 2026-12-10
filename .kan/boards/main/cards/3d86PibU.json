@@ -9,7 +9,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b0f",
   "title": "RAD-114: Invoking MOCK-RESPONSE with \"asd\" i.e. invalid format gives segfault error",
   "type": "bug",
   "updated_at_millis": 1792958888919,

@@ -10,7 +10,7 @@
   "creator": "Alexander Terp",
   "description": "Inspired by OK? language - concurrent map function",
   "id": "3d88WEsR",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b1j",
   "title": "RAD-336: concurrent map/filter ops",
   "type": "feature",
   "updated_at_millis": 1792958894625,

@@ -11,7 +11,7 @@
     "ai-hi",
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzl",
+  "position": "b1b",
   "title": "RAD-318: should require named separator after variadic arg in fn",
   "type": "bug",
   "updated_at_millis": 1792958893913,

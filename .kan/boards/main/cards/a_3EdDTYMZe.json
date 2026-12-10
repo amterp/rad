@@ -8,7 +8,7 @@
   "description": "`$cmd` and `$list` always fork a child and wait for it, leaving a lingering parent `rad` process above interactive CLIs, preventing PID/TTY replacement for PATH shims, and preventing handing off open file descriptors to a child process.\n\nAdd an `exec(cmd: str[])` builtin (or `exec` shell modifier) backed by `syscall.Exec` on Unix.",
   "effort": "m",
   "id": "a_3EdDTYMZe",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b2U",
   "title": "Add exec (process replacement) for wrappers and PATH shims",
   "type": "feature",
   "updated_at_millis": 1796871737986,

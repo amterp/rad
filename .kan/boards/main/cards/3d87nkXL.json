@@ -9,7 +9,7 @@
   "labels": [
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzl",
+  "position": "b1R",
   "title": "RAD-299: Consider removing 'case' keyword from switch statements",
   "type": "feature",
   "updated_at_millis": 1792958892545,

@@ -8,7 +8,7 @@
   "description": "From #153, batch 12, item 3.\n\n```rad\nargs:\n    json j bool\n\ncommand dep:\n    ---\n    Deployments.\n    ---\n    command list:\n        ---\n        List them.\n        ---\n        name str\n        default\n        calls do_list\n\nfn do_list():\n    print(\"json={json} name={name}\")\n```\n\nOn main:\n\n```\nrad ns.rad dep list -j x   -\u003e  json=true  name=x\nrad ns.rad dep -j list x   -\u003e  json=false name=x   (exit 0)\nrad ns.rad dep -j x        -\u003e  json=false name=x   (exit 0)\n```\n\nThe flag is accepted and thrown away with no error (`-j dep x` is correctly rejected). It should either bind, as namespace args do from any position, or be rejected.\n\nSeparately, an arg declared on the namespace itself works from any position but is missing from `dep -h` and `dep list -h`, which list only the script-level flags. Each `-h` should list the args it inherits from the namespaces above it.",
   "effort": "m",
   "id": "a_2o8vZOU94",
-  "position": "zzt",
+  "position": "a9",
   "related": [
     "a_265linKNW"
   ],

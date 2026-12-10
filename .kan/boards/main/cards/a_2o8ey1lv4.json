@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "Alex's chat note, 2026-09-29: \"versioned website? for links in binary not dying\". The binary prints amterp.dev/rad URLs (core/runner_usage.go:98, core/docs.go:150), and docs-web/mkdocs.yml has no versioning, so a page that moves or changes breaks links printed by older installs. a_Heej1CTH is about deploy timing, not versions.",
   "id": "a_2o8ey1lv4",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzx",
+  "position": "b2M",
   "related": [
     "a_Heej1CTH"
   ],

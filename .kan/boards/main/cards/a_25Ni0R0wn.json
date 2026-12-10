@@ -8,7 +8,7 @@
   "description": "Quarter-scale, and VISION.md's Moment 2 rather than an engineering-week item.\n\nNote for whoever picks it up: `docs/thinking/bundling.md` is stale. It's written against `.rsl` file extensions, a `rad bundle --entry` shape, and the `$!` shell syntax that has since been removed (see `dae8dfa0`). RED-D itself doesn't exist despite the index claiming it does - see the REDs card in p2.",
   "effort": "xl",
   "id": "a_25Ni0R0wn",
-  "position": "zzzzz",
+  "position": "aM",
   "related": [
     "a_25NhzfKZe",
     "3d89OQgp"

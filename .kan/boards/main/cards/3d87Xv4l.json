@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "Where `counter` resets on each new `rad` version",
   "id": "3d87Xv4l",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzx",
+  "position": "b1I",
   "title": "RAD-263: RLS versioning should follow \u003crad\u003e.\u003ccounter\u003e",
   "type": "feature",
   "updated_at_millis": 1792958891814,

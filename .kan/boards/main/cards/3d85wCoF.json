@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "Either (or both) in the the context of running `$` shell commands or adding an explicit `cd()` function. Former would be ideal? But not sure how easy that'd be.",
   "id": "3d85wCoF",
-  "position": "zzzzzzzzzzzzzzzzzzzzz",
+  "position": "b0Q",
   "title": "RAD-70: should support `cd` navigation",
   "type": "feature",
   "updated_at_millis": 1792958887827,

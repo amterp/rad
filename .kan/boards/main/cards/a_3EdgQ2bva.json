@@ -12,7 +12,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b2e",
   "title": "zip(fill=null) behaves same as no fill argument",
   "type": "bug",
   "updated_at_millis": 1796872850573,

@@ -10,7 +10,7 @@
   "labels": [
     "breaking"
   ],
-  "position": "zzx",
+  "position": "aB",
   "title": "RAD-91: Add integer division operator //",
   "type": "feature",
   "updated_at_millis": 1792958898795,

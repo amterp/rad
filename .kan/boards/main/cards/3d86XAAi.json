@@ -11,7 +11,7 @@
     "ai-lo",
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b0k",
   "title": "RAD-124: confirm() should maybe accept 'enter' as well?",
   "type": "feature",
   "updated_at_millis": 1792958889297,

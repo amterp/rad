@@ -9,7 +9,7 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "zzzzzzzzzzzzzzzzzl",
+  "position": "b08",
   "title": "RAD-17: Shell cmd with pipes should propagate errors early in pipeline",
   "type": "feature",
   "updated_at_millis": 1792958886490,

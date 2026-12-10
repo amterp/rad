@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "e.g. flipping two args to a `or` operation.",
   "id": "3d86gKOI",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "position": "b0p",
   "title": "RAD-139: RLS: Code action: flip operators",
   "type": "feature",
   "updated_at_millis": 1792958889686,

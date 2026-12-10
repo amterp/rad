@@ -11,7 +11,7 @@
     "ai-hi",
     "breaking"
   ],
-  "position": "Rd",
+  "position": "ah",
   "title": "should get_stash_dir be renamed get_stash_path?",
   "type": "bug",
   "updated_at_millis": 1770523874629,

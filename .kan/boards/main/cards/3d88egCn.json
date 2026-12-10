@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "Like RAD-303, but for XML.\n\nWonder what other formats we need to support.\n\nMotivation: i had to reach for Python because I wanted to structurally parse some XML. I would really like to not have to do that!!",
   "id": "3d88egCn",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b1m",
   "title": "RAD-348: Support XML",
   "type": "feature",
   "updated_at_millis": 1792958894851,

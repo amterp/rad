@@ -8,7 +8,7 @@
   "description": "From https://github.com/amterp/rad/issues/78\n\nTree-sitter MISSING and ERROR nodes currently surface as a generic `^ Invalid syntax` diagnostic (for example, assigning to a reserved keyword like `request = ...`). Improve syntax error diagnostics so they explain what went wrong and what was expected.",
   "effort": "l",
   "id": "a_3EdDRGfqE",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b2Q",
   "title": "Improve invalid syntax errors (GH #78)",
   "type": "enhancement",
   "updated_at_millis": 1796871736578,

@@ -9,7 +9,7 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "zzzzx",
+  "position": "aI",
   "title": "RAD-71: cannot parse positional negative numbers from cli without flag in front",
   "type": "bug",
   "updated_at_millis": 1792958879994,

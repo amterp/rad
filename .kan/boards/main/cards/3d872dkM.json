@@ -7,7 +7,7 @@
   "creator": "Alexander Terp",
   "description": "This syntax can be a little verbose, and LSP auto suggestion/completion for it would be handy.",
   "id": "3d872dkM",
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzg",
+  "position": "b11",
   "title": "RAD-191: RLS: Auto complete mutually requires, excludes",
   "type": "feature",
   "updated_at_millis": 1792958890567,

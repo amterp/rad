@@ -12,7 +12,7 @@
   "labels": [
     "needs-decision"
   ],
-  "position": "zzzzl",
+  "position": "aG",
   "title": "Add a warm worker mode so other programs can embed Rad",
   "type": "feature",
   "updated_at_millis": 1796872851938,

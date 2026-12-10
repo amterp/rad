@@ -12,7 +12,7 @@
     "security",
     "ai-lo"
   ],
-  "position": "aF",
+  "position": "b03",
   "source": [
     "friction-153",
     "takehome"
@@ -21,20 +21,8 @@
   "type": "feature",
   "updated_at_millis": 1786396815015,
   "history": [
-    {
-      "field": "column",
-      "value": "p0-tier1",
-      "at": 1786343578918
-    },
-    {
-      "field": "column",
-      "value": "doing",
-      "at": 1786370164238
-    },
-    {
-      "field": "column",
-      "value": "done",
-      "at": 1786375435189
-    }
+    {"field":"column","value":"p0-tier1","at":1786343578918},
+    {"field":"column","value":"doing","at":1786370164238},
+    {"field":"column","value":"done","at":1786375435189}
   ]
 }

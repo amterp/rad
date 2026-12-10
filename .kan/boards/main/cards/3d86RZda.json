@@ -9,7 +9,7 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzV",
+  "position": "b0g",
   "title": "RAD-118: sanity check: defer blocks *within* defer blocks?",
   "type": "excellence",
   "updated_at_millis": 1792958888991,

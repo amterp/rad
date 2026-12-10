@@ -19,30 +19,14 @@
   "labels": [
     "breaking"
   ],
-  "position": "a5",
+  "position": "at",
   "title": "Allow shell invocations in expressions via result accessors",
   "type": "feature",
   "updated_at_millis": 1786652344912,
   "history": [
-    {
-      "field": "column",
-      "value": "p0-tier1",
-      "at": 1786448228319
-    },
-    {
-      "field": "column",
-      "value": "big-rocks",
-      "at": 1786448235903
-    },
-    {
-      "field": "column",
-      "value": "doing",
-      "at": 1786649939746
-    },
-    {
-      "field": "column",
-      "value": "done",
-      "at": 1786652344912
-    }
+    {"field":"column","value":"p0-tier1","at":1786448228319},
+    {"field":"column","value":"big-rocks","at":1786448235903},
+    {"field":"column","value":"doing","at":1786649939746},
+    {"field":"column","value":"done","at":1786652344912}
   ]
 }

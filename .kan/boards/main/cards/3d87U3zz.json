@@ -17,7 +17,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "!!!1",
+  "position": "a7",
   "title": "RAD-261: mut excl: wrongly complains if one is default",
   "type": "bug",
   "updated_at_millis": 1792957741963,

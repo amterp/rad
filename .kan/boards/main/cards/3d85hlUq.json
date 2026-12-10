@@ -10,7 +10,7 @@
   "creator": "Alexander Terp",
   "description": "```\nrad url:\n  fields problems\n  problems:\n    rename \"# Problems\"\n    map p -\u003e len(p)\n```",
   "id": "3d85hlUq",
-  "position": "zzzzzzzzzzzzzzzzzzt",
+  "position": "b0E",
   "title": "RAD-35: rad block rename columns",
   "type": "feature",
   "updated_at_millis": 1792958886943,

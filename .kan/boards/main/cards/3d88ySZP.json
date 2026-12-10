@@ -11,7 +11,7 @@
     "ai-lo",
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzl",
+  "position": "b1v",
   "title": "RAD-381: extend type annotations validation in more cases",
   "type": "feature",
   "updated_at_millis": 1792958895589,

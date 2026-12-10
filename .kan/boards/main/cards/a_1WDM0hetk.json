@@ -15,7 +15,7 @@
   "creator": "Alexander Terp",
   "description": "The checker has flow-sensitive narrowing (rts/check/narrow.go) but does not narrow after a catch: block ending in return/exit, so legitimate error-handling code gets int|dynamic \u003c= int hints. Narrowing after terminating catch blocks would remove most of this noise. From #139.",
   "id": "a_1WDM0hetk",
-  "position": "yAUUUUUUUUUUU",
+  "position": "b0j",
   "title": "rad check: narrow types after catch blocks that return/exit",
   "type": "enhancement",
   "updated_at_millis": 1781182576245,

@@ -10,7 +10,7 @@
     "ai-hi",
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzV",
+  "position": "b1V",
   "title": "RAD-305: `del` should not always kill scripts if that target did not exist",
   "type": "feature",
   "updated_at_millis": 1792958893097,

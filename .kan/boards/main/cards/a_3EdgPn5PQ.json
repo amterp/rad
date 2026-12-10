@@ -12,7 +12,7 @@
     "needs-decision",
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzx",
+  "position": "b2d",
   "title": "and returns bool while or returns operand value - inconsistent",
   "type": "bug",
   "updated_at_millis": 1796872850420,

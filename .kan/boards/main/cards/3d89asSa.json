@@ -10,7 +10,7 @@
   "labels": [
     "breaking"
   ],
-  "position": "zzzzzzzzzzzzzzzz",
+  "position": "b01",
   "title": "RAD-75: Implement regex string attribute",
   "type": "feature",
   "updated_at_millis": 1792958885991,

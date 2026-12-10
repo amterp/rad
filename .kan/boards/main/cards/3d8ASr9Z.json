@@ -10,7 +10,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "C0",
+  "position": "aV",
   "title": "RAD-395: cmds: do not display \"subcommand\" in help",
   "type": "bug",
   "updated_at_millis": 1770438049018,

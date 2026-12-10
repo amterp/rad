@@ -10,7 +10,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzx",
+  "position": "b0o",
   "title": "RAD-135: Enum constraint complains if no args passed",
   "type": "bug",
   "updated_at_millis": 1792958889608,

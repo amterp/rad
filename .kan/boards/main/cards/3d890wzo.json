@@ -10,7 +10,7 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "position": "b1w",
   "title": "RAD-382: function type annotation invalidation should propagate error",
   "type": "feature",
   "updated_at_millis": 1792958895669,
