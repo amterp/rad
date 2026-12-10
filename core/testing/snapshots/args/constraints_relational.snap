@@ -267,7 +267,14 @@ args:
     token str
     token excludes username
 ### STDERR ###
-Undefined flag 'username'
+error[RAD40032]: 'username' is not a declared arg
+  --> <script>:3:5
+  |
+2 |     token str
+3 |     token excludes username
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = info: rad docs RAD40032
 ### EXIT ###
 1
 
@@ -395,3 +402,180 @@ print("file={file} url={url}")
 in.txt
 ### STDOUT ###
 file=in.txt url=
+
+### TITLE ###
+Excludes_ResolvesRenamedArgByScriptName
+### INPUT ###
+args:
+    since str?
+    from_ "from" str?
+    since excludes from_
+print(since, from_)
+### ARGS ###
+--since
+yesterday
+### STDOUT ###
+yesterday null
+
+### TITLE ###
+Excludes_RenamedArgByScriptNameIsEnforced
+### INPUT ###
+args:
+    since str?
+    from_ "from" str?
+    since excludes from_
+print(since, from_)
+### ARGS ###
+--since
+yesterday
+--from
+monday
+### STDERR ###
+Invalid args: 'since' excludes 'from', but 'from' was set
+
+Usage:
+  TestCase [since] [from] [OPTIONS]
+
+Script args:
+      --since str   (optional) Excludes: from
+      --from str
+
+Global options:
+  -h, --help               Print usage string.
+  -i, --interactive        Interactively prompt for script args not already provided, then run.
+  -d, --debug              Enables debug output. Intended for Rad script developers.
+      --color mode         Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet              Suppresses some output.
+      --confirm-shell      Confirm all shell commands before running them.
+      --tls-insecure       Skip TLS certificate verification for all HTTP requests.
+      --src                Instead of running the target script, just print it out.
+      --reply line:value   Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line      Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+### EXIT ###
+1
+
+### TITLE ###
+Excludes_RenamedArgByExternalNameStillWorks
+### INPUT ###
+args:
+    since str?
+    from_ "from" str?
+    since excludes from
+print(since, from_)
+### ARGS ###
+--since
+yesterday
+--from
+monday
+### STDERR ###
+Invalid args: 'since' excludes 'from', but 'from' was set
+
+Usage:
+  TestCase [since] [from] [OPTIONS]
+
+Script args:
+      --since str   (optional) Excludes: from
+      --from str
+
+Global options:
+  -h, --help               Print usage string.
+  -i, --interactive        Interactively prompt for script args not already provided, then run.
+  -d, --debug              Enables debug output. Intended for Rad script developers.
+      --color mode         Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet              Suppresses some output.
+      --confirm-shell      Confirm all shell commands before running them.
+      --tls-insecure       Skip TLS certificate verification for all HTTP requests.
+      --src                Instead of running the target script, just print it out.
+      --reply line:value   Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line      Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+### EXIT ###
+1
+
+### TITLE ###
+Cmd_RequiresResolvesRenamedArg
+### INPUT ###
+command dump:
+    out str?
+    verbose_ "verbose" bool
+    out requires verbose_
+    calls fn():
+        print(out, verbose_)
+### ARGS ###
+dump
+--out
+x
+--verbose
+### STDOUT ###
+x true
+
+### TITLE ###
+Cmd_RequiresResolvesRenamedTopLevelArg
+### INPUT ###
+args:
+    verbose_ "verbose" bool
+command dump:
+    out str?
+    out requires verbose_
+    calls fn():
+        print(out, verbose_)
+### ARGS ###
+dump
+--out
+x
+### STDERR ###
+Invalid args: 'out' requires 'verbose', but 'verbose' was not set
+
+Usage:
+  TestCase [command] [OPTIONS]
+
+Commands:
+  dump
+
+Global options:
+  -h, --help               Print usage string.
+  -i, --interactive        Interactively prompt for script args not already provided, then run.
+  -d, --debug              Enables debug output. Intended for Rad script developers.
+      --color mode         Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet              Suppresses some output.
+      --confirm-shell      Confirm all shell commands before running them.
+      --tls-insecure       Skip TLS certificate verification for all HTTP requests.
+      --src                Instead of running the target script, just print it out.
+      --reply line:value   Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line      Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+### EXIT ###
+1
+
+### TITLE ###
+Cmd_MutuallyRequiresIsEnforcedBothWays
+### INPUT ###
+command dump:
+    a bool
+    b bool
+    a mutually requires b
+    calls fn():
+        print(a, b)
+### ARGS ###
+dump
+--b
+### STDERR ###
+Invalid args: 'b' requires 'a', but 'a' was not set
+
+Usage:
+  TestCase [command] [OPTIONS]
+
+Commands:
+  dump
+
+Global options:
+  -h, --help               Print usage string.
+  -i, --interactive        Interactively prompt for script args not already provided, then run.
+  -d, --debug              Enables debug output. Intended for Rad script developers.
+      --color mode         Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet              Suppresses some output.
+      --confirm-shell      Confirm all shell commands before running them.
+      --tls-insecure       Skip TLS certificate verification for all HTTP requests.
+      --src                Instead of running the target script, just print it out.
+      --reply line:value   Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line      Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+### EXIT ###
+1

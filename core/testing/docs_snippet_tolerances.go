@@ -337,6 +337,7 @@ var docSnippetTolerances = map[string]Tolerance{
 	"core/error_docs/40026.md#f515e1ea":              {ExpectedCodes: []string{"RAD40026"}, Reason: "error_docs demo: shows the pre-v0.12 computed-command spelling"},
 	"core/error_docs/40026.md#86daec83":              {ExpectedCodes: []string{"RAD20028"}, Reason: "error_docs fix example: `parts` stands in for the reader's own variable"},
 	"core/error_docs/40026.md#ca1b628a":              {ExpectedCodes: []string{"RAD20028"}, Reason: "error_docs fix example: `cmds` stands in for the reader's own variable"},
+	"core/error_docs/40032.md#5d123f92":              {ExpectedCodes: []string{"RAD40032"}, Reason: "error_docs demo: a typo naming an undeclared arg in an excludes constraint"},
 	// ---- docs-web/docs/examples/* ----------------------------------
 	// Tutorial pages build up scripts incrementally. Intermediate
 	// snippets call into functions defined later, show fragments
