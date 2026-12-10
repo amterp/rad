@@ -97,6 +97,7 @@ reverse
 round
 save_state
 seed_random
+set_env
 signal_ignore
 signal_trap
 sleep
@@ -117,6 +118,7 @@ truncate
 type_of
 underline
 unique
+unset_env
 upper
 url_encode
 uuid_v4
