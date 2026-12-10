@@ -422,7 +422,7 @@ for item in items with loop:
 
 // Iterate with unpacking (for lists of lists)
 data = [["alice", 25], ["bob", 30], ["charlie", 35]]
-for name, age in data:
+for name, age in data:   // each row needs at least 2 values; extras are ignored
     print(name, age)
 
 // Unpacking WITH context
@@ -675,6 +675,8 @@ Relational constraints:
 - `a mutually excludes b`
 
 Constraint names use an arg's script name (`from_` for `from_ "from" str?`); the external name is also accepted. In a `command` block they may name the command's args, enclosing commands' args, and top-level args. A name that matches no arg is a check error (RAD40032).
+
+A default must satisfy its own arg's `enum`, `regex`, `range` and `len` constraints; `rad check` reports one that doesn't (RAD40027).
 
 ## Script Commands
 

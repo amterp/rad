@@ -20,6 +20,9 @@ Unlike `split` and `replace`, `matches` has no `regex` parameter and always trea
 as a regex. A literal `matches` would just be `==` (full match) or a substring test (partial),
 neither of which needs a function.
 
+Full-string mode wraps the pattern as `^(?:pattern)$`, so a leading `^` adds nothing there. For
+a prefix check, keep the `^` and pass `partial=true`: `matches(line, "^#", partial=true)`.
+
 ## See also
 
 `replace`, `split`
