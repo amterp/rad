@@ -255,6 +255,13 @@ func NewFnInvocation(
 	}
 }
 
+// IsNamedArgSet reports whether the caller passed the named argument, which tells
+// an explicit null apart from an omitted argument that defaulted to null.
+func (f FuncInvocation) IsNamedArgSet(name string) bool {
+	_, ok := f.namedArgs[name]
+	return ok
+}
+
 func (f FuncInvocation) GetArg(name string) RadValue {
 	val, ok := f.i.env.GetVar(name)
 	if !ok {
@@ -938,9 +945,10 @@ func init() {
 			Name: FUNC_ZIP,
 			Execute: func(f FuncInvocation) RadValue {
 				strict := f.GetBool("strict")
-				fill := f.GetArg("fill")
+				fill := f.GetArg(namedArgFill)
+				fillSet := f.IsNamedArgSet(namedArgFill)
 
-				if strict && !fill.IsNull() {
+				if strict && fillSet {
 					return f.ReturnErrf(rl.ErrMutualExclArgs, "Cannot enable 'strict' with 'fill' specified")
 				}
 
@@ -959,7 +967,7 @@ func init() {
 							return f.ReturnErrf(rl.ErrZipStrict,
 								"Strict mode enabled: all lists must have the same length, but got %d and %d", length, list.Len())
 						}
-						if fill.IsNull() {
+						if !fillSet {
 							length = com.Int64Min(length, list.Len())
 						} else {
 							length = com.Int64Max(length, list.Len())
