@@ -1993,11 +1993,10 @@ func createHttpFunctions() []BuiltInFunc {
 					bodyStr := ToPrintableQuoteStr(bodyArg.Val, false)
 					body = &bodyStr
 				} else if !jsonArg.IsNull() {
-					// Convert to JSON and set default Content-Type header, if no headers provided
 					bodyStr := JsonToString(RadToJsonType(jsonArg))
 					body = &bodyStr
 
-					if headersArg.IsNull() {
+					if !hasHeader(headers, "Content-Type") {
 						headers["Content-Type"] = []string{"application/json"}
 					}
 				}
@@ -2194,4 +2193,16 @@ func nthFromPositions(positions []int, n int) any {
 		return nil
 	}
 	return int64(positions[idx])
+}
+
+// hasHeader matches names case-insensitively, as HTTP does: the requester adds
+// each map entry as its own header, so "content-type" next to "Content-Type"
+// would send two.
+func hasHeader(headers map[string][]string, name string) bool {
+	for key := range headers {
+		if strings.EqualFold(key, name) {
+			return true
+		}
+	}
+	return false
 }
