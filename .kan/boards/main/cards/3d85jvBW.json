@@ -5,7 +5,7 @@
   "blocked_by": [
     "a_25Ni00cAk"
   ],
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149070,
   "creator": "Alexander Terp",
   "description": "don't require manual json definitions.\n\njust flatten out whatever is there.\n\nperhaps allow exclusions",

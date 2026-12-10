@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-400-rad-blocks-allow",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1767762151618,
   "creator": "Alexander Terp",
   "description": "Right now, if `rad url` fails, we just error and give a fairly ugly error. We dont even show the actual response, which can be useful.",

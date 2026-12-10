@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-121-allow-functions-like",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149562,
   "creator": "Alexander Terp",
   "description": "I thiiiink I wrote some thoughts on this somewhere – maybe an err object instead? err.code and err.msg",

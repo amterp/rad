@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-191-rls-auto-complete",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149884,
   "creator": "Alexander Terp",
   "description": "This syntax can be a little verbose, and LSP auto suggestion/completion for it would be handy.",

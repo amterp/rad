@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "fix-shell-with-help",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871736206,
   "creator": "Alexander Terp",
   "description": "From https://github.com/amterp/rad/issues/147\n\nUsing Rad as a Bash arg parser via `eval \"$(rad - --shell \"$@\" \u003c\u003c\u003c \"$rad_script\")\"` hits two problems:\n\n1. `--help` prints usage text to stdout and exits 0, so `eval` executes the usage text as shell commands. Under `--shell`, reserve stdout for evaluable exports and send `--help`/usage to stderr.\n2. A stdin script (`rad -`) resolves relative paths in `pick_from_resource` / `read_file` against cwd rather than a caller-anchored base path.",

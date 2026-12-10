@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-119-invoking-multiline",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149529,
   "creator": "Alexander Terp",
   "description": "Dunno if it'd currently work, prooobably not?",

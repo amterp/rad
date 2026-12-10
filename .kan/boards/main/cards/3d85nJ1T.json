@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-48-allow-json-paths-with",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149119,
   "creator": "Alexander Terp",
   "description": "Right now, json path elements are technically required to be identifiers, which cannot have spaces in them.\n\nWe need to allow spaces!\n\nSome ideas:\n\n```\na = json.name[\"bob smith\"]\na = json.name.\"bob smith\"\n```",

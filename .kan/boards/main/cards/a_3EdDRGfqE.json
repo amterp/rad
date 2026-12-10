@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "improve-invalid",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871736578,
   "creator": "Alexander Terp",
   "description": "From https://github.com/amterp/rad/issues/78\n\nTree-sitter MISSING and ERROR nodes currently surface as a generic `^ Invalid syntax` diagnostic (for example, assigning to a reserved keyword like `request = ...`). Improve syntax error diagnostics so they explain what went wrong and what was expected.",

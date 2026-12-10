@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-71-cannot-parse",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1767762149217,
   "creator": "Alexander Terp",
   "id": "3d85xyMD",

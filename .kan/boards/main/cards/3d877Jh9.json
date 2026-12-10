@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-198-rls-additional",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149934,
   "creator": "Alexander Terp",
   "description": "* Semantic highlighting - give each unique variable its own color (configurable)",

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-47-be-able-to-capture",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149103,
   "creator": "Alexander Terp",
   "description": "```\n{\n  \"alice\": 2,\n  \"bob\": 3\n}\n```\n\ncan capture names via\n\n`names = json.*`\n\nbut there's literally no way to capture the number values. Need some way to capture either or.",

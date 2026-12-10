@@ -5,7 +5,7 @@
   "blocked_by": [
     "3d87re33"
   ],
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149249,
   "creator": "Alexander Terp",
   "description": "If I read a CSV from a file, would be cool to easily display as a table.\n\n```\n_, text = $!`cat data.csv`\ndisplay:\n  csv text\n```\n\nAND/OR be able to create a map of column keys to list values",

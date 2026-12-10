@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-295-docs-write-rad-code",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150307,
   "creator": "Alexander Terp",
   "description": "Automate these things for our docs:\n\n* extract all ```rad blocks and `check`s them (respect rad_nocheck)\n* Validates all script outputs",

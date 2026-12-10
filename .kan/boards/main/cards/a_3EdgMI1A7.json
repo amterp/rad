@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "cannot-immediately",
+  "alias_explicit": false,
+  "area": "grammar",
+  "column": "backlog-hi",
+  "created_at_millis": 1796872848246,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): still reproduces (`error[RAD10009]: Unexpected 'make_adder(5)'`).\n\nFunction-call results, map lookups, and list indexing cannot be immediately called; the parser does not support chained call syntax.\n\n**Repro:**\n```rad\nfn make_adder(n):\n    return fn(x) x + n\nmake_adder(5)(3)           // parse error - cannot call the returned function\n\nactions = {\"greet\": fn(name) \"Hello {name}\"}\nactions[\"greet\"](\"Alice\")  // parse error - cannot call a map-lookup result\n\nops = [fn(a, b) a + b]\nops[0](1, 2)               // parse error - cannot call a list-index result\n```\n\n**Workaround:** assign to a temporary variable first.\n\n---\n\n### Prior investigation (2026-08-10, reverted)\n\n- **call-on-call** (`f(1)(2)`) works cleanly: changing `call.func` from `$._identifier` to `choice($._identifier, $.call)` had no conflicts or regressions, and the converter/AST/checker/formatter already support a general `Call.Func`.\n- **index-then-call** (`ops[0](1, 2)`, `actions[\"greet\"](\"Alice\")`) is the blocker: five precedence/conflict approaches in `tree-sitter-rad` all broke ordinary dot-then-bracket indexing (`a.b[0]`, e.g. `loop.src[loop.idx + 1]`).\n- **Constraint:** the callee cannot accept a `.name` suffix because `a.b.c()` is UFCS (`c(a.b)`).\n- **Likely path forward:** restructure the postfix layer so a call suffix is a peer of `_indexing` in a single `repeat`, plus a `radfmt.formatPath` print rule for the call segment.\n- **Cleanup when this lands:** delete the unreachable `else if vp, ok := funcExpr.(*rl.VarPath)` branch in `core/func_helpers.go:40-44` (which breaks `ops[0](1,2)` once it parses), remove unused `newCallNode`/`FindCalls` in `rts/nodes.go` \u0026 `rts/rts_tree.go`, and update two `ExpectedCodes` entries in `core/testing/docs_snippet_tolerances.go`.",
+  "effort": "l",
+  "id": "a_3EdgMI1A7",
+  "position": "zzzzzzt",
+  "title": "Cannot immediately call result of an expression",
+  "type": "bug",
+  "updated_at_millis": 1796872848246,
+  "history": [
+    {"field":"column","value":"backlog-hi","at":1796872848246}
+  ]
+}

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-324-allow-title-header",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150615,
   "creator": "Alexander Terp",
   "description": "Particularly for `rad`, because if you print it manually first, the 'Querying…' appears in between the header and the table.",

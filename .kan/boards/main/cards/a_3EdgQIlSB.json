@@ -1,0 +1,22 @@
+{
+  "_v": 4,
+  "alias": "switch-evaluates-all",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872850724,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): a `switch` evaluates every `case` key expression before matching, so side effects in cases after a match still run (`core/interpreter.go:451-459`).\n\n**Design:** switch to lazy evaluation (stop evaluating case keys after the first match).",
+  "effort": "s",
+  "id": "a_3EdgQIlSB",
+  "labels": [
+    "needs-decision"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzV",
+  "title": "Switch evaluates ALL case expressions eagerly, even after match found",
+  "type": "bug",
+  "updated_at_millis": 1796872850724,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872850724}
+  ]
+}

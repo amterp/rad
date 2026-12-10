@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-check-report",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1792957065048,
   "creator": "Alexander Terp",
   "description": "Alex's chat note, 2026-07-04: \"if not rad fmt, catch in rad check?\" Today the two disagree: on a badly formatted script, rad check --strict prints \"No diagnostics to report\" while rad fmt --check exits 1. rad check could report a formatting diagnostic (likely at hint or info level) so one command covers both.",

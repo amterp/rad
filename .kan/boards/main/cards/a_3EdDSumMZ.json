@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "profile-and-fix",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871737591,
   "creator": "Alexander Terp",
   "description": "Tokenizing ~20 large files with per-line regex `replace`, `split`, and `out += [[t, line]]` took ~56s wall / 87s user on v0.12.1, whereas processing a smaller slice took ~1s - consistent with `list += [x]` copying the full list on every append.\n\nProfile `list += [x]` and repeated regex `replace` over ~50k items; append in place if `+=` copies, or document the performance characteristic.",

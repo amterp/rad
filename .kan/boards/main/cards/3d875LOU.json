@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-197-arg-range-constraint",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149918,
   "creator": "Alexander Terp",
   "description": "Unclear if we can use the same syntax, I think we can. Example:\n\n```\nargs:\n  min float\n  max float\n  \n  min range [,max]\n```",

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-330-sleep-input-should",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150675,
   "creator": "Alexander Terp",
   "description": "Some way to convert the string '2h' into a number duration usable for other purposes.",

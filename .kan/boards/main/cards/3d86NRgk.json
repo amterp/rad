@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-108-consider-removing",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149479,
   "creator": "Alexander Terp",
   "id": "3d86NRgk",

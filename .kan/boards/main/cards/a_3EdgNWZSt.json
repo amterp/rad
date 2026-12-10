@@ -1,0 +1,24 @@
+{
+  "_v": 4,
+  "alias": "division-always",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872849014,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): still reproduces (`error[RAD30001]: Expected int, got \"float\": 2`). Documented intended behavior, but poor UX because `2.0` displays as `2`.\n\n```rad\nitems = [\"a\", \"b\", \"c\", \"d\"]\nmid = 4 / 2     // 2.0 (float)\nitems[mid]      // error[RAD30001]: Expected int, got \"float\": 2\n```\n\n**Workaround:** `int(a / b)`.\n\n**Design options:** integer-division operator (clashes with `//` comments, see `3d89YRF0`), exact-division int return, or a `div()` / `idiv()` builtin.",
+  "id": "a_3EdgNWZSt",
+  "labels": [
+    "needs-decision"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzt",
+  "related": [
+    "3d89YRF0"
+  ],
+  "title": "Division always returns float, unusable as list index",
+  "type": "enhancement",
+  "updated_at_millis": 1796872849126,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872849014}
+  ]
+}

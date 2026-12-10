@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-135-enum-constraint",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149646,
   "creator": "Alexander Terp",
   "description": "Invoking this script with no args gives\n\n`Invalid 'name' value:  (valid values: alice, bob)`\n\nshould not. just print usage.",

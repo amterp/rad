@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "2026-07-delete",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1773005853805,
   "creator": "Alexander Terp",
   "id": "a_d7KnxTC9",

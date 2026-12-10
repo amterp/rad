@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-97-lexer-handle-opening",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149396,
   "creator": "Alexander Terp",
   "description": "this fails: `a = \"hi { bro\"`\n\nthink more about this - python also fails, but python is also more opt-in.\n\nI thiiink we should just accept the string as-is",

@@ -5,7 +5,7 @@
   "blocked_by": [
     "a_25Ni00cAk"
   ],
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149462,
   "creator": "Alexander Terp",
   "description": "```\nrad url:\n  fields x, y\n  derive \"Area\" (x, y) -\u003e x * y\n```\n\nFor example\n\nPerhaps the ordering of these derived fields controls column ordering.",

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "signal-trap-sigterm",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871737439,
   "creator": "Alexander Terp",
   "description": "When a caller sends `SIGTERM` directly to a Rad script's PID (rather than its process group, as Ctrl-C does), a `signal_trap` handler does not run until the running foreground `$`...`` command finishes on its own (`core/shell.go:445-467`). That prevents a trap from stopping a long-running child process promptly.\n\nForward trapped signals to the running subprocess (or allow handlers to run while a command is in flight), and document the behavior in `rad docs signal_trap`.",

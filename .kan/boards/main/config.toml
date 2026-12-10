@@ -6,49 +6,102 @@ default_column = "ideas"
 [[columns]]
   name = "ideas"
   color = "#6b7280"
-  description = "Ideas and open questions nobody has committed to: an agent's idea the owner has not taken up, or one of his own he has not decided to do. kan ready never lists this column, so no agent taking ready work sees these cards. Work the owner has asked for goes in a backlog column instead, even while decisions about it remain open. Any card that waits on the owner carries needs-decision."
+  description = "Ideas, RFCs, and unvetted thoughts nobody has committed to. kan ready never lists this column. Committed work belongs in a backlog column instead, even while design decisions remain open."
   limit = 0
+  on_move_default_position = "bottom"
   category = "idea"
 
 [[columns]]
-  name = "low"
+  name = "backlog-lo"
   color = "#94a3b8"
-  description = "Low priority planned work"
+  description = "Committed lower-priority work: improvements, edge-case bugs, and future features not needed right away. Cards waiting on a design call carry needs-decision."
   limit = 0
+  on_move_default_position = "bottom"
   category = "open"
 
 [[columns]]
-  name = "high"
+  name = "backlog-hi"
   color = "#f59e0b"
-  description = "High priority planned work"
+  description = "High-priority bugs, security fixes, and near-term features to pull into next as slots open. Keep ordered by priority, top first."
   limit = 30
+  on_move_default_position = "bottom"
   category = "open"
 
 [[columns]]
   name = "next"
   color = "#3b82f6"
-  description = "Ready to be picked up next"
+  description = "Curated queue of ready work to pick up next, ordered top to bottom. Keep scoped and unblocked; refill from backlog-hi (preferring reported bugs and cards that unblock others) when slots open."
   limit = 10
+  on_move_default_position = "bottom"
   category = "open"
 
 [[columns]]
   name = "in-progress"
   color = "#ec4899"
-  description = "Currently being worked on"
+  description = "Currently being worked on. Move a card here when starting work so it is visible; a card sitting here untouched is stalled work."
   limit = 5
+  on_move_default_position = "top"
   category = "active"
 
 [[columns]]
   name = "done"
   color = "#9333ea"
-  description = "Completed work"
+  description = "Completed, verified, and merged work."
   limit = 0
+  on_move_default_position = "top"
   category = "done"
+
+[[columns]]
+  name = "wont-do"
+  color = "#64748b"
+  description = "Decided against or obsolete. Preserves the decision and rationale so rejected ideas are not re-proposed. Only Alex moves cards here."
+  limit = 0
+  on_move_default_position = "top"
+  category = "dropped"
 
 [ready]
   exclude = ["labels=needs-decision"]
 
 [custom_fields]
+  [custom_fields.area]
+    type = "enum"
+    description = "Which part of Rad this work lands in."
+
+    [[custom_fields.area.options]]
+      value = "core"
+      description = "Interpreter, runtime values, builtins, shell execution, and IO seams (core/)"
+
+    [[custom_fields.area.options]]
+      value = "check"
+      description = "Static checker, binder, type checker, and diagnostics (rts/check/)"
+
+    [[custom_fields.area.options]]
+      value = "grammar"
+      description = "Language grammar and CST-to-AST conversion (tree-sitter-rad, rts/)"
+
+    [[custom_fields.area.options]]
+      value = "fmt"
+      description = "Canonical code formatter (rts/radfmt/)"
+
+    [[custom_fields.area.options]]
+      value = "radls"
+      description = "Language server and editor integrations (radls/, vsc-extension/)"
+
+    [[custom_fields.area.options]]
+      value = "cli"
+      description = "CLI UX, arg parsing, embedded commands, REPL, and completions"
+
+    [[custom_fields.area.options]]
+      value = "docs"
+      description = "Website docs, embedded docs, error docs, migration guides, and agent skill"
+
+    [[custom_fields.area.options]]
+      value = "libs"
+      description = "First-party dependencies (ra, radish, go-tbl)"
+
+    [[custom_fields.area.options]]
+      value = "meta"
+      description = "Repo, build, CI, testing infrastructure, releases, and the board itself"
   [custom_fields.effort]
     type = "enum"
     description = "Rough size. Tints the card so cheap work is visible at a glance."
@@ -131,10 +184,6 @@ default_column = "ideas"
     [[custom_fields.source.options]]
       value = "agent-redteam"
       description = "An agent session that adversarially probed a shipped feature and reproduced each failure it reports"
-
-    [[custom_fields.source.options]]
-      value = "nook"
-      description = "Surfaced by embedding Rad in nook, a macOS clipboard editor that runs Rad scripts as plugins. Measured against a real embedding harness rather than reasoned about."
   [custom_fields.type]
     type = "enum"
     wanted = true
@@ -189,6 +238,7 @@ default_column = "ideas"
   type_indicator = "type"
   tint = "effort"
   badges = ["source", "labels"]
+  metadata = ["effort", "area"]
 
 [[link_rules]]
   name = "github"

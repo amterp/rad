@@ -5,7 +5,7 @@
   "blocked_by": [
     "a_25Ni0XnKP"
   ],
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150806,
   "creator": "Alexander Terp",
   "description": "Inspired by OK? language - concurrent map function",

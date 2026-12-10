@@ -5,7 +5,7 @@
   "blocked_by": [
     "a_1TG4d1ZL6"
   ],
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149801,
   "creator": "Alexander Terp",
   "description": "confirm $!`ls`\n\nif that confirm is rejected, then the script exits.\n\nWe should allow like this:\n\nconfirm unsafe $`ls`\n\nTo then not _exit_ when rejected.\n\nIf no `unsafe`, then do usual `fail`/ `recover` blocks.\n\nBasically, `confirm` should simply mean: confirm with user prior to running command. If yes, proceed as normal. If not, simulate command failure with code 1 and exit message User rejected shell command.",

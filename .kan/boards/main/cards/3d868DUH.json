@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-88-consider-disallowing",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1767762149330,
   "creator": "Alexander Terp",
   "description": "Results in some annoying/edgy behavior. Pretty trivial to just go `name + \"${i}\"` for example.",

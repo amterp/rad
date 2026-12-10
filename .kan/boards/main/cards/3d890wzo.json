@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-382-function-type",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762151108,
   "creator": "Alexander Terp",
   "description": "```\ntimeout = parse_int(2) ?? 30\nprint(timeout)\n```\n\nshouldn't error, that should fall back to 30",

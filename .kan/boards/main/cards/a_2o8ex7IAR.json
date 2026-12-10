@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "gui-primitives",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1792957065145,
   "creator": "Alexander Terp",
   "description": "Alex's chat note, 2026-07-05: \"provide gui support? like for reminder script\". A reminder script wants to pop a native notification or a small dialog (confirm, pick, input) rather than print to a terminal nobody is watching. Nothing in Rad does this today; scripts shell out to osascript or similar.",

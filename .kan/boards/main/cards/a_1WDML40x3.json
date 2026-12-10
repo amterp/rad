@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "bare-positional",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1781147197238,
   "creator": "Alexander Terp",
   "description": "With a variadic positional (*tokens str), a lone - among the args fails parsing and the error names a later token: rad t.rad 5s TEST dialog - click Snooze 10m gives \"Too many positional arguments. Unused: [click]\". Reproduced 2026-06-10. Conventionally a lone - is a plain positional (or stdin). Two parts: treat bare - as a positional, and make the error point at the actual offender. Likely lives in the ra arg-parsing library. Adjacent: RAD-71 (negative-number positionals). From #139.",

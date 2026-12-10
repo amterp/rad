@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-68-somehow-handle-float",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149184,
   "creator": "Alexander Terp",
   "description": "idk how we'd do this, because python doesn't either.\n\n`print(0.1 + 0.2)` gives `0.30000000000000004` (in RSL and Python)\n\nIdeally it'd give 0.3… BigDecimal rework for floats?",

@@ -1,0 +1,22 @@
+{
+  "_v": 4,
+  "alias": "multiple-assignment",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872850863,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): `a, b = 1, 2, 3` silently drops `3`, and `c, d, e = 1, 2` silently sets `e` to `null`.\n\n**Design question:** error on count mismatches instead of asymmetric drop / null-fill (breaking change).",
+  "id": "a_3EdgQW0mR",
+  "labels": [
+    "needs-decision",
+    "breaking"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzl",
+  "title": "Multiple assignment silently handles count mismatches",
+  "type": "bug",
+  "updated_at_millis": 1796872850863,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872850863}
+  ]
+}

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-288-if-incomplete-args",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150272,
   "creator": "Alexander Terp",
   "description": "Interactively get input for the remaining parameters.\n\nOpt in via a keyword in args block?",

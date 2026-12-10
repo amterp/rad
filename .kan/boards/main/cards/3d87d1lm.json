@@ -5,7 +5,7 @@
   "blocked_by": [
     "a_25Nhz4xOA"
   ],
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150254,
   "creator": "Alexander Terp",
   "description": "Especially useful while rad is under development still, and we risk breaking scripts, and it's unclear which rad version a script is meant to run with.\n\nWhat about LSP?\n\nWhat about `rad` commands e.g. `format` or `validate`?",

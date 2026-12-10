@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "windows-docs-for",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1778118731762,
   "creator": "Alexander Terp",
   "description": "From #123 thread: user couldn't 'go build' or 'go install' on Windows because tree-sitter requires CGO and gcc. They fixed it by installing MinGW (WinLibs) and putting gcc on PATH. Add a 'Building from Source on Windows' section to the docs noting: CGO_ENABLED=1 needed, gcc must be on PATH, recommend WinLibs/MinGW or MSYS2. Note that pre-built binaries (rad_windows_amd64.zip in releases) avoid this entirely - most users should use those.",

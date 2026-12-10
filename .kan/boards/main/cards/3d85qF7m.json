@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-58-arg-enum-constraint",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149150,
   "creator": "Alexander Terp",
   "description": "so if you have a partial match of an enum value, we'll insta-pick the match if there's one, or allow selection if two+.",

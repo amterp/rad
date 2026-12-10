@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-365-clean-up-printer-api",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150996,
   "creator": "Alexander Terp",
   "description": "It's gone through several iterations without proper cleanups along the way. Revisit!!",

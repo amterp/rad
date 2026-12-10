@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "clear-the-four",
   "alias_explicit": false,
-  "column": "high",
+  "column": "done",
   "comments": [
     {
       "id": "c_25USkIPI0",
@@ -15,6 +15,12 @@
       "body": "Three of the four have landed on `rad-sprint`: the `?? -1` parse (a_sBPzQCcM), the re-raise attribution (a_25TdYyCC3), and list mutation during iteration (a_sBQtDAsa). Chained calls (a_sBQ8LS6p) are untouched - `make_adder(5)(3)` still errors RAD10009 - so this card stays open on that one alone.",
       "author": "Alexander Terp",
       "created_at_millis": 1786370392759
+    },
+    {
+      "id": "c_3EdgMyUk5",
+      "body": "Closing: three of the four bugs landed (`a_sBPzQCcM`, `a_25TdYyCC3`, `a_sBQtDAsa`), and the sole remaining bug (`a_sBQ8LS6p`, chained calls) has been folded directly into `backlog-hi` as `a_3EdgMI1A7` as part of retiring the `bugfixes` board.",
+      "author": "Alexander Terp",
+      "created_at_millis": 1796872848642
     }
   ],
   "created_at_millis": 1786343755432,
@@ -25,22 +31,20 @@
   "labels": [
     "ai-lo"
   ],
-  "position": "z",
+  "position": "!!!!0",
   "related": [
-    "b_sBGk8Gtk:a_sBPzQCcM",
-    "b_sBGk8Gtk:a_25TdYyCC3",
-    "b_sBGk8Gtk:a_sBQtDAsa",
-    "b_sBGk8Gtk:a_sBQ8LS6p"
+    "a_3EdgMI1A7"
   ],
   "source": [
     "main-board"
   ],
   "title": "Clear the four shippable todo-hi bugs on the bugfixes board",
   "type": "bug",
-  "updated_at_millis": 1792958878535,
+  "updated_at_millis": 1796872848752,
   "history": [
     {"field":"column","value":"p0-tier1","at":1786343755432},
     {"field":"column","value":"approved","at":1786356810714},
-    {"field":"column","value":"p0-tier1","at":1786386944279}
+    {"field":"column","value":"p0-tier1","at":1786386944279},
+    {"field":"column","value":"done","at":1796872848752}
   ]
 }

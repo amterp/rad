@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-190-round-allow-rounding",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149868,
   "creator": "Alexander Terp",
   "description": "round(1234, -2) -\u003e 1200",

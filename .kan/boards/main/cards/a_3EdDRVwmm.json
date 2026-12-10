@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad40018-fires-only",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1796871736720,
   "creator": "Alexander Terp",
   "description": "Mixing reserved and unreserved shell capture names (e.g. `code, out = $`echo hi``) silently drops the whole statement to positional order `(stdout, stderr, code)`, binding stdout into `code`.\n\nVerified on v0.12.1: `rad check` emits `warning[RAD40018]`, but running `rad script.rad` prints nothing on stderr because runtime execution suppresses checker warnings. Meanwhile, `rad docs guide/shell-commands` says \"Rad warns about this (RAD40018)\" without noting it only runs under `rad check`.\n\nEither surface `RAD40018` when running a script (or promote it), or clarify in `guide/shell-commands` that the warning is `rad check`-only.",

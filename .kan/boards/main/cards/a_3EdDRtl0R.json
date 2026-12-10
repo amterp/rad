@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "shell-commands-lose",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1796871736954,
   "creator": "Alexander Terp",
   "description": "Inline `$`cmd {path}`` auto-quotes `{path}` so paths with spaces survive, while assigning the same interpolated backtick string to a variable or passing it into a helper (`fn run(cmd): return $cmd.code`) emits it unquoted and splits paths containing spaces with no warning.\n\nMeanwhile, interpolating a multi-word command prefix into an inline `$`{prefix} arg`` quotes the prefix as one word, pushing helpers toward the unquoted stored-string form.\n\nDecide whether to preserve interpolation boundaries across assignment (quote at construction / typed command value) or warn when an interpolated command string is stored or passed rather than executed inline.",

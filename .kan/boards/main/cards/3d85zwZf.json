@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-72-named-defer-blocks",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149233,
   "creator": "Alexander Terp",
   "description": "* reaching a point where you don't want to run a certain block anymore\n* overriding what a defer block should do\n* _predicating_ an defer block on another i.e. if the earlier one fails, _don't_ run this one",

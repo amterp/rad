@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "missing-home-and-rad",
   "alias_explicit": false,
-  "column": "high",
+  "column": "backlog-hi",
   "created_at_millis": 1796871737838,
   "creator": "Alexander Terp",
   "description": "When both `HOME` and `RAD_HOME` are unset, `failedToDetermineRadHomeDir()` (`core/global.go:308-315`) prints the diagnostic and calls `RExit.Exit(1)`, which panics with a nil pointer dereference (exiting 2) because startup has not finished initializing `RP` (`core/exit.go:96`).\n\nExit cleanly with code 1 after printing the diagnostic.",

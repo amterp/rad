@@ -1,0 +1,21 @@
+{
+  "_v": 4,
+  "alias": "silent-integer",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872849426,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): `9223372036854775807 + 1` still silently wraps to `-9223372036854775808` (Go `int64` wraparound) with no error or warning.\n\n**Design question:** error on overflow, promote to float, bigint, or document wraparound.",
+  "id": "a_3EdgOCRm5",
+  "labels": [
+    "needs-decision"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "title": "Silent integer overflow wraparound with no error or warning",
+  "type": "bug",
+  "updated_at_millis": 1796872849426,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872849426}
+  ]
+}

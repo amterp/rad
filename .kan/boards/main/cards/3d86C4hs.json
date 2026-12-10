@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-95-attributes-like-color",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149363,
   "creator": "Alexander Terp",
   "description": "`a = 'h{blue(\"el\")}lo'`",

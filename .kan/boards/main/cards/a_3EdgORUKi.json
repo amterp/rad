@@ -1,0 +1,21 @@
+{
+  "_v": 4,
+  "alias": "nan-poisons-list",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872849577,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): `[5, 4, pow(-1, 0.5), 3, pow(-1, 0.5), 2, 1].sort()` produces `[ 4, 5, NaN, 3, NaN, 1, 2 ]` because NaN violates comparison transitivity.\n\n**Design options:** error on NaN in `sort()`, or define a total order (e.g. sort NaN to the end).",
+  "id": "a_3EdgORUKi",
+  "labels": [
+    "needs-decision"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzV",
+  "title": "NaN poisons list sorting - produces completely broken order",
+  "type": "bug",
+  "updated_at_millis": 1796872849577,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872849577}
+  ]
+}

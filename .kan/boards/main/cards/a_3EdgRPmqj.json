@@ -1,0 +1,22 @@
+{
+  "_v": 4,
+  "alias": "one-syntax-error",
+  "alias_explicit": false,
+  "area": "check",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872851414,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): `bad syntax here!!!` prints two `RAD10009` diagnostics (`Unexpected 'bad syntax here!!!'` at 1:1 and `Unexpected '!!!'` at 1:16).\n\nA single typo emits one diagnostic per error node in the tree, which also cascades badly when a constant precedes a `command` or `args:` block (#153 batch 9 item 5) and hurts REPL ergonomics.\n\nLikely fix: report only the outermost invalid node in `rts/check`, dropping nested error nodes whose span is contained by an ancestor's (keeping unrelated errors on the same line separate).",
+  "effort": "s",
+  "id": "a_3EdgRPmqj",
+  "labels": [
+    "ai-hi"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+  "title": "One syntax error prints several diagnostics",
+  "type": "bug",
+  "updated_at_millis": 1796872851414,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872851414}
+  ]
+}

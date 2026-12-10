@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-355-zed-rad-extension",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150958,
   "creator": "Alexander Terp",
   "description": "Potentially good example for syntax highlighting at least, but lacking LSP\n\nhttps://github.com/gabeidx/zed-mermaid",

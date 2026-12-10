@@ -2,7 +2,8 @@
   "_v": 4,
   "alias": "design-windows-permissions",
   "alias_explicit": false,
-  "column": "low",
+  "area": "core",
+  "column": "backlog-lo",
   "created_at_millis": 1769310263923,
   "creator": "Alexander Terp",
   "description": "Decide how get_path().permissions should behave on Windows. Options: 1) Return Windows-compatible representation, 2) Document as Unix-only, 3) Return simplified cross-platform subset. Related to Windows compatibility work.",
@@ -12,7 +13,8 @@
   ],
   "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzx",
   "title": "Design Windows permissions representation",
-  "updated_at_millis": 1792958896132,
+  "type": "decision",
+  "updated_at_millis": 1796872851856,
   "history": [
     {"field":"column","value":"low","at":1769310263923}
   ]

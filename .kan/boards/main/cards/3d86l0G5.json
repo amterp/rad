@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-146-investigate",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149715,
   "creator": "Alexander Terp",
   "description": "```\na = 0\nfor i in range(1000000):\n    a += i\n\nprint(a)\n```\n\nBefore the revamp, this would take ~0.2 seconds.\n\nAfter, it's taking between 6 and 7 seconds.\n\nThe issue must not be tree sitter parsing - parsing is a flat cost.\n\nIs our switch stmt approach really costly? Perhaps the switch stmt on Node kind strings?",

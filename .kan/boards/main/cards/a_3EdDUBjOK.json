@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "add-umask-or",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871738382,
   "creator": "Alexander Terp",
   "description": "Shelling out to `umask 077` is a no-op because it runs in a subshell, and `mkdir` / `write_file` take no permission mode parameter, so scripts creating private directories or files cannot set permissions atomically at creation time.\n\nAdd a `umask(mask)` builtin or an optional `mode` parameter on `mkdir` and `write_file`.",

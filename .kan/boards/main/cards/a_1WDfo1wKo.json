@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "opt-in-advisory-lock",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "comments": [
     {
       "id": "c_3EdE97WC8",

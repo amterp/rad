@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "update-go-tbl-to",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1775441177643,
   "creator": "Alexander Terp",
   "id": "a_tbAhfNy1",

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-check-passes-an",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871737194,
   "creator": "Alexander Terp",
   "description": "`rad check` reports no diagnostics for an arg whose literal default fails its own `regex`, `enum`, or `range` constraint (e.g. `start s str = \"\"` with `start regex r\"^[0-9]{2}$\"`), even though every run - including `--help` - fails at arg registration.\n\nValidate literal arg defaults against declared constraints in `rad check` as an error.",

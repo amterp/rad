@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "add-exec-process",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871737986,
   "creator": "Alexander Terp",
   "description": "`$cmd` and `$list` always fork a child and wait for it, leaving a lingering parent `rad` process above interactive CLIs, preventing PID/TTY replacement for PATH shims, and preventing handing off open file descriptors to a child process.\n\nAdd an `exec(cmd: str[])` builtin (or `exec` shell modifier) backed by `syscall.Exec` on Unix.",

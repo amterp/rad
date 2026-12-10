@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-293-rad-eval-run-commands",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150290,
   "creator": "Alexander Terp",
   "description": "* `rad eval 'parse_float(\"2.2\")`\n* `rad eval 2 + 2`\n\nsome overlap with RAD-80",

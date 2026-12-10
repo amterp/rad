@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-303-support-csv",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150397,
   "creator": "Alexander Terp",
   "description": "Including reading/parsing csvs, writing csvs.\n\nAlso, consider adding a 'csv format' to rad/display blocks.",

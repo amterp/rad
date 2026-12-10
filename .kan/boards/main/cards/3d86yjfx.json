@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-184-more-rls-diagnostics",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149851,
   "creator": "Alexander Terp",
   "description": "* error if invalid enum string used for e.g. named arg in function that will be unrecognized, etc.\n* arg default doesn't match constraint e.g. regex/index/enum\n* referencing undefined identifiers\n    * undefined variable\n    * unknown function\n* Incorrect ordering e.g. something before file header, args block, etc.",

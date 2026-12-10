@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "a-string-like-id-2",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1792957704033,
   "creator": "Alexander Terp",
   "description": "From #153, batch 12, item 4.\n\n```rad\nx = '{\"id\": 2}'\n```\n\nOn main this panics at startup:\n\n```\npanic: converter: failed to parse int \" 2\": strconv.ParseInt: parsing \" 2\": invalid syntax\n```\n\nand `rad check` reports no diagnostics. The braces parse as an interpolation of `\"id\"` with format spec ` 2`. Rejecting that is fine, but it should be a diagnostic that `rad check` also reports; the double-quoted form `\"x {\\\"a\\\": 1}\"` already gets a clean RAD10009.\n\nWhere: `rts/converter.go` `convertInt` (line 1382), reached from `convertInterpolationFormat`.",

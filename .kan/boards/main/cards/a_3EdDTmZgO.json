@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "add-set-env-and",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1796871738123,
   "creator": "Alexander Terp",
   "description": "Rad has `get_env(name)` but no `set_env(name, value)` or `unset_env(name)`. Scripts that conditionally export or clear environment variables (such as `PATH`, proxy settings, or tool flags) before running child commands currently have to wrap each command in `env VAR=val ...` or shell-specific prefixes (which also break on Windows PowerShell).",

@@ -1,0 +1,21 @@
+{
+  "_v": 4,
+  "alias": "large-int-vs-float",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796872849719,
+  "creator": "Alexander Terp",
+  "description": "Re-verified 2026-12-09 (rad v0.12.1): `9223372036854775807 == 9223372036854775807.0` returns `true` even though the float rounds to `9223372036854776000`, because the int is converted to float64 before comparison.\n\n**Design question:** exact cross-type int/float comparison, or accept and document IEEE-754 float64 coercion.",
+  "id": "a_3EdgOf4mN",
+  "labels": [
+    "needs-decision"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzl",
+  "title": "Large int vs float comparison gives wrong result due to precision loss",
+  "type": "bug",
+  "updated_at_millis": 1796872849719,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796872849719}
+  ]
+}

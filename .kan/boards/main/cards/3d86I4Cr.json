@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-102-command-exists-func",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762149429,
   "creator": "Alexander Terp",
   "description": "So you don't need to run `$!\"command -v \u003ccommand\u003e\"`",

@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-49-json-path-extensions",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762151929,
   "creator": "Alexander Terp",
   "description": "* RAD-48\n* RAD-19\n* RAD-18\n\nIdeally we're consistent with the map dot syntax, in some way.",

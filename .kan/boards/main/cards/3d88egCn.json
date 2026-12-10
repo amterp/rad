@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "rad-348-support-xml",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1767762150883,
   "creator": "Alexander Terp",
   "description": "Like RAD-303, but for XML.\n\nWonder what other formats we need to support.\n\nMotivation: i had to reach for Python because I wanted to structurally parse some XML. I would really like to not have to do that!!",

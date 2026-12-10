@@ -2,7 +2,7 @@
   "_v": 4,
   "alias": "add-post-build-smoke",
   "alias_explicit": false,
-  "column": "low",
+  "column": "backlog-lo",
   "created_at_millis": 1772591303432,
   "creator": "Alexander Terp",
   "description": "After goreleaser builds Linux binaries, run them in containers (Debian, Ubuntu, Fedora) to verify basic functionality like --version and a simple HTTP request. Would catch issues like the glibc static linking segfault (#105). Could also add an ldd/file check to verify linkage.",
