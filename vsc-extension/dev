@@ -18,20 +18,17 @@ if reinstall:
     $`code --install-extension {compiled_path} --force`
 
 if version:
-    code = $`git status --porcelain | grep -q .` catch:
-        pass
-    clean_before = code != 0
+    clean_before = $`git status --porcelain | grep -q .`.code != 0
     if not clean_before:
         $`git diff HEAD --compact-summary`
         print(yellow("Warning!"), "Your repo is not clean. Continue and include in your version bump?")
         if not confirm():
             print(red("Exiting..."))
             exit(1)
-    stdout = $`npm version {version}`
-    stdout = split(stdout, "\n")[0] // cut off newline
+    new_version = $`npm version {version}`.stdout.split("\n")[0]
     $`git add .`
     $`git diff HEAD --compact-summary`
-    commit_msg = "chore(vsc): release extension {stdout}"
+    commit_msg = "chore(vsc): release extension {new_version}"
     confirm $`git commit -m {commit_msg}`
     confirm $`npx @vscode/vsce publish`
     confirm $`git push`

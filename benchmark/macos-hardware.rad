@@ -1,17 +1,8 @@
 #!/usr/bin/env rad
 
-stdout = quiet $`sysctl -n machdep.cpu.brand_string`
-cpu = replace(stdout, "\n", "")
-
-stdout = quiet $`sysctl -n hw.memsize`
-ram = replace(stdout, "\n", "")
-ram = parse_int(ram) / 1024 / 1024 / 1024
-
-
-stdout = quiet $`sysctl -n hw.ncpu`
-cores = replace(stdout, "\n", "")
-
-stdout = quiet $`sw_vers -productVersion`
-macos_vers = replace(stdout, "\n", "")
+cpu = quiet $`sysctl -n machdep.cpu.brand_string`.stdout.trim()
+ram = parse_int(quiet $`sysctl -n hw.memsize`.stdout.trim()) / 1024 / 1024 / 1024
+cores = quiet $`sysctl -n hw.ncpu`.stdout.trim()
+macos_vers = quiet $`sw_vers -productVersion`.stdout.trim()
 
 print("{cpu} ({cores} cores) {ram} GB macOS {macos_vers}")
