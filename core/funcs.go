@@ -184,6 +184,7 @@ const (
 	namedArgAlphabet       = "alphabet"
 	namedArgInsecure       = "insecure"
 	namedArgQuery          = "query"
+	namedArgTimeout        = "timeout"
 	namedArgUrlSafe        = "url_safe"
 	namedArgPadding        = "padding"
 	namedArgReload         = "reload"
@@ -2042,10 +2043,24 @@ func createHttpFunctions() []BuiltInFunc {
 					}
 				}
 
+				var timeout time.Duration
+				timeoutArg := f.GetArg(namedArgTimeout)
+				if !timeoutArg.IsNull() {
+					var ok bool
+					timeout, ok = durationFromRadValue(timeoutArg)
+					if !ok {
+						return f.ReturnErrf(rl.ErrParseDuration, "Invalid timeout %q", ToPrintableQuoteStr(timeoutArg.Val, false))
+					}
+					if timeout <= 0 {
+						return f.ReturnErrf(rl.ErrNumInvalidRange, "Timeout must be positive, got %s", ToPrintableQuoteStr(timeoutArg.Val, true))
+					}
+				}
+
 				insecure := f.GetBool(namedArgInsecure)
 
 				reqDef := NewRequestDef(method, url, headers, body)
 				reqDef.Insecure = insecure
+				reqDef.Timeout = timeout
 				response := RReq.Request(f.i.signals.Ctx(), reqDef)
 				radMap := response.ToRadMap(f.i, f.callNode)
 				return f.Return(radMap)
