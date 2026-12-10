@@ -1993,7 +1993,7 @@ func createHttpFunctions() []BuiltInFunc {
 					bodyStr := ToPrintableQuoteStr(bodyArg.Val, false)
 					body = &bodyStr
 				} else if !jsonArg.IsNull() {
-					bodyStr := JsonToString(RadToJsonType(jsonArg))
+					bodyStr := JsonToString(RadToJsonType(f.i, f.callNode, jsonArg))
 					body = &bodyStr
 
 					if !hasHeader(headers, "Content-Type") {

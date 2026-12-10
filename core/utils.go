@@ -17,6 +17,17 @@ func ToPrintable(val interface{}) string {
 }
 
 func ToPrintableQuoteStr(val interface{}, quoteStrings bool) string {
+	return toPrintable(val, quoteStrings, nil)
+}
+
+// containerPath holds the lists and maps that the calls enclosing this one are
+// walking. Meeting one of them again means the data is circular: printing shows
+// a marker there, and JSON conversion stops with an error. Only the current path
+// counts, so a list that merely appears twice, as in [a, a], is walked in full
+// both times.
+type containerPath map[any]bool
+
+func toPrintable(val interface{}, quoteStrings bool, path containerPath) string {
 	switch coerced := val.(type) {
 	case int64:
 		return strconv.FormatInt(coerced, 10)
@@ -31,36 +42,36 @@ func ToPrintableQuoteStr(val interface{}, quoteStrings bool) string {
 			return coerced
 		}
 	case RadString:
-		return ToPrintableQuoteStr(coerced.String(), quoteStrings)
+		return toPrintable(coerced.String(), quoteStrings, path)
 	case RadValue:
-		return ToPrintableQuoteStr(coerced.Val, quoteStrings)
+		return toPrintable(coerced.Val, quoteStrings, path)
 	case bool:
 		return strconv.FormatBool(coerced)
 	case *[]interface{}:
-		return ToPrintableQuoteStr(*coerced, quoteStrings)
+		return toPrintable(*coerced, quoteStrings, path)
 	case []interface{}:
 		out := "["
 		for i, elem := range coerced {
 			if i > 0 {
 				out += ", "
 			}
-			out += ToPrintableQuoteStr(elem, quoteStrings)
+			out += toPrintable(elem, quoteStrings, path)
 		}
 		return out + "]"
 	case *RadList:
-		return coerced.ToString()
+		return coerced.toString(path)
 	case RadList:
-		return coerced.ToString()
+		return coerced.toString(path)
 	case *RadMap:
-		return coerced.ToString()
+		return coerced.toString(path)
 	case RadMap:
-		return coerced.ToString()
+		return coerced.toString(path)
 	case RadFn:
 		return coerced.ToString()
 	case RadNull:
 		return "null"
 	case *RadError:
-		return ToPrintableQuoteStr(coerced.Msg().String(), quoteStrings)
+		return toPrintable(coerced.Msg().String(), quoteStrings, path)
 	case nil:
 		return "null"
 	default:
@@ -162,23 +173,32 @@ func ConvertValuesToNativeTypes(i *Interpreter, node rl.Node, vals []interface{}
 }
 
 // converts a Rad data structure to a JSON-schema-adhering structure.
-func RadToJsonType(arg RadValue) interface{} {
+// RadToJsonType stops with an error on circular data, which JSON cannot express.
+func RadToJsonType(i *Interpreter, node rl.Node, arg RadValue) interface{} {
+	return radToJson(i, node, arg, containerPath{})
+}
+
+func radToJson(i *Interpreter, node rl.Node, arg RadValue, path containerPath) interface{} {
 	switch coerced := arg.Val.(type) {
 	case RadString:
 		return coerced.Plain()
 	case int64, float64, bool:
 		return coerced
 	case *RadList:
+		exitIfCircular(i, node, path, coerced)
+		defer delete(path, coerced)
 		slice := make([]interface{}, 0)
 		for _, elem := range coerced.Values {
-			slice = append(slice, RadToJsonType(elem))
+			slice = append(slice, radToJson(i, node, elem, path))
 		}
 		return slice
 	case *RadMap:
+		exitIfCircular(i, node, path, coerced)
+		defer delete(path, coerced)
 		mapping := make(map[string]interface{})
 		for _, key := range coerced.Keys() {
 			value, _ := coerced.Get(key)
-			mapping[ToPrintableQuoteStr(key, false)] = RadToJsonType(value)
+			mapping[ToPrintableQuoteStr(key, false)] = radToJson(i, node, value, path)
 		}
 		return mapping
 	case RadNull:
@@ -215,4 +235,13 @@ func AbsFloat(x float64) float64 {
 		return -x
 	}
 	return x
+}
+
+// exitIfCircular adds container to path, first stopping with an error if it is
+// already there: the data refers back to a list or map that contains it.
+func exitIfCircular(i *Interpreter, node rl.Node, path containerPath, container any) {
+	if path[container] {
+		i.emitErrorf(rl.ErrCircularData, node, "Cannot convert circular data to JSON")
+	}
+	path[container] = true
 }

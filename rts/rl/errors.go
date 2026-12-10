@@ -106,6 +106,7 @@ const (
 	ErrPromptUnanswerable             = "20047"
 	ErrShellNonZeroExit               = "20048"
 	ErrReplUnsupportedConstruct       = "20049"
+	ErrCircularData                   = "20050"
 	ErrMaxCallDepth                   = "20051"
 
 	// 3xxxx Type Errors
