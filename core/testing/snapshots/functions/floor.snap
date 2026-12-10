@@ -40,3 +40,12 @@ error[RAD30001]: Argument type 'str' is not assignable to expected type 'float'
   = info: rad docs RAD30001
 ### EXIT ###
 1
+
+### TITLE ###
+Floor returns ints above 2^53 unchanged
+### INPUT ###
+print(floor(1792183561123456789), type_of(floor(1792183561123456789)))
+print(floor(-1792183561123456789))
+### STDOUT ###
+1792183561123456789 int
+-1792183561123456789

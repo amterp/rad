@@ -96,3 +96,19 @@ error[RAD30001]: Argument type 'str' is not assignable to expected type 'float'
   = info: rad docs RAD30001
 ### EXIT ###
 1
+
+### TITLE ###
+Round returns ints above 2^53 unchanged
+### INPUT ###
+print(round(1792183561123456789), type_of(round(1792183561123456789)))
+print(round(-1792183561123456789))
+### STDOUT ###
+1792183561123456789 int
+-1792183561123456789
+
+### TITLE ###
+Round of an int with decimals still returns float
+### INPUT ###
+print(type_of(round(1792183561123456789, 2)))
+### STDOUT ###
+float

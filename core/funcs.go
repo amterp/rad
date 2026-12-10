@@ -1066,9 +1066,14 @@ func init() {
 				list := f.GetList("_nums")
 
 				sum := 0.0
+				// Ints are also summed separately because float64 can't hold every int64
+				// exactly. Overflow wraps, like int `+`.
+				var intSum int64
 				allInts := true
 				for idx, item := range list.Values {
-					if _, isInt := item.Val.(int64); !isInt {
+					if i, isInt := item.Val.(int64); isInt {
+						intSum += i
+					} else {
 						allInts = false
 					}
 					num, ok := item.TryGetFloatAllowingInt()
@@ -1083,7 +1088,7 @@ func init() {
 				}
 
 				if allInts {
-					return f.Return(int64(sum))
+					return f.Return(intSum)
 				}
 				return f.Return(sum)
 			},
@@ -1241,12 +1246,16 @@ func init() {
 		{
 			Name: FUNC_ROUND,
 			Execute: func(f FuncInvocation) RadValue {
-				num := f.GetFloat("_num")
 				precision := f.GetInt("_decimals")
 				if precision < 0 {
 					return f.ReturnErrf(rl.ErrNumInvalidRange, "Precision must be non-negative, got %d", precision)
 				}
 
+				if i, isInt := f.GetArg("_num").Val.(int64); isInt && precision == 0 {
+					return f.Return(i)
+				}
+
+				num := f.GetFloat("_num")
 				if precision == 0 {
 					return f.Return(int64(math.Round(num)))
 				}
@@ -1259,6 +1268,9 @@ func init() {
 		{
 			Name: FUNC_CEIL,
 			Execute: func(f FuncInvocation) RadValue {
+				if i, isInt := f.GetArg("_num").Val.(int64); isInt {
+					return f.Return(i)
+				}
 				num := f.GetFloat("_num")
 				return f.Return(int64(math.Ceil(num)))
 			},
@@ -1266,6 +1278,9 @@ func init() {
 		{
 			Name: FUNC_FLOOR,
 			Execute: func(f FuncInvocation) RadValue {
+				if i, isInt := f.GetArg("_num").Val.(int64); isInt {
+					return f.Return(i)
+				}
 				num := f.GetFloat("_num")
 				return f.Return(int64(math.Floor(num)))
 			},
@@ -1278,13 +1293,17 @@ func init() {
 					return *errVal
 				}
 
-				minVal := math.MaxFloat64
-				for _, val := range nums {
-					minVal = math.Min(minVal, val)
+				if allInts {
+					minVal := nums[0].Val.(int64)
+					for _, val := range nums[1:] {
+						minVal = min(minVal, val.Val.(int64))
+					}
+					return f.Return(minVal)
 				}
 
-				if allInts {
-					return f.Return(int64(minVal))
+				minVal := math.MaxFloat64
+				for _, val := range nums {
+					minVal = math.Min(minVal, val.RequireFloatAllowingInt(f.i, f.callNode))
 				}
 				return f.Return(minVal)
 			},
@@ -1297,13 +1316,17 @@ func init() {
 					return *errVal
 				}
 
-				maxVal := -math.MaxFloat64
-				for _, val := range nums {
-					maxVal = math.Max(maxVal, val)
+				if allInts {
+					maxVal := nums[0].Val.(int64)
+					for _, val := range nums[1:] {
+						maxVal = max(maxVal, val.Val.(int64))
+					}
+					return f.Return(maxVal)
 				}
 
-				if allInts {
-					return f.Return(int64(maxVal))
+				maxVal := -math.MaxFloat64
+				for _, val := range nums {
+					maxVal = math.Max(maxVal, val.RequireFloatAllowingInt(f.i, f.callNode))
 				}
 				return f.Return(maxVal)
 			},
@@ -1315,6 +1338,16 @@ func init() {
 				minArg := f.GetArg("min")
 				maxArg := f.GetArg("max")
 
+				valInt, valIsInt := valArg.Val.(int64)
+				minInt, minIsInt := minArg.Val.(int64)
+				maxInt, maxIsInt := maxArg.Val.(int64)
+				if valIsInt && minIsInt && maxIsInt {
+					if minInt > maxInt {
+						return f.ReturnErrf(rl.ErrArgsContradict, "min must be <= max, got %d and %d", minInt, maxInt)
+					}
+					return f.Return(min(max(valInt, minInt), maxInt))
+				}
+
 				valNum := valArg.RequireFloatAllowingInt(f.i, f.callNode)
 				minNum := minArg.RequireFloatAllowingInt(f.i, f.callNode)
 				maxNum := maxArg.RequireFloatAllowingInt(f.i, f.callNode)
@@ -1323,15 +1356,7 @@ func init() {
 					return f.ReturnErrf(rl.ErrArgsContradict, "min must be <= max, got %f and %f", minNum, maxNum)
 				}
 
-				result := math.Min(math.Max(valNum, minNum), maxNum)
-
-				_, valIsInt := valArg.Val.(int64)
-				_, minIsInt := minArg.Val.(int64)
-				_, maxIsInt := maxArg.Val.(int64)
-				if valIsInt && minIsInt && maxIsInt {
-					return f.Return(int64(result))
-				}
-				return f.Return(result)
+				return f.Return(math.Min(math.Max(valNum, minNum), maxNum))
 			},
 		},
 		{
@@ -2047,12 +2072,12 @@ func runTrim(f FuncInvocation, trimFunc func(str RadString, chars string) RadStr
 	return f.Return(subject)
 }
 
-// extractMinMaxNums extracts float values from min/max variadic arguments.
+// extractMinMaxNums extracts the numbers from min/max variadic arguments.
 // Supports two calling patterns:
 // - Single list argument: min([1, 2, 3]) - iterates over the list's elements
 // - Multiple number arguments: min(1, 2, 3) - uses each argument as a number
-// Returns the float values, whether all values were integers, and any error.
-func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *RadValue) {
+// Returns the validated numbers (int or float), whether all of them are ints, and any error.
+func extractMinMaxNums(f FuncInvocation, funcName string) ([]RadValue, bool, *RadValue) {
 	args := f.GetList("_nums")
 
 	if args.Len() == 0 {
@@ -2067,13 +2092,13 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 				errVal := f.ReturnErrf(rl.ErrEmptyList, "Cannot find %s of empty list", funcName)
 				return nil, false, &errVal
 			}
-			nums := make([]float64, 0, innerList.LenInt())
+			nums := make([]RadValue, 0, innerList.LenInt())
 			allInts := true
 			for idx, item := range innerList.Values {
 				if _, isInt := item.Val.(int64); !isInt {
 					allInts = false
 				}
-				val, ok := item.TryGetFloatAllowingInt()
+				_, ok := item.TryGetFloatAllowingInt()
 				if !ok {
 					errVal := f.ReturnErrf(
 						rl.ErrBugTypeCheck,
@@ -2081,7 +2106,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 						funcName, TypeAsString(item), idx)
 					return nil, false, &errVal
 				}
-				nums = append(nums, val)
+				nums = append(nums, item)
 			}
 			return nums, allInts, nil
 		}
@@ -2089,7 +2114,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 
 	// Multiple arguments mode: min(1, 2, 3)
 	// Each argument must be a number (not a list)
-	nums := make([]float64, 0, args.LenInt())
+	nums := make([]RadValue, 0, args.LenInt())
 	allInts := true
 	for idx, item := range args.Values {
 		// Check if any argument is a list (error: should use single-list mode)
@@ -2103,7 +2128,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 		if _, isInt := item.Val.(int64); !isInt {
 			allInts = false
 		}
-		val, ok := item.TryGetFloatAllowingInt()
+		_, ok := item.TryGetFloatAllowingInt()
 		if !ok {
 			errVal := f.ReturnErrf(
 				rl.ErrBugTypeCheck,
@@ -2111,7 +2136,7 @@ func extractMinMaxNums(f FuncInvocation, funcName string) ([]float64, bool, *Rad
 				funcName, TypeAsString(item), idx+1)
 			return nil, false, &errVal
 		}
-		nums = append(nums, val)
+		nums = append(nums, item)
 	}
 	return nums, allInts, nil
 }
