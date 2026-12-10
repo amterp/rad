@@ -1,6 +1,10 @@
 package radfmt
 
-import "testing"
+import (
+	"errors"
+	"strings"
+	"testing"
+)
 
 // Stability guarantee: already-canonical source must round-trip byte-for-byte
 // unchanged (changed=false, ok=true), so formatting an idiomatic script is a
@@ -60,6 +64,29 @@ func TestFormat_InvalidSourceIsNoOp(t *testing.T) {
 		}
 		if out != src || changed {
 			t.Errorf("invalid source should be an unchanged no-op: in=%q out=%q changed=%v", src, out, changed)
+		}
+	}
+}
+
+// A parse failure must say where, so a user can go to the line instead of
+// bisecting the file.
+func TestFormatDetailed_ParseErrorHasLocation(t *testing.T) {
+	cases := []struct{ src, want string }{
+		{"x = 1\ny = = 2\n", "syntax error at 2:"},
+		{"print(\n", "syntax error at "},
+	}
+	for _, tc := range cases {
+		r := FormatDetailed(tc.src)
+		var pe *ParseError
+		if !errors.As(r.Err, &pe) {
+			t.Errorf("%q: want a *ParseError, got %v", tc.src, r.Err)
+			continue
+		}
+		if !strings.HasPrefix(r.Err.Error(), tc.want) {
+			t.Errorf("%q: message %q should start with %q", tc.src, r.Err.Error(), tc.want)
+		}
+		if r.Out != tc.src || r.Changed {
+			t.Errorf("%q: a failed format must hand back the source unchanged", tc.src)
 		}
 	}
 }

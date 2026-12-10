@@ -114,8 +114,8 @@ One space on each side of `=`.
 Code: `print_stmt.go` `formatAssign`
 
 ### F13 - Multi-assignment spacing `implemented`
-`", "` between targets; spaces around `=`.
-`a,b=f()` → `a, b = f()`
+`", "` between targets and between values; spaces around `=`.
+`a,b=f()` → `a, b = f()`, `a,b=1,2` → `a, b = 1, 2`
 Code: `print_stmt.go` `formatAssign`
 
 ### F14 - Compound assignment spacing `implemented`
