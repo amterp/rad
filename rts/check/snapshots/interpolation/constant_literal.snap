@@ -137,3 +137,35 @@ raw = r"\d{4}"
 
 # Diagnostics
   (none)
+
+### TITLE ###
+FormattedLiteralsStayQuiet
+### DESCRIPTION ###
+A format spec on a literal is the point of the interpolation: padded and
+aligned table headers are written as "{'Name':<10}". Padding, alignment,
+fill, precision and thousands separators all stay quiet, while the bare
+"{4}" alongside them still warns.
+### INPUT ###
+header = "{'Name':<10}{'Qty':>5}"
+pi = "{3.14159:.2}"
+big = "{1000000:,}"
+filled = "{'x':*>4}"
+bare = "{4}"
+### CHECK ###
+# Identifier types
+  header @ 1:1 -> <no-type>
+  pi @ 2:1 -> <no-type>
+  big @ 3:1 -> <no-type>
+  filled @ 4:1 -> <no-type>
+  bare @ 5:1 -> <no-type>
+
+# Symbol types
+  bare (local): str
+  big (local): str
+  filled (local): str
+  header (local): str
+  pi (local): str
+
+# Diagnostics
+  [warn] RAD40017 @ 5:9 - Interpolating the literal 4 has no effect
+    help: Write the value directly, or escape a literal brace as '\{'.
