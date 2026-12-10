@@ -183,6 +183,7 @@ const (
 	namedArgNumRandomChars = "num_random_chars"
 	namedArgAlphabet       = "alphabet"
 	namedArgInsecure       = "insecure"
+	namedArgQuery          = "query"
 	namedArgUrlSafe        = "url_safe"
 	namedArgPadding        = "padding"
 	namedArgReload         = "reload"
@@ -1985,7 +1986,6 @@ func createHttpFunctions() []BuiltInFunc {
 	for idx, httpFunc := range httpFuncs {
 		// todo handle exceptions?
 		//   - auth?
-		//   - query params help?
 		//   - generic http for other/all methods?
 		funcs[idx] = BuiltInFunc{
 			Name: httpFunc,
@@ -2009,6 +2009,15 @@ func createHttpFunctions() []BuiltInFunc {
 							headers[keyStr] = coercedV.AsActualStringList(f.i, f.callNode)
 						}
 					}
+				}
+
+				queryArg := f.GetArg(namedArgQuery)
+				if !queryArg.IsNull() {
+					params, err := httpQueryParams(f, queryArg.RequireMap(f.i, f.callNode))
+					if err != nil {
+						return f.Return(err)
+					}
+					url = appendQueryParams(url, params)
 				}
 
 				var body *string
@@ -2237,4 +2246,39 @@ func hasHeader(headers map[string][]string, name string) bool {
 		}
 	}
 	return false
+}
+
+// httpQueryParams flattens a query map into ordered key/value pairs; a list
+// value repeats its key, the usual convention for multi-valued parameters.
+func httpQueryParams(f FuncInvocation, query *RadMap) ([][2]string, *RadError) {
+	var params [][2]string
+	for _, key := range query.Keys() {
+		value, _ := query.Get(key)
+		keyStr := key.RequireStr(f.i, f.callNode).Plain()
+		values := []RadValue{value}
+		if list, ok := value.Val.(*RadList); ok {
+			values = list.Values
+		}
+		for _, v := range values {
+			str, ok := queryValueString(v)
+			if !ok {
+				return nil, NewErrorStrf(
+					"Query value for key %q must be a str, int, float, bool, or a list of them, got %s",
+					keyStr, TypeAsString(v.Val)).SetCode(rl.ErrInvalidArgType).SetSpan(nodeSpanPtr(f.callNode))
+			}
+			params = append(params, [2]string{keyStr, str})
+		}
+	}
+	return params, nil
+}
+
+func queryValueString(v RadValue) (string, bool) {
+	switch coerced := v.Val.(type) {
+	case RadString:
+		return coerced.Plain(), true
+	case int64, float64, bool:
+		return ToPrintableQuoteStr(coerced, false), true
+	default:
+		return "", false
+	}
 }

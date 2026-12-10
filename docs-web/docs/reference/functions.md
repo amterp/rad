@@ -481,7 +481,7 @@ See also: `red`, `green`, `color_rgb`
 Sends an HTTP CONNECT to `url` and returns the response as a map. Typically used for tunnelling through a proxy.
 
 ```rad
-http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -501,6 +501,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_delete
@@ -508,7 +510,7 @@ if r.success:
 Sends an HTTP DELETE to `url` and returns the response as a map.
 
 ```rad
-http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -528,6 +530,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_get
@@ -535,7 +539,7 @@ if r.success:
 Sends an HTTP GET to `url` and returns the response as a map. See `## Notes` for the response shape.
 
 ```rad
-http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -555,6 +559,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_head
@@ -562,7 +568,7 @@ if r.success:
 Sends an HTTP HEAD to `url` and returns the response as a map. The server returns headers without a body; the response map's `body` is omitted.
 
 ```rad
-http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -582,6 +588,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_options
@@ -589,7 +597,7 @@ if r.success:
 Sends an HTTP OPTIONS request to `url` and returns the response as a map. Typically used to discover the methods supported by a resource.
 
 ```rad
-http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -609,6 +617,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_patch
@@ -616,7 +626,7 @@ if r.success:
 Sends an HTTP PATCH to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -636,6 +646,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_post
@@ -643,7 +655,7 @@ if r.success:
 Sends an HTTP POST to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -663,6 +675,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_put
@@ -670,7 +684,7 @@ if r.success:
 Sends an HTTP PUT to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -690,6 +704,8 @@ if r.success:
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
 ### http_trace
@@ -697,7 +713,7 @@ if r.success:
 Sends an HTTP TRACE to `url` and returns the response as a map. Often disabled at the server for security; expect failures against modern endpoints.
 
 ```rad
-http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -716,6 +732,8 @@ if r.success:
 - `error?: str` - error message when `success` is false.
 
 **Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -739,7 +757,8 @@ Every character except letters, digits and `-`, `_`, `.`, `~` is encoded, includ
 `?`, `#` and `+`. Spaces become `%20`, not `+`. This matches JavaScript's `encodeURIComponent`.
 
 A URL built with `url_encode` is safe to pass to the `http_*` functions: they leave
-already-encoded values as they are rather than encoding them twice.
+already-encoded values as they are rather than encoding them twice. For query parameters,
+the `http_*` functions' `query` argument does this encoding for you.
 
 ## IO
 
