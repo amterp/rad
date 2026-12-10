@@ -3,7 +3,7 @@
   "alias": "http-add-timeout",
   "alias_explicit": false,
   "area": "core",
-  "column": "backlog-lo",
+  "column": "done",
   "comments": [
     {
       "id": "c_2o8vcvtOq",
@@ -27,14 +27,15 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "a1",
+  "position": "Zc",
   "source": [
     "takehome"
   ],
   "title": "http: add timeout=",
   "type": "feature",
-  "updated_at_millis": 1796874034650,
+  "updated_at_millis": 1796882360650,
   "history": [
-    {"field":"column","value":"p1","at":1786343579201}
+    {"field":"column","value":"p1","at":1786343579201},
+    {"field":"column","value":"done","at":1796882360650}
   ]
 }
