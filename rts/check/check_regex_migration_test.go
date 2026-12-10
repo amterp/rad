@@ -108,3 +108,36 @@ func TestRepetitionWidth(t *testing.T) {
 		})
 	}
 }
+
+// A pattern written as '\\n' when split() took regexes split on newlines; read
+// literally it is a backslash and an 'n'. Only a pattern made entirely of these
+// pairs fires, so Windows paths that happen to contain \n or \t stay quiet.
+func TestControlEscapeOnly(t *testing.T) {
+	for _, pattern := range []string{`\n`, `\t`, `\r\n`, `\n\n`} {
+		t.Run("fires/"+pattern, func(t *testing.T) {
+			if !controlEscapeOnly(pattern) {
+				t.Errorf("controlEscapeOnly(%q) = false, want true", pattern)
+			}
+		})
+	}
+
+	quiet := []string{
+		"",
+		`\`,
+		"\n",   // a real newline, which is what the user should write
+		"\r\n", //
+		`C:\new`,
+		`C:\temp\new`,
+		`a\nb`,
+		`\n `,
+		`\x`,
+		`\\`,
+	}
+	for _, pattern := range quiet {
+		t.Run("quiet/"+pattern, func(t *testing.T) {
+			if controlEscapeOnly(pattern) {
+				t.Errorf("controlEscapeOnly(%q) = true, want false", pattern)
+			}
+		})
+	}
+}
