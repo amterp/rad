@@ -129,6 +129,8 @@ const (
 	FUNC_LOAD_STASH_FILE    = "load_stash_file"
 	FUNC_WRITE_STASH_FILE   = "write_stash_file"
 	FUNC_GET_ENV            = "get_env"
+	FUNC_SET_ENV            = "set_env"
+	FUNC_UNSET_ENV          = "unset_env"
 	FUNC_URL_ENCODE         = "url_encode"
 	FUNC_GET_PID            = "get_pid"
 	FUNC_HASH               = "hash"
@@ -823,6 +825,32 @@ func init() {
 				envVar := f.GetStr("_var").Plain()
 				envValue := os.Getenv(envVar)
 				return f.Return(envValue)
+			},
+		},
+		{
+			Name: FUNC_SET_ENV,
+			Execute: func(f FuncInvocation) RadValue {
+				name := f.GetStr("_var").Plain()
+				if err := validateEnvVarName(f, name); err != nil {
+					return f.Return(err)
+				}
+				if err := os.Setenv(name, f.GetStr("_value").Plain()); err != nil {
+					return f.ReturnErrf(rl.ErrGenericRuntime, "Failed to set environment variable %q: %v", name, err)
+				}
+				return f.Return()
+			},
+		},
+		{
+			Name: FUNC_UNSET_ENV,
+			Execute: func(f FuncInvocation) RadValue {
+				name := f.GetStr("_var").Plain()
+				if err := validateEnvVarName(f, name); err != nil {
+					return f.Return(err)
+				}
+				if err := os.Unsetenv(name); err != nil {
+					return f.ReturnErrf(rl.ErrGenericRuntime, "Failed to unset environment variable %q: %v", name, err)
+				}
+				return f.Return()
 			},
 		},
 		{
@@ -2296,4 +2324,15 @@ func queryValueString(v RadValue) (string, bool) {
 	default:
 		return "", false
 	}
+}
+
+// validateEnvVarName rejects names no environment can hold. os.Setenv refuses
+// them with a bare "invalid argument" while os.Unsetenv silently accepts them,
+// so both functions check here and give the same message.
+func validateEnvVarName(f FuncInvocation, name string) *RadError {
+	if name == "" || strings.ContainsAny(name, "=\x00") {
+		return NewErrorStrf("Invalid environment variable name %q", name).
+			SetCode(rl.ErrGenericRuntime).SetSpan(nodeSpanPtr(f.callNode))
+	}
+	return nil
 }
