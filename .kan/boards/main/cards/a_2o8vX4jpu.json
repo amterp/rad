@@ -3,7 +3,7 @@
   "alias": "skill-doc-fix-the",
   "alias_explicit": false,
   "area": "docs",
-  "column": "next",
+  "column": "done",
   "comments": [
     {
       "id": "c_2vDkbyVah",
@@ -27,7 +27,7 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "a4",
+  "position": "Zr",
   "related": [
     "3d882dnj"
   ],
@@ -36,9 +36,10 @@
   ],
   "title": "Skill doc: fix the command example that does not parse, and add the gotchas agents keep rediscovering",
   "type": "chore",
-  "updated_at_millis": 1796873750933,
+  "updated_at_millis": 1796878710484,
   "history": [
     {"field":"column","value":"p1","at":1792957702476},
-    {"field":"column","value":"next","at":1796871791655}
+    {"field":"column","value":"next","at":1796871791655},
+    {"field":"column","value":"done","at":1796878710484}
   ]
 }
