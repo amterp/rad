@@ -1,0 +1,80 @@
+### TITLE ###
+Mock response flag can be given more than once
+### INPUT ###
+print(http_get("https://example.com/a").body)
+print(http_get("https://example.com/b").body)
+### ARGS ###
+--mock-response
+example.com/a:./responses/root_prim_array.json
+--mock-response
+example.com/b:./responses/not_root_array.json
+### STDOUT ###
+[ 1, 2, 3 ]
+{ "id": 1, "names": [ "Alice", "Bob", "Charlie" ] }
+### STDERR ###
+Mocking response for url (matched "example.com/a"): https://example.com/a
+Mocking response for url (matched "example.com/b"): https://example.com/b
+
+### TITLE ###
+Mock response uses the first matching pattern in the order given
+### INPUT ###
+print(http_get("https://example.com/a").body)
+### ARGS ###
+--mock-response
+example.com/a:./responses/root_prim_array.json
+--mock-response
+.*:./responses/not_root_array.json
+### STDOUT ###
+[ 1, 2, 3 ]
+### STDERR ###
+Mocking response for url (matched "example.com/a"): https://example.com/a
+
+### TITLE ###
+Mock response order decides which overlapping pattern wins
+### INPUT ###
+print(http_get("https://example.com/a").body)
+### ARGS ###
+--mock-response
+.*:./responses/not_root_array.json
+--mock-response
+example.com/a:./responses/root_prim_array.json
+### STDOUT ###
+{ "id": 1, "names": [ "Alice", "Bob", "Charlie" ] }
+### STDERR ###
+Mocking response for url (matched ".*"): https://example.com/a
+
+### TITLE ###
+Mock response pattern can contain colons
+### INPUT ###
+print(http_get("http://127.0.0.1:9/a").body)
+### ARGS ###
+--mock-response
+http://127.0.0.1:9/a:./responses/root_prim_array.json
+### STDOUT ###
+[ 1, 2, 3 ]
+### STDERR ###
+Mocking response for url (matched "http://127.0.0.1:9/a"): http://127.0.0.1:9/a
+
+### TITLE ###
+Mock response without a colon is rejected
+### INPUT ###
+print("unreachable")
+### ARGS ###
+--mock-response
+asd
+### STDERR ###
+Invalid --mock-response value "asd": expected <url-regex>:<file-path>
+### EXIT ###
+1
+
+### TITLE ###
+Mock response with an invalid regex is rejected
+### INPUT ###
+print("unreachable")
+### ARGS ###
+--mock-response
+(:./responses/root_prim_array.json
+### STDERR ###
+Invalid --mock-response pattern "(": error parsing regexp: missing closing ): `(`
+### EXIT ###
+1

@@ -346,14 +346,15 @@ func (r *RadRunner) parseAndExecute(invocationType InvocationType) error {
 	// Set up printer with global flags from first parse
 	RP = NewPrinter(r, FlagShell.Value, FlagQuiet.Value, FlagDebug.Value, FlagRadDebug.Value)
 
-	// Handle mock responses
-	mockResponse := FlagMockResponse.Value
-	if !com.IsBlank(mockResponse) {
-		split := strings.Split(mockResponse, ":")
-		pattern := split[0]
-		path := split[1]
-		RReq.AddMockedResponse(pattern, path)
-		RP.RadDebugf("Mock response added: %q -> %q", pattern, path)
+	for _, value := range FlagMockResponse.Value {
+		mock, err := ParseMockResponse(value)
+		if err != nil {
+			RP.RadErrorExit(fmt.Sprintf("Invalid --mock-response value %q: %v\n", value, err))
+		}
+		if err := RReq.AddMockedResponse(mock.Pattern, mock.FilePath); err != nil {
+			RP.RadErrorExit(fmt.Sprintf("Invalid --mock-response pattern %q: %v\n", mock.Pattern, err))
+		}
+		RP.RadDebugf("Mock response added: %q -> %q", mock.Pattern, mock.FilePath)
 	}
 
 	if FlagTlsInsecure.Value {

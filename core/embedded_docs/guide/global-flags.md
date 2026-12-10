@@ -9,23 +9,23 @@ The most basic global flag is `--help` or `-h`. *All* Rad scripts automatically 
 
 ```
 Global options:
-  -h, --help                Print usage string.
-  -i, --interactive         Interactively prompt for script args not already provided, then run.
-  -d, --debug               Enables debug output. Intended for Rad script developers.
-      --rad-debug           Enables Rad debug output. Intended for Rad developers.
-      --color mode          Control output colorization. Valid values: [auto, always, never] (default auto)
-  -q, --quiet               Suppresses some output.
-      --shell               Outputs shell/bash exports of variables, so they can be eval'd
-  -v, --version             Print rad version information.
-      --confirm-shell       Confirm all shell commands before running them.
-      --tls-insecure        Skip TLS certificate verification for all HTTP requests.
-      --src                 Instead of running the target script, just print it out.
-      --cst-tree            Instead of running the target script, print out its CST (concrete syntax tree).
-      --ast-tree            Instead of running the target script, print out its AST (abstract syntax tree).
-      --rad-args-dump       Instead of running the target script, print out an args dump for debugging argument parsing.
-      --mock-response str   (optional) Add mock response for json requests (pattern:filePath)
-      --reply line:value    Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
-      --reply-na line       Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+  -h, --help                       Print usage string.
+  -i, --interactive                Interactively prompt for script args not already provided, then run.
+  -d, --debug                      Enables debug output. Intended for Rad script developers.
+      --rad-debug                  Enables Rad debug output. Intended for Rad developers.
+      --color mode                 Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet                      Suppresses some output.
+      --shell                      Outputs shell/bash exports of variables, so they can be eval'd
+  -v, --version                    Print rad version information.
+      --confirm-shell              Confirm all shell commands before running them.
+      --tls-insecure               Skip TLS certificate verification for all HTTP requests.
+      --src                        Instead of running the target script, just print it out.
+      --cst-tree                   Instead of running the target script, print out its CST (concrete syntax tree).
+      --ast-tree                   Instead of running the target script, print out its AST (abstract syntax tree).
+      --rad-args-dump              Instead of running the target script, print out an args dump for debugging argument parsing.
+      --mock-response regex:path   Add mock response for json requests. Repeatable; the first matching pattern wins.
+      --reply line:value           Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line              Assert a prompt won't be reached on this run; rad fails cleanly if it is.
 ```
 
 Note that when `--shell` is enabled, help output goes to stderr instead of stdout, and stdout gets an `exit 0` statement.
@@ -161,6 +161,8 @@ In writing said script, you may wish to test it against certain responses that t
 
 `mock-response` takes an argument in a `<url regex>:<file path>` format.
 In other words, you can mock responses based on a regex match of the queried URL, and make them return the contents of a specified file.
+Rad splits the argument on its *last* colon, so the regex can contain colons of its own, such as `http://` or a port: `http://localhost:8080/users:users.json`.
+A Windows path with a drive letter also works: in `.*:C:\mocks\users.json`, the file path is `C:\mocks\users.json`.
 
 For example, if you wanted to mock a response from GitHub's API, you could define an example response in a file:
 
@@ -200,6 +202,13 @@ avoiding the HTTP request, and simply returning the contents of the mocked respo
 
     It's common for scripts to perform just one API query, in which case the regex filter doesn't need to be specific.
     Instead, you can just write `.*` e.g. `.*:commits.json`.
+
+You can give `mock-response` more than once to mock several URLs in one run.
+When more than one regex matches a URL, the first one given wins:
+
+```shell
+rad commits.rl --mock-response "api.github.*/commits:commits.json" --mock-response ".*:other.json"
+```
 
 ## `reply`
 

@@ -22,10 +22,16 @@ var (
 )
 
 type Requester struct {
-	insecure                  bool
-	insecureClient            *http.Client // cached; created lazily to reuse http.Transport connection pool
-	jsonPathsByMockedUrlRegex map[string]string
-	captureRequest            func(HttpRequest)
+	insecure       bool
+	insecureClient *http.Client // cached; created lazily to reuse http.Transport connection pool
+	// Ordered so that when several patterns match a URL, the first one given wins.
+	mockedResponses []mockedResponse
+	captureRequest  func(HttpRequest)
+}
+
+type mockedResponse struct {
+	urlRegex *regexp.Regexp
+	jsonPath string
 }
 
 type RequestDef struct {
@@ -117,9 +123,7 @@ func (r ResponseDef) ToRadMap(i *Interpreter, callNode rl.Node) *RadMap {
 }
 
 func NewRequester() *Requester {
-	return &Requester{
-		jsonPathsByMockedUrlRegex: make(map[string]string),
-	}
+	return &Requester{}
 }
 
 func (r *Requester) SetInsecure(insecure bool) {
@@ -144,12 +148,17 @@ func (r *Requester) getClient(insecureOverride bool) *http.Client {
 	return http.DefaultClient
 }
 
-func (r *Requester) AddMockedResponse(urlRegex string, jsonPath string) {
-	r.jsonPathsByMockedUrlRegex[urlRegex] = jsonPath
+func (r *Requester) AddMockedResponse(urlRegex string, jsonPath string) error {
+	re, err := regexp.Compile(urlRegex)
+	if err != nil {
+		return err
+	}
+	r.mockedResponses = append(r.mockedResponses, mockedResponse{urlRegex: re, jsonPath: jsonPath})
+	return nil
 }
 
 func (r *Requester) ClearMockedResponses() {
-	r.jsonPathsByMockedUrlRegex = make(map[string]string)
+	r.mockedResponses = nil
 }
 
 func (r *Requester) SetCaptureCallback(cb func(HttpRequest)) {
@@ -327,19 +336,12 @@ func sanitizeUrlString(rawUrl string) (string, error) {
 }
 
 func (r *Requester) resolveMockedResponse(url string) (string, bool) {
-	for urlRegex, jsonPath := range r.jsonPathsByMockedUrlRegex {
-		re, err := regexp.Compile(urlRegex)
-		if err != nil {
-			RP.ErrorExit(fmt.Sprintf("Failed to compile mock response regex %q: %v\n", urlRegex, err))
+	for _, mock := range r.mockedResponses {
+		if mock.urlRegex.MatchString(url) {
+			RP.RadStderrf("Mocking response for url (matched %q): %s\n", mock.urlRegex.String(), url)
+			return r.loadMockedResponse(mock.jsonPath), true
 		}
-
-		if re.MatchString(url) {
-			RP.RadStderrf("Mocking response for url (matched %q): %s\n", urlRegex, url)
-			data := r.loadMockedResponse(jsonPath)
-			return data, true
-		} else {
-			RP.RadDebugf("No match for url %q against regex %q", url, urlRegex)
-		}
+		RP.RadDebugf("No match for url %q against regex %q", url, mock.urlRegex.String())
 	}
 	return "", false
 }
