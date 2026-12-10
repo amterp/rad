@@ -1,0 +1,80 @@
+### TITLE ###
+Null partway through a map path is a type error
+### INPUT ###
+data = [{"n": "a", "d": null}, {"n": "b", "d": {"t": 1}}]
+N = json[].n
+T = json[].d.t
+rad data:
+    fields N, T
+### STDERR ###
+error[RAD30001]: Expected map at json[].d.t, got null
+  --> <script>:4:1
+  |
+3 | T = json[].d.t
+4 | rad data:
+  | ^^^^^^^^^
+5 |     fields N, T
+  |
+  = info: rad docs RAD30001
+### EXIT ###
+1
+
+### TITLE ###
+Null where an array path expects a list is a type error
+### INPUT ###
+data = {"items": null}
+X = json.items[].x
+rad data:
+    fields X
+### STDERR ###
+error[RAD30001]: Expected array at json.items[], got null
+  --> <script>:3:1
+  |
+2 | X = json.items[].x
+3 | rad data:
+  | ^^^^^^^^^
+4 |     fields X
+  |
+  = info: rad docs RAD30001
+### EXIT ###
+1
+
+### TITLE ###
+Null where an indexed path expects a list is a type error
+### INPUT ###
+data = {"items": null}
+X = json.items[0]
+rad data:
+    fields X
+### STDERR ###
+error[RAD30001]: Expected array at json.items[0], got null
+  --> <script>:3:1
+  |
+2 | X = json.items[0]
+3 | rad data:
+  | ^^^^^^^^^
+4 |     fields X
+  |
+  = info: rad docs RAD30001
+### EXIT ###
+1
+
+### TITLE ###
+Map where an array path expects a list is a type error
+### INPUT ###
+data = {"items": {"x": 1}}
+X = json.items[].x
+rad data:
+    fields X
+### STDERR ###
+error[RAD30001]: Expected array at json.items[], got map
+  --> <script>:3:1
+  |
+2 | X = json.items[].x
+3 | rad data:
+  | ^^^^^^^^^
+4 |     fields X
+  |
+  = info: rad docs RAD30001
+### EXIT ###
+1

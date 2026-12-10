@@ -83,11 +83,13 @@ func TypeAsString(val interface{}) string {
 		return "bool"
 	case []interface{}, *[]interface{}, RadList, *RadList:
 		return "list"
-	case RadMap, *RadMap:
+	case RadMap, *RadMap, map[string]interface{}:
 		return "map"
 	case RadFn:
 		return "function"
 	case RadNull:
+		return "null"
+	case nil:
 		return "null"
 	case *RadError:
 		return "error"
