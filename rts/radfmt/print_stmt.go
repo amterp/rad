@@ -24,7 +24,7 @@ func (p *printer) formatExprStmt(n *ts.Node) Doc {
 	return p.verbatim(n)
 }
 
-// formatAssign formats `a = expr` and multi-assign `a, b = expr`.
+// formatAssign formats `a = expr` and multi-assign `a, b = x, y`.
 //
 // [F12] one space around `=`    [F13] multi-assign: ", " between targets
 // [F45] a statement with a trailing `catch:` block is emitted verbatim
@@ -32,20 +32,19 @@ func (p *printer) formatAssign(n *ts.Node) Doc {
 	if childByField(n, rl.F_CATCH) != nil {
 		return p.verbatim(n)
 	}
-	var lefts []Doc
-	var right *ts.Node
+	var lefts, rights []Doc
 	for i, c := range childPtrs(n) {
 		switch n.FieldNameForChild(uint32(i)) {
 		case rl.F_LEFT, rl.F_LEFTS:
 			lefts = append(lefts, p.formatExpr(c))
 		case rl.F_RIGHT:
-			right = c
+			rights = append(rights, p.formatExpr(c))
 		}
 	}
-	if len(lefts) == 0 || right == nil {
+	if len(lefts) == 0 || len(rights) == 0 {
 		return p.verbatim(n)
 	}
-	return concat(join(text(", "), lefts), text(" = "), p.formatExpr(right))
+	return concat(join(text(", "), lefts), text(" = "), join(text(", "), rights))
 }
 
 // formatTypedAssign formats a typed assignment `x: int = 1` - a space after the

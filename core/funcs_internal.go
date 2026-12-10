@@ -1,6 +1,7 @@
 package core
 
 import (
+	"errors"
 	"os"
 	"os/exec"
 
@@ -121,12 +122,20 @@ func AddInternalFuncs() {
 			Name: INTERNAL_FUNC_FMT,
 			Execute: func(f FuncInvocation) RadValue {
 				// Format normalizes line endings itself, so pass the raw source.
-				formatted, changed, ok := radfmt.Format(f.GetStr("_src").Plain())
+				res := radfmt.FormatDetailed(f.GetStr("_src").Plain())
+
+				var parseErr *radfmt.ParseError
+				errMsg := ""
+				if res.Err != nil {
+					errMsg = res.Err.Error()
+				}
 
 				radMap := NewRadMap()
-				radMap.SetPrimitiveStr("formatted", formatted)
-				radMap.SetPrimitiveBool("changed", changed)
-				radMap.SetPrimitiveBool("ok", ok)
+				radMap.SetPrimitiveStr("formatted", res.Out)
+				radMap.SetPrimitiveBool("changed", res.Changed)
+				radMap.SetPrimitiveBool("ok", res.Err == nil)
+				radMap.SetPrimitiveStr("error", errMsg)
+				radMap.SetPrimitiveBool("parse_error", errors.As(res.Err, &parseErr))
 				return newRadValues(f.i, f.callNode, radMap)
 			},
 		},

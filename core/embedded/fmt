@@ -16,7 +16,7 @@ args:
 if not paths and has_stdin():
     result = _rad_fmt(read_stdin())
     if not result.ok:
-        print_err("stdin: could not parse.")
+        print_err("stdin: {result.error}")
         exit(1)
     if check:
         // In check mode, don't emit the formatted text; just signal via exit code.
@@ -41,7 +41,8 @@ for path in paths:
 
     result = _rad_fmt(file.content)
     if not result.ok:
-        print_err("{path}: could not parse, skipping.")
+        hint = result.parse_error ? " (run 'rad check {path}' for details)" : ""
+        print_err("{path}: {result.error}, skipping{hint}.")
         any_error = true
         continue
 

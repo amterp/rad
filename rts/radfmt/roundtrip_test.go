@@ -61,8 +61,8 @@ func TestRoundTripOptionalClauses(t *testing.T) {
 		t.Run(tc.name, func(t *testing.T) {
 			t.Parallel()
 			src := normalizeLineEndings(tc.src)
-			raw, _, _, ok := formatRaw(src)
-			if !ok {
+			raw, _, _, err := formatRaw(src)
+			if err != nil {
 				t.Fatalf("input failed to parse cleanly: %s", tc.name)
 			}
 			before := dumpStructure(t, src)

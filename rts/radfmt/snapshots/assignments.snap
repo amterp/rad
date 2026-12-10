@@ -15,6 +15,15 @@ a,b ,c = f()
 a, b, c = f()
 
 ### TITLE ###
+[F13] Multi-assign with several values
+### INPUT ###
+a ,b=1 ,  2
+x,y, z = f(),"s",[1,2]
+### FORMATTED ###
+a, b = 1, 2
+x, y, z = f(), "s", [1, 2]
+
+### TITLE ###
 [F14][F15] Compound assign and increment/decrement
 ### INPUT ###
 x  +=  1
