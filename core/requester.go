@@ -1,6 +1,7 @@
 package core
 
 import (
+	"bytes"
 	"context"
 	"crypto/tls"
 	"encoding/json"
@@ -228,8 +229,11 @@ func (r *Requester) RequestJson(ctx context.Context, url string, insecure bool, 
 		return nil, fmt.Errorf("received invalid JSON in response (truncated max 50 chars): [%s]", preview)
 	}
 
+	// UseNumber keeps ints above 2^53 exact, matching http_* and parse_json.
 	var data interface{}
-	if err := json.Unmarshal(bodyBytes, &data); err != nil {
+	decoder := json.NewDecoder(bytes.NewReader(bodyBytes))
+	decoder.UseNumber()
+	if err := decoder.Decode(&data); err != nil {
 		return nil, fmt.Errorf("error unmarshalling JSON: %w", err)
 	}
 	return data, nil
