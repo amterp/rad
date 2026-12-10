@@ -24,10 +24,11 @@ type FuncDoc struct {
 	SeeAlso     []string // function names listed in `## See also`
 }
 
-// FuncDocParam is one entry in the `## Parameters` list. The Type
-// column carries whatever the doc author wrote in backticks - it
-// isn't validated against the signature here; that check belongs
-// in the codegen test.
+// FuncDocParam is one entry in the `## Parameters` list. Type is the
+// markdown the doc author wrote inside the parentheses, backticks
+// included (e.g. "variadic `any`" or "`str`, keyword-only"); it
+// isn't validated against the signature here. Description joins a
+// wrapped bullet's continuation lines with single spaces.
 type FuncDocParam struct {
 	Name        string
 	Type        string
@@ -169,54 +170,113 @@ func extractInlineCode(lines []string) string {
 
 // parseParamsSection turns a `## Parameters` bullet list into
 // structured FuncDocParam entries. Each bullet is expected to
-// match `- <name> (<type>): <description>`; bullets that don't
+// match `- <name> (<type>): <description>`, where the description
+// may wrap onto indented continuation lines. Bullets that don't
 // match are skipped silently so prose between bullets stays
 // non-fatal.
 func parseParamsSection(lines []string) []FuncDocParam {
 	var params []FuncDocParam
-	for _, line := range lines {
-		stripped := strings.TrimSpace(line)
-		if !strings.HasPrefix(stripped, "- ") {
-			continue
+	for _, bullet := range joinBullets(lines) {
+		if param, ok := parseParamBullet(bullet); ok {
+			params = append(params, param)
 		}
-		body := strings.TrimPrefix(stripped, "- ")
-		// Find the first `<name>` (backtick-quoted) followed by
-		// optional `(<type>)` and a `:` description.
-		nameStart := strings.Index(body, "`")
-		if nameStart < 0 {
-			continue
-		}
-		nameEnd := strings.Index(body[nameStart+1:], "`")
-		if nameEnd < 0 {
-			continue
-		}
-		nameEnd += nameStart + 1
-		name := body[nameStart+1 : nameEnd]
-		rest := body[nameEnd+1:]
-		// Optional `(<type>)`.
-		typeStr := ""
-		rest = strings.TrimSpace(rest)
-		if strings.HasPrefix(rest, "(") {
-			closeParen := strings.Index(rest, ")")
-			if closeParen > 0 {
-				typeStr = strings.TrimSpace(rest[1:closeParen])
-				// Strip surrounding backticks if present.
-				typeStr = strings.Trim(typeStr, "`")
-				rest = strings.TrimSpace(rest[closeParen+1:])
-			}
-		}
-		// Optional `:<description>`.
-		desc := ""
-		if strings.HasPrefix(rest, ":") {
-			desc = strings.TrimSpace(strings.TrimPrefix(rest, ":"))
-		}
-		params = append(params, FuncDocParam{
-			Name:        name,
-			Type:        typeStr,
-			Description: desc,
-		})
 	}
 	return params
+}
+
+// joinBullets returns each `- ` bullet as one line, with its
+// indented continuation lines appended after a single space. A blank
+// line or an unindented non-bullet line ends the current bullet.
+func joinBullets(lines []string) []string {
+	var bullets []string
+	open := false
+	for _, line := range lines {
+		stripped := strings.TrimSpace(line)
+		switch {
+		case strings.HasPrefix(stripped, "- "):
+			bullets = append(bullets, strings.TrimPrefix(stripped, "- "))
+			open = true
+		case open && stripped != "" && stripped != line:
+			bullets[len(bullets)-1] += " " + stripped
+		default:
+			open = false
+		}
+	}
+	return bullets
+}
+
+func parseParamBullet(body string) (FuncDocParam, bool) {
+	// The name is the first backtick-quoted word.
+	nameStart := strings.Index(body, "`")
+	if nameStart < 0 {
+		return FuncDocParam{}, false
+	}
+	nameEnd := strings.Index(body[nameStart+1:], "`")
+	if nameEnd < 0 {
+		return FuncDocParam{}, false
+	}
+	nameEnd += nameStart + 1
+	param := FuncDocParam{Name: body[nameStart+1 : nameEnd]}
+
+	rest := strings.TrimSpace(body[nameEnd+1:])
+	if strings.HasPrefix(rest, "(") {
+		if closeParen := indexOutsideCode(rest, ')'); closeParen > 0 {
+			param.Type = strings.TrimSpace(rest[1:closeParen])
+			rest = strings.TrimSpace(rest[closeParen+1:])
+		}
+	}
+	if strings.HasPrefix(rest, ":") {
+		param.Description = strings.TrimSpace(strings.TrimPrefix(rest, ":"))
+	}
+	return param, true
+}
+
+// indexOutsideCode returns the index of the first target byte in s
+// that is not inside an inline code span, or -1. A code span opens
+// with a run of N backticks and closes at the next run of exactly N,
+// so `default ")"` doesn't end a parenthesized type early.
+func indexOutsideCode(s string, target byte) int {
+	for i := 0; i < len(s); {
+		if s[i] == '`' {
+			run := backtickRun(s, i)
+			if end := closingBacktickRun(s, i+run, run); end >= 0 {
+				i = end + run
+				continue
+			}
+			i += run
+			continue
+		}
+		if s[i] == target {
+			return i
+		}
+		i++
+	}
+	return -1
+}
+
+func backtickRun(s string, i int) int {
+	n := 0
+	for i+n < len(s) && s[i+n] == '`' {
+		n++
+	}
+	return n
+}
+
+// closingBacktickRun returns the start of the first run of exactly n
+// backticks at or after from, or -1.
+func closingBacktickRun(s string, from, n int) int {
+	for i := from; i < len(s); {
+		if s[i] != '`' {
+			i++
+			continue
+		}
+		run := backtickRun(s, i)
+		if run == n {
+			return i
+		}
+		i += run
+	}
+	return -1
 }
 
 // extractCodeBlocks pulls every ```rad ... ``` block out of a

@@ -241,3 +241,27 @@ func collectDocSet(dir string) (map[string][]byte, error) {
 	})
 	return out, err
 }
+
+// TestFuncDocParamsKeepWrappedLines guards the real print.md: its
+// parameter bullets wrap, and every line must reach the parsed doc.
+func TestFuncDocParamsKeepWrappedLines(t *testing.T) {
+	doc := rts.GetFuncDoc("print")
+	if doc == nil {
+		t.Fatal("no embedded doc for print")
+	}
+	want := map[string]rts.FuncDocParam{
+		"_items": {Name: "_items", Type: "variadic `any`", Description: "values to print. Each is converted to its string form via the default formatter."},
+		"sep":    {Name: "sep", Type: "`str`, keyword-only, default `\" \"`", Description: "separator inserted between consecutive items."},
+	}
+	for _, p := range doc.Parameters {
+		if w, ok := want[p.Name]; ok {
+			if p != w {
+				t.Errorf("param %s:\n got  %#v\n want %#v", p.Name, p, w)
+			}
+			delete(want, p.Name)
+		}
+	}
+	for name := range want {
+		t.Errorf("param %s missing from parsed print doc", name)
+	}
+}

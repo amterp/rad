@@ -17,9 +17,9 @@ print("no newline", end="") // -> no newline
 
 ## Parameters
 
-- `_items` (`variadic `any`): values to print. Each is converted to
-- `sep` (`str`, keyword-only, default `" "`): separator inserted
-- `end` (`str`, keyword-only, default `"\n"`): trailing text after
+- `_items` (variadic `any`): values to print. Each is converted to its string form via the default formatter.
+- `sep` (`str`, keyword-only, default `" "`): separator inserted between consecutive items.
+- `end` (`str`, keyword-only, default `"\n"`): trailing text after the last item. Set to `""` to print without a newline.
 
 ## See also
 

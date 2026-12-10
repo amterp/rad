@@ -24,8 +24,8 @@ sort(ages, names)           // -> [25, 28, 30]
 ## Parameters
 
 - `_primary` (`list|str`): the sequence to sort by.
-- `_others` (`variadic `list|str`): additional sequences that get
-- `reverse` (`bool`, keyword-only, default `false`): when true,
+- `_others` (variadic `list|str`): additional sequences that get reordered to match `_primary`. Useful for parallel arrays - sort names by age and the names move with the ages.
+- `reverse` (`bool`, keyword-only, default `false`): when true, largest-first.
 
 ## See also
 

@@ -19,9 +19,9 @@ range(10, 0, -2)      // -> [10, 8, 6, 4, 2]
 
 ## Parameters
 
-- `_arg1` (`float|int`): when `_arg2` is null, this is the upper
-- `_arg2` (`optional `float|int`): the upper bound `stop`. The
-- `_step` (`float|int`, default `1`): the spacing between
+- `_arg1` (`float|int`): when `_arg2` is null, this is the upper bound `stop` and `start` is implicitly 0. When `_arg2` is set, this is the `start`.
+- `_arg2` (optional `float|int`): the upper bound `stop`. The returned list never includes this value.
+- `_step` (`float|int`, default `1`): the spacing between successive values. Must be non-zero; negative steps count down when `start > stop`.
 
 ## See also
 
