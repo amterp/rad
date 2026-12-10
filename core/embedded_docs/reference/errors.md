@@ -3593,6 +3593,45 @@ runtime uses.
 - `rad docs guide/args` - declaring args and their constraints
 - `rad docs RAD40024` - a constraint that doesn't fit the arg's type
 
+### RAD40029: matches() Pattern Starts With `^`
+
+`matches()` checks the whole string by default, so a pattern that starts with `^`
+but has an open end usually means a prefix search that forgot `partial=true`.
+
+```rad
+line = "# Heading"
+matches(line, r"^#{1,6}\s")   // false: the pattern must cover the whole line
+```
+
+`matches()` wraps the pattern as `^(?:pattern)$`, so the `^` you wrote adds
+nothing, and `#{1,6}\s` has to match all of `"# Heading"` - which it doesn't.
+
+#### How to Fix
+
+For a prefix (or any substring) search, pass `partial=true`:
+
+```rad
+line = "# Heading"
+matches(line, r"^#{1,6}\s", partial=true)   // true
+```
+
+If you did mean the whole string, drop the `^`, which is already implied:
+
+```rad
+code = "42"
+matches(code, r"\d+")   // true
+```
+
+#### Ignore It When
+
+The pattern already covers the whole string and the `^` is only redundant, as in
+`r"^\d+"` checked against `"42"`. That call works; this is a hint, not a
+warning, for exactly that reason.
+
+The hint stays quiet when the pattern ends in `$`, `\z`, `.*` or `.+`, when it
+uses the `(?m)` flag, and when `partial` is anything other than a literal
+`false`.
+
 ### RAD40032: Constraint Names an Undeclared Arg
 
 A `requires` or `excludes` constraint names an arg that the script never
