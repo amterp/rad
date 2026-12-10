@@ -2,13 +2,19 @@
   "_v": 4,
   "alias": "skill-doc-fix-the",
   "alias_explicit": false,
-  "column": "low",
+  "column": "next",
   "comments": [
     {
       "id": "c_2vDkbyVah",
       "body": "2026-11-06, rad v0.12.1: another agent hit batch 10 item 5, at a real cost. Making a temp dir in a release script, it wrote `_, dir = $`mktemp -d``, reading the skill's 'Capture forms: `code = $`cmd``, `code, stdout = $`cmd``, plus stderr' as positional slots with the code first. `dir` is not one of the three names, so the list is positional and `dir` got the empty stderr; a later command wrote into the cwd and the release failed partway, after its image push. rad check would have flagged it (RAD40018: 'dir' is bound to stderr here), but the agent did not run it. The skill's line is still unchanged on main (extras/skill/SKILL.md:69).",
       "author": "Alexander Terp",
       "created_at_millis": 1794003542585
+    },
+    {
+      "id": "c_3EdE8i3tL",
+      "body": "2026-11-25, rad v0.12.1: third high-cost hit on the shell-capture line (`_, resolved = quiet $`realpath {script}``), which silently put stderr into `resolved` because non-reserved names drop to positional `(stdout, stderr, code)`. Also worth adding a line about inline `$`{cmd} ...`` quoting an interpolated command/prefix string as a single word (see related card a_3EdDRtl0R).",
+      "author": "Alexander Terp",
+      "created_at_millis": 1796871763482
     }
   ],
   "created_at_millis": 1792957702476,
@@ -19,7 +25,7 @@
   "labels": [
     "ai-hi"
   ],
-  "position": "zzzzzx",
+  "position": "a4",
   "related": [
     "3d882dnj"
   ],
@@ -28,8 +34,9 @@
   ],
   "title": "Skill doc: fix the command example that does not parse, and add the gotchas agents keep rediscovering",
   "type": "chore",
-  "updated_at_millis": 1794003542585,
+  "updated_at_millis": 1796871791655,
   "history": [
-    {"field":"column","value":"p1","at":1792957702476}
+    {"field":"column","value":"p1","at":1792957702476},
+    {"field":"column","value":"next","at":1796871791655}
   ]
 }

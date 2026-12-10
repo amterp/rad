@@ -1,0 +1,21 @@
+{
+  "_v": 4,
+  "alias": "add-security-md",
+  "alias_explicit": false,
+  "column": "low",
+  "created_at_millis": 1796871736061,
+  "creator": "Alexander Terp",
+  "description": "From https://github.com/amterp/rad/issues/161\n\nAdd a SECURITY.md file describing how to report security vulnerabilities in Rad.",
+  "effort": "xs",
+  "id": "a_3EdDQRPf5",
+  "labels": [
+    "ai-hi"
+  ],
+  "position": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzV",
+  "title": "Add SECURITY.md",
+  "type": "docs",
+  "updated_at_millis": 1796871736061,
+  "history": [
+    {"field":"column","value":"low","at":1796871736061}
+  ]
+}

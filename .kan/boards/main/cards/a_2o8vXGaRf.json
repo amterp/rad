@@ -3,6 +3,14 @@
   "alias": "flag-a-shell-command",
   "alias_explicit": false,
   "column": "low",
+  "comments": [
+    {
+      "id": "c_3EdE8qGZH",
+      "body": "Two more hits on v0.12.1 where a multi-word command or prefix string was interpolated into an inline shell command (`$`{command} --flag {arg}`` and `$`VAR=x {prefix}tool ...``), quoting the prefix as one word and failing with exit 127. Both worked around it by composing the whole command as a plain string and running `$cmd`.",
+      "author": "Alexander Terp",
+      "created_at_millis": 1796871763568
+    }
+  ],
   "created_at_millis": 1792957702596,
   "creator": "Alexander Terp",
   "description": "From #153, batch 7, item 1.\n\nSince v0.12 quotes interpolations in shell commands, a command held in a string and run as `$`{cmd}`` becomes one quoted word. This was the correct spelling on v0.11 and now fails only when the branch runs:\n\n```rad\ncmd = \"echo hi there\"\n$`{cmd}`\n```\n\n```\n⚡️ 'echo hi there'\nzsh:1: command not found: echo hi there\nerror[RAD20048]: Command exited with code 127\n```\n\n`rad check` reports no diagnostics, and the v0.12 migration guide does not mention this shape (it covers building a command as a string and running `$cmd`, the neighboring case). The fix in the script is `$cmd`.\n\nA checker diagnostic for a command literal whose entire content is a single interpolation would be exact: no reading of that shape wants the quoting. The hint should point at `$cmd` and the migration guide should gain a line.\n\nConfirmed on main (3459ddf1).\n\nWhere: rts/check/ast_checks.go (new AST check on shell command literals).",
@@ -20,7 +28,7 @@
   ],
   "title": "Flag a shell command whose whole body is one interpolation",
   "type": "enhancement",
-  "updated_at_millis": 1792958883729,
+  "updated_at_millis": 1796871763568,
   "history": [
     {"field":"column","value":"p2","at":1792957702596}
   ]
