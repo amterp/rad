@@ -655,7 +655,7 @@ Full list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 ### RAD20010: User Input Error
 
-An error occurred while reading user input from an interactive prompt - such as `input()`, `confirm()`, or the confirmation prompt shown before a shell command (`confirm $\`...\`` or `--confirm-shell`).
+An error occurred while reading user input from an interactive prompt - such as `input()`, `confirm()`, or the confirmation prompt shown before a shell command (``confirm $`...` `` or `--confirm-shell`).
 
 This usually happens in one of two ways:
 
@@ -1588,7 +1588,7 @@ Answers are matched by kind, which is what the blank names. Nothing needs escapi
 
 | Prompt | Blank | Answer |
 |---|---|---|
-| `confirm`, `confirm $\`...\`` | `<yes\|no>` | `yes` / `no` (also `y`, `n`, `true`, `false`) |
+| `confirm`, ``confirm $`...` `` | `<yes\|no>` | `yes` / `no` (also `y`, `n`, `true`, `false`) |
 | `input` | `<value>` | the rest of the value, taken verbatim |
 | `pick`, `pick_kv`, `pick_from_resource` | `<option>` | one option, matched exactly |
 | `multipick` | `<option,...>` | comma-separated; `\,` for a literal comma, `\\` for a backslash |

@@ -261,7 +261,7 @@ Answers are matched by the kind of prompt on that line - which is what the blank
 
 | Prompt                                  | Blank          | Answer                                                                |
 | --------------------------------------- | -------------- | --------------------------------------------------------------------- |
-| `confirm`, `confirm $\`...\``           | `<yes|no>`     | `yes` or `no` (also `y`, `n`, `true`, `false`)                        |
+| `confirm`, ``confirm $`...` ``          | `<yes|no>`     | `yes` or `no` (also `y`, `n`, `true`, `false`)                        |
 | `input`                                 | `<value>`      | everything after the colon, verbatim; empty takes the arg's `default` |
 | `pick`, `pick_kv`, `pick_from_resource` | `<option>`     | one option, matched exactly                                           |
 | `multipick`                             | `<option,...>` | comma-separated; `\,` is a literal comma, `\\` a literal backslash    |

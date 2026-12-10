@@ -30,9 +30,6 @@ var (
 	// Bold: **text** (non-greedy)
 	boldPattern = regexp.MustCompile(`\*\*(.+?)\*\*`)
 
-	// Inline code: `code` (non-greedy)
-	inlineCodePattern = regexp.MustCompile("`([^`]+)`")
-
 	// URLs: http:// or https:// followed by non-whitespace
 	urlPattern = regexp.MustCompile(`https?://[^\s]+`)
 
@@ -199,7 +196,7 @@ func splitMarkdownTableRow(line string) []string {
 
 	var cells []string
 	var cur strings.Builder
-	inCode := false
+	codeRun := 0 // length of the backtick run that opened the current code span
 	for i := 0; i < len(s); i++ {
 		c := s[i]
 		switch {
@@ -207,9 +204,15 @@ func splitMarkdownTableRow(line string) []string {
 			cur.WriteByte('|')
 			i++
 		case c == '`':
-			inCode = !inCode
-			cur.WriteByte(c)
-		case c == '|' && !inCode:
+			run := backtickRunLen(s, i)
+			if codeRun == 0 && closingBacktickRun(s, i+run, run) >= 0 {
+				codeRun = run
+			} else if run == codeRun {
+				codeRun = 0
+			}
+			cur.WriteString(s[i : i+run])
+			i += run - 1
+		case c == '|' && codeRun == 0:
 			cells = append(cells, strings.TrimSpace(cur.String()))
 			cur.Reset()
 		default:
@@ -228,6 +231,60 @@ func extractLeadingWhitespace(s string) string {
 		}
 	}
 	return s
+}
+
+// findInlineCodeSpans finds code spans the CommonMark way: a run of N
+// backticks opens a span that closes at the next run of exactly N, so
+// “a `b` c“ holds literal backticks. A run with no matching closer is
+// plain text. When the content both starts and ends with a space (and
+// isn't all spaces), one space is stripped from each end, which is how
+// a span can start or end with a backtick: “ `x` “.
+func findInlineCodeSpans(line string) []styledSpan {
+	var spans []styledSpan
+	for i := 0; i < len(line); {
+		if line[i] != '`' {
+			i++
+			continue
+		}
+		run := backtickRunLen(line, i)
+		closeAt := closingBacktickRun(line, i+run, run)
+		if closeAt < 0 {
+			i += run
+			continue
+		}
+		text := line[i+run : closeAt]
+		if len(text) >= 2 && text[0] == ' ' && text[len(text)-1] == ' ' && strings.Trim(text, " ") != "" {
+			text = text[1 : len(text)-1]
+		}
+		spans = append(spans, styledSpan{start: i, end: closeAt + run, text: text, style: "code"})
+		i = closeAt + run
+	}
+	return spans
+}
+
+func backtickRunLen(s string, i int) int {
+	n := 0
+	for i+n < len(s) && s[i+n] == '`' {
+		n++
+	}
+	return n
+}
+
+// closingBacktickRun returns the start of the first run of exactly n
+// backticks at or after from, or -1.
+func closingBacktickRun(s string, from, n int) int {
+	for i := from; i < len(s); {
+		if s[i] != '`' {
+			i++
+			continue
+		}
+		run := backtickRunLen(s, i)
+		if run == n {
+			return i
+		}
+		i += run
+	}
+	return -1
 }
 
 // renderMarkdownLine processes a single line of markdown outside of code blocks
@@ -284,15 +341,7 @@ func renderInlineFormatting(line string) RadString {
 		})
 	}
 
-	// Find all inline code spans: `code`
-	for _, match := range inlineCodePattern.FindAllStringSubmatchIndex(line, -1) {
-		spans = append(spans, styledSpan{
-			start: match[0],
-			end:   match[1],
-			text:  line[match[2]:match[3]], // The captured group (text without backticks)
-			style: "code",
-		})
-	}
+	spans = append(spans, findInlineCodeSpans(line)...)
 
 	// Find URLs: https://...
 	for _, match := range urlPattern.FindAllStringIndex(line, -1) {
