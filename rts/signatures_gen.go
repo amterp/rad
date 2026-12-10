@@ -130,6 +130,7 @@ var publicSignatures = []string{
 	`underline(_item: any) -> str`,
 	`unique(_list: any[]) -> any[]`,
 	`upper(_val: str) -> str`,
+	`url_encode(_s: str) -> str`,
 	`uuid_v4() -> str`,
 	`uuid_v7() -> str`,
 	`values(_map: map) -> any[]`,

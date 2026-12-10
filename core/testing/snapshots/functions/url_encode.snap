@@ -1,0 +1,31 @@
+### TITLE ###
+UrlEncode_ReservedCharacters
+### INPUT ###
+print(url_encode("a b"))
+print(url_encode("/&=?#@+%"))
+print(url_encode("rock & roll"))
+### STDOUT ###
+a%20b
+%2F%26%3D%3F%23%40%2B%25
+rock%20%26%20roll
+
+### TITLE ###
+UrlEncode_UnreservedUnchanged
+### INPUT ###
+print(url_encode("AZaz09-_.~"))
+### STDOUT ###
+AZaz09-_.~
+
+### TITLE ###
+UrlEncode_Unicode
+### INPUT ###
+print(url_encode("café 日本"))
+### STDOUT ###
+caf%C3%A9%20%E6%97%A5%E6%9C%AC
+
+### TITLE ###
+UrlEncode_Empty
+### INPUT ###
+print("[" + url_encode("") + "]")
+### STDOUT ###
+[]
