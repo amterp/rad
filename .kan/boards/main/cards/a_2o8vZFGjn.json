@@ -3,7 +3,7 @@
   "alias": "rad-check-rad40016",
   "alias_explicit": false,
   "area": "check",
-  "column": "backlog-lo",
+  "column": "done",
   "created_at_millis": 1792957703823,
   "creator": "Alexander Terp",
   "description": "From #153, batch 12, item 2 (narrowed 2026-12-09).\n\n`split(stdout, '\\\\n')`, written when `split()` took regex patterns by default, now splits on the two literal characters `\\` and `n`, silently returning the whole string as a 1-element list. `RAD40016` in `rts/check/` does not currently treat an escaped-backslash-n (or `\\\\t`/`\\\\r`) pattern as regex-looking.\n\nAdd `\\\\n` (and matching escape-like regex patterns) to `RAD40016`.\n\n(The original card also suggested warning on a lone `_ = $`cmd`` capture; dropped because `guide/shell-commands.md` explicitly teaches `_ = $cmd` as the official idiom to swallow stdout.)",
@@ -13,7 +13,7 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "ag",
+  "position": "Zn",
   "related": [
     "a_25Nhz9BlB"
   ],
@@ -22,8 +22,9 @@
   ],
   "title": "rad check: RAD40016 misses escaped '\\\\n' split pattern",
   "type": "enhancement",
-  "updated_at_millis": 1796874805414,
+  "updated_at_millis": 1796880365582,
   "history": [
-    {"field":"column","value":"p2","at":1792957703823}
+    {"field":"column","value":"p2","at":1792957703823},
+    {"field":"column","value":"done","at":1796880365582}
   ]
 }
