@@ -438,9 +438,9 @@ func renderFuncPage(fn *rts.FuncDoc) string {
 			b.WriteString(p.Name)
 			b.WriteString("`")
 			if p.Type != "" {
-				b.WriteString(" (`")
+				b.WriteString(" (")
 				b.WriteString(p.Type)
-				b.WriteString("`)")
+				b.WriteString(")")
 			}
 			if p.Description != "" {
 				b.WriteString(": ")
