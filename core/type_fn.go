@@ -216,6 +216,10 @@ func (fn RadFn) Execute(f FuncInvocation) (out RadValue) {
 			if fnName == "" {
 				fnName = "<anonymous>"
 			}
+			if len(i.callStack) >= maxCallDepth {
+				i.emitErrorf(rl.ErrMaxCallDepth, f.callNode,
+					"Maximum call depth (%d) exceeded calling '%s'", maxCallDepth, fnName)
+			}
 			i.pushCallFrame(fnName, callSite, fn.ReprSpan)
 			defer i.popCallFrame()
 

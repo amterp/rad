@@ -579,6 +579,13 @@ func (r *DiagnosticRenderer) renderTagged(
 	}
 }
 
+// A deep stack, such as one ended by the call-depth limit, shows only its most
+// recent and outermost frames: thousands of lines would bury the error.
+const (
+	callStackHeadFrames = 10
+	callStackTailFrames = 5
+)
+
 // renderCallStack renders the call stack if present.
 func (r *DiagnosticRenderer) renderCallStack(d Diagnostic, gutterWidth int) {
 	if len(d.CallStack) == 0 {
@@ -587,8 +594,15 @@ func (r *DiagnosticRenderer) renderCallStack(d Diagnostic, gutterWidth int) {
 
 	lead := strings.Repeat(" ", gutterWidth+1)
 	r.line("%s%s", lead, r.cyan("= stack:"))
+	elided := max(0, len(d.CallStack)-callStackHeadFrames-callStackTailFrames)
 	for i, frame := range d.CallStack {
 		indent := lead + "  "
+		if elided > 0 && i >= callStackHeadFrames && i < callStackHeadFrames+elided {
+			if i == callStackHeadFrames {
+				r.line("%s... %d more frames ...", indent, elided)
+			}
+			continue
+		}
 		prefix := "in"
 		if i == 0 {
 			prefix = "at"

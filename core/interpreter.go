@@ -899,6 +899,12 @@ func (i *Interpreter) emitErrorReRaised(code rl.Error, message string, raiseSpan
 	i.emitDiagnostic(diag)
 }
 
+// maxCallDepth stops runaway recursion with a Rad error before it exhausts
+// Go's 1 GB goroutine stack and crashes the process. A simple Rad call uses
+// about 12 KB of Go stack (overflow came at ~86,000 calls), so this leaves
+// room for much heavier frames and for race-detector builds.
+const maxCallDepth = 10_000
+
 // pushCallFrame pushes a new frame onto the call stack.
 func (i *Interpreter) pushCallFrame(name string, callSite, defSite *rl.Span) {
 	i.callStack = append(i.callStack, CallFrame{
