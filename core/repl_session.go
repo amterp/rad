@@ -117,17 +117,26 @@ func (s *ReplSession) parse(src string) (*rl.SourceFile, bool) {
 		s.reportSyntaxErrors(src)
 		return nil, false
 	}
-	return rts.ConvertCST(s.tree.Root(), src, replScriptName), true
+	// A tree with no invalid nodes can still fail to convert: an int literal
+	// out of range, or whitespace the grammar lexed into a format spec. The
+	// checker reports both, so recover and let it explain.
+	ast := tryConvertAST(s.tree, src, replScriptName)
+	if ast == nil {
+		s.reportSyntaxErrors(src)
+		return nil, false
+	}
+	return ast, true
 }
 
 // reportSyntaxErrors renders the same diagnostics a script would get for the
 // same typo.
 //
-// It borrows them from the checker, but keeps only the syntax band. The rest of
-// the checker is unusable here: it rebuilds its scope from the buffer alone, so
-// every variable defined in an earlier turn would come back undefined. Syntax
-// diagnostics don't depend on scope, so they carry over intact - and they name
-// the offending text, which raw invalid-node spans do not.
+// It borrows them from the checker, but keeps only the codes that stop
+// conversion (see blocksConversion). The rest of the checker is unusable here:
+// it rebuilds its scope from the buffer alone, so every variable defined in an
+// earlier turn would come back undefined. Syntax diagnostics don't depend on
+// scope, so they carry over intact - and they name the offending text, which
+// raw invalid-node spans do not.
 func (s *ReplSession) reportSyntaxErrors(src string) {
 	renderer := NewDiagnosticRenderer(RIo.StdErr)
 
@@ -135,7 +144,7 @@ func (s *ReplSession) reportSyntaxErrors(src string) {
 	if result, err := checker.Check(); err == nil {
 		rendered := false
 		for _, diag := range result.Diagnostics {
-			if diag.Severity == check.Error && diag.Code != nil && strings.HasPrefix(string(*diag.Code), "1") {
+			if diag.Severity == check.Error && diag.Code != nil && blocksConversion(*diag.Code) {
 				renderer.Render(NewDiagnosticFromCheck(diag, replScriptName))
 				rendered = true
 			}
@@ -147,9 +156,23 @@ func (s *ReplSession) reportSyntaxErrors(src string) {
 
 	// The checker had nothing to say about a tree we know is broken. Fall back
 	// to pointing at the spans themselves rather than failing silently.
-	for _, span := range s.tree.FindInvalidNodeSpans(replScriptName) {
+	spans := s.tree.FindInvalidNodeSpans(replScriptName)
+	if len(spans) == 0 {
+		// A conversion failure the checker doesn't know about yet: still say
+		// something, over the whole input.
+		spans = []rl.Span{rts.SpanFromNode(s.tree.Root(), replScriptName)}
+	}
+	for _, span := range spans {
 		renderer.Render(NewDiagnostic(SeverityError, rl.ErrInvalidSyntax, "Invalid syntax", src, span))
 	}
+}
+
+// blocksConversion reports whether a diagnostic code describes source the AST
+// converter can't turn into a tree: the syntax band, plus the int literal that
+// overflows int64. These carry over from the checker into the REPL intact
+// because none of them depend on scope.
+func blocksConversion(code rl.Error) bool {
+	return strings.HasPrefix(string(code), "1") || code == rl.ErrIntLiteralOutOfRange
 }
 
 // handleAbort decides what an early-ended turn means for the session. An error
