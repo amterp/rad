@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "print-err-mangles",
   "alias_explicit": false,
+  "area": "core",
   "column": "next",
   "comments": [
     {
@@ -17,7 +18,8 @@
   "effort": "xs",
   "id": "a_2o8vYejn4",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a5",
   "source": [
@@ -25,7 +27,7 @@
   ],
   "title": "print_err mangles any message containing %",
   "type": "bug",
-  "updated_at_millis": 1796871791771,
+  "updated_at_millis": 1796873747142,
   "history": [
     {"field":"column","value":"p0-tier1","at":1792957703456},
     {"field":"column","value":"next","at":1796871791771}

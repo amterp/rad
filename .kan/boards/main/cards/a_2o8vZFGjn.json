@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "rad-check-misses-two",
   "alias_explicit": false,
+  "area": "check",
   "column": "backlog-lo",
   "created_at_millis": 1792957703823,
   "creator": "Alexander Terp",
@@ -20,7 +21,7 @@
   ],
   "title": "rad check misses two v0.12 migration traps: a lone `_` capture and a `'\\\\n'` split pattern",
   "type": "enhancement",
-  "updated_at_millis": 1792958884423,
+  "updated_at_millis": 1796873752262,
   "history": [
     {"field":"column","value":"p2","at":1792957703823}
   ]

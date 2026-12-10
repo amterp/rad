@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "http-stop-headers",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "created_at_millis": 1786343579255,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "xs",
   "id": "a_25NhyP93i",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a2",
   "source": [
@@ -17,7 +19,7 @@
   ],
   "title": "http: stop headers= suppressing the json= Content-Type",
   "type": "bug",
-  "updated_at_millis": 1792958880851,
+  "updated_at_millis": 1796873748354,
   "history": [
     {"field":"column","value":"p1","at":1786343579255}
   ]

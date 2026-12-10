@@ -10,12 +10,13 @@
   "effort": "s",
   "id": "a_3EdgNxpmv",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "b2Y",
   "title": "Circular data structures cause stack overflow crash",
   "type": "bug",
-  "updated_at_millis": 1796872849273,
+  "updated_at_millis": 1796873747832,
   "history": [
     {"field":"column","value":"backlog-lo","at":1796872849273}
   ]

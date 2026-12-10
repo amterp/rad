@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "a-string-like-id-2",
   "alias_explicit": false,
+  "area": "check",
   "column": "backlog-lo",
   "created_at_millis": 1792957704033,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_2o8vZaMpQ",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "ah",
   "related": [
@@ -20,7 +22,7 @@
   ],
   "title": "A string like '{\"id\": 2}' panics the converter instead of reporting a diagnostic",
   "type": "bug",
-  "updated_at_millis": 1792958884503,
+  "updated_at_millis": 1796873749399,
   "history": [
     {"field":"column","value":"p2","at":1792957704033}
   ]

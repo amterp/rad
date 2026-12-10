@@ -10,7 +10,8 @@
   "effort": "s",
   "id": "a_3EdgQk9wr",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "b2h",
   "related": [
@@ -18,7 +19,7 @@
   ],
   "title": "Infinite recursion has no depth limit - hits Go stack overflow crash",
   "type": "bug",
-  "updated_at_millis": 1796872851114,
+  "updated_at_millis": 1796873748006,
   "history": [
     {"field":"column","value":"backlog-lo","at":1796872851010}
   ]

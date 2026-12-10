@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "mock-response-keeps",
   "alias_explicit": false,
+  "area": "cli",
   "column": "next",
   "created_at_millis": 1792957719234,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_2o8vy6l7f",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a9",
   "related": [
@@ -20,7 +22,7 @@
   ],
   "title": "--mock-response keeps only its last occurrence and splits on the first colon",
   "type": "bug",
-  "updated_at_millis": 1796871792226,
+  "updated_at_millis": 1796873748875,
   "history": [
     {"field":"column","value":"p0-tier1","at":1792957719234},
     {"field":"column","value":"next","at":1796871792226}

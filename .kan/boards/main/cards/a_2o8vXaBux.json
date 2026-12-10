@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "a-len-lower-bound-is",
   "alias_explicit": false,
+  "area": "libs",
   "column": "backlog-hi",
   "created_at_millis": 1792957702793,
   "creator": "Alexander Terp",
@@ -17,7 +18,7 @@
   ],
   "title": "A len lower bound is skipped when a list arg receives no values",
   "type": "bug",
-  "updated_at_millis": 1792958878918,
+  "updated_at_millis": 1796873752342,
   "history": [
     {"field":"column","value":"p0-tier1","at":1792957702793}
   ]

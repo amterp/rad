@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "missing-home-and-rad",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-hi",
   "created_at_millis": 1796871737838,
   "creator": "Alexander Terp",
@@ -9,12 +10,13 @@
   "effort": "xs",
   "id": "a_3EdDTJMFq",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a3",
   "title": "Missing HOME and RAD_HOME triggers nil pointer panic in ExitWith",
   "type": "bug",
-  "updated_at_millis": 1796871792882,
+  "updated_at_millis": 1796873747649,
   "history": [
     {"field":"column","value":"low","at":1796871737838},
     {"field":"column","value":"high","at":1796871792882}

@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "http-add-timeout",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "comments": [
     {
@@ -17,7 +18,8 @@
   "effort": "s",
   "id": "a_25NhyKScp",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a1",
   "source": [
@@ -25,7 +27,7 @@
   ],
   "title": "http: add timeout=",
   "type": "feature",
-  "updated_at_millis": 1792958880754,
+  "updated_at_millis": 1796873751437,
   "history": [
     {"field":"column","value":"p1","at":1786343579201}
   ]

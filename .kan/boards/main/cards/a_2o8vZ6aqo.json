@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "rad-blocks-round",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-hi",
   "created_at_millis": 1792957703733,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_2o8vZ6aqo",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a8",
   "related": [
@@ -20,7 +22,7 @@
   ],
   "title": "rad blocks round JSON integers above 2^53",
   "type": "bug",
-  "updated_at_millis": 1796872849923,
+  "updated_at_millis": 1796873748702,
   "history": [
     {"field":"column","value":"p0-tier1","at":1792957703733}
   ]

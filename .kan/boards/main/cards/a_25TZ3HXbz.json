@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "add-escape-regex-for",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "created_at_millis": 1786357536000,
   "creator": "Alexander Terp",
@@ -17,7 +18,7 @@
   ],
   "title": "Add escape_regex() for pattern-building",
   "type": "feature",
-  "updated_at_millis": 1792958883490,
+  "updated_at_millis": 1796873752181,
   "history": [
     {"field":"column","value":"p2","at":1786357536000}
   ]

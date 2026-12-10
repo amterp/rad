@@ -10,12 +10,13 @@
   "effort": "s",
   "id": "a_3EdgQ2bva",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "b2e",
   "title": "zip(fill=null) behaves same as no fill argument",
   "type": "bug",
-  "updated_at_millis": 1796872850573,
+  "updated_at_millis": 1796873748181,
   "history": [
     {"field":"column","value":"backlog-lo","at":1796872850573}
   ]

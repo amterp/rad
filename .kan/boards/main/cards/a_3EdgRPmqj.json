@@ -10,12 +10,13 @@
   "effort": "s",
   "id": "a_3EdgRPmqj",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "b2j",
   "title": "One syntax error prints several diagnostics",
   "type": "bug",
-  "updated_at_millis": 1796872851414,
+  "updated_at_millis": 1796873750423,
   "history": [
     {"field":"column","value":"backlog-lo","at":1796872851414}
   ]

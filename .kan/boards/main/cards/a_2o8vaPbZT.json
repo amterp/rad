@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "rad-check-should",
   "alias_explicit": false,
+  "area": "check",
   "column": "backlog-lo",
   "created_at_millis": 1792957704547,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_2o8vaPbZT",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "aj",
   "related": [
@@ -20,7 +22,7 @@
   ],
   "title": "rad check should hint when a matches() pattern starts with ^ but is a full match",
   "type": "enhancement",
-  "updated_at_millis": 1792958884651,
+  "updated_at_millis": 1796873750251,
   "history": [
     {"field":"column","value":"p2","at":1792957704547}
   ]

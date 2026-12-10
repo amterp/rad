@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "a-n-list-overwrites",
   "alias_explicit": false,
+  "area": "core",
   "column": "next",
   "created_at_millis": 1792957704250,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "xs",
   "id": "a_2o8vZwN97",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a6",
   "source": [
@@ -17,7 +19,7 @@
   ],
   "title": "a[:n] + list overwrites the original list a",
   "type": "bug",
-  "updated_at_millis": 1796871791880,
+  "updated_at_millis": 1796873747312,
   "history": [
     {"field":"column","value":"p0-tier1","at":1792957704250},
     {"field":"column","value":"next","at":1796871791880}

@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "http-accept-a-query",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "created_at_millis": 1786343579306,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_25NhyUBPF",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a3",
   "source": [
@@ -17,7 +19,7 @@
   ],
   "title": "http: accept a query= params map",
   "type": "feature",
-  "updated_at_millis": 1792958880943,
+  "updated_at_millis": 1796873751607,
   "history": [
     {"field":"column","value":"p1","at":1786343579306}
   ]

@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "add-set-env-and",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "created_at_millis": 1796871738123,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "xs",
   "id": "a_3EdDTmZgO",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "b2V",
   "related": [
@@ -18,7 +20,7 @@
   ],
   "title": "Add set_env() and unset_env() builtins",
   "type": "feature",
-  "updated_at_millis": 1796871738231,
+  "updated_at_millis": 1796873751935,
   "history": [
     {"field":"column","value":"low","at":1796871738123}
   ]

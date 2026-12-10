@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "a-json-path-that",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "created_at_millis": 1792957703544,
   "creator": "Alexander Terp",
@@ -20,7 +21,7 @@
   ],
   "title": "A JSON path that meets null partway through panics",
   "type": "bug",
-  "updated_at_millis": 1792958884256,
+  "updated_at_millis": 1796873752422,
   "history": [
     {"field":"column","value":"p2","at":1792957703544}
   ]

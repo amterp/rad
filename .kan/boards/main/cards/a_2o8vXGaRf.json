@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "flag-a-shell-command",
   "alias_explicit": false,
+  "area": "check",
   "column": "backlog-lo",
   "comments": [
     {
@@ -17,7 +18,8 @@
   "effort": "s",
   "id": "a_2o8vXGaRf",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "aY",
   "related": [
@@ -28,7 +30,7 @@
   ],
   "title": "Flag a shell command whose whole body is one interpolation",
   "type": "enhancement",
-  "updated_at_millis": 1796871763568,
+  "updated_at_millis": 1796873750076,
   "history": [
     {"field":"column","value":"p2","at":1792957702596}
   ]

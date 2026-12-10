@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "rad-check-passes-an",
   "alias_explicit": false,
+  "area": "check",
   "column": "backlog-lo",
   "created_at_millis": 1796871737194,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_3EdDSHM9L",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "b2R",
   "related": [
@@ -18,7 +20,7 @@
   ],
   "title": "rad check passes an arg whose literal default violates its own constraint",
   "type": "enhancement",
-  "updated_at_millis": 1796871737298,
+  "updated_at_millis": 1796873749913,
   "history": [
     {"field":"column","value":"low","at":1796871737194}
   ]

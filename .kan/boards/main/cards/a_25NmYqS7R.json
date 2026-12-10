@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "widen-what-parse",
   "alias_explicit": false,
+  "area": "core",
   "column": "backlog-lo",
   "created_at_millis": 1786343755606,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "m",
   "id": "a_25NmYqS7R",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "a9",
   "source": [
@@ -17,7 +19,7 @@
   ],
   "title": "Widen what parse_date accepts",
   "type": "enhancement",
-  "updated_at_millis": 1792958881413,
+  "updated_at_millis": 1796873752102,
   "history": [
     {"field":"column","value":"p1","at":1786343755606}
   ]

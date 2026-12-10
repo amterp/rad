@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "add-security-md",
   "alias_explicit": false,
+  "area": "meta",
   "column": "backlog-lo",
   "created_at_millis": 1796871736061,
   "creator": "Alexander Terp",
@@ -14,7 +15,7 @@
   "position": "b2O",
   "title": "Add SECURITY.md",
   "type": "docs",
-  "updated_at_millis": 1796871736061,
+  "updated_at_millis": 1796873752498,
   "history": [
     {"field":"column","value":"low","at":1796871736061}
   ]

@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "stop-rad-check",
   "alias_explicit": false,
+  "area": "check",
   "column": "next",
   "created_at_millis": 1786343579150,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "m",
   "id": "a_25NhyEyZc",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "aB",
   "source": [
@@ -17,7 +19,7 @@
   ],
   "title": "Stop rad check certifying scripts that cannot run",
   "type": "bug",
-  "updated_at_millis": 1796871792450,
+  "updated_at_millis": 1796873750600,
   "history": [
     {"field":"column","value":"p0-tier1","at":1786343579150},
     {"field":"column","value":"next","at":1796871792450}

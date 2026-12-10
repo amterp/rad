@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "rad40017-fires-on-a",
   "alias_explicit": false,
+  "area": "check",
   "column": "backlog-lo",
   "created_at_millis": 1792957702701,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "xs",
   "id": "a_2o8vXRu7Z",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "aZ",
   "related": [
@@ -20,7 +22,7 @@
   ],
   "title": "RAD40017 fires on a padded or precision-formatted literal",
   "type": "bug",
-  "updated_at_millis": 1792958883828,
+  "updated_at_millis": 1796873749558,
   "history": [
     {"field":"column","value":"p2","at":1792957702701}
   ]

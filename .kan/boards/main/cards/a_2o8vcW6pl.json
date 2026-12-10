@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "rad-docs-drops-the",
   "alias_explicit": false,
+  "area": "docs",
   "column": "backlog-lo",
   "created_at_millis": 1792957705858,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "xs",
   "id": "a_2o8vcW6pl",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "aq",
   "related": [
@@ -21,7 +23,7 @@
   ],
   "title": "rad docs drops the continuation lines of every wrapped parameter description",
   "type": "bug",
-  "updated_at_millis": 1792958885187,
+  "updated_at_millis": 1796873751270,
   "history": [
     {"field":"column","value":"p2","at":1792957705858}
   ]

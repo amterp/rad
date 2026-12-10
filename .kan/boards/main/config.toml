@@ -157,6 +157,10 @@ default_column = "ideas"
     [[custom_fields.labels.options]]
       value = "security"
       description = "Executes or leaks something it shouldn't"
+
+    [[custom_fields.labels.options]]
+      value = "slam-dunk"
+      description = "Vetted clear-direction improvement with an obvious solution and no open design questions"
   [custom_fields.source]
     type = "enum-set"
     description = "Where the evidence for this card came from. Cards citing more than one source are the strongest signals."

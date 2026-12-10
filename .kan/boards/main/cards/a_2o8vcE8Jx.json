@@ -2,6 +2,7 @@
   "_v": 4,
   "alias": "relational-constraints",
   "alias_explicit": false,
+  "area": "cli",
   "column": "backlog-lo",
   "created_at_millis": 1792957705674,
   "creator": "Alexander Terp",
@@ -9,7 +10,8 @@
   "effort": "s",
   "id": "a_2o8vcE8Jx",
   "labels": [
-    "ai-hi"
+    "ai-hi",
+    "slam-dunk"
   ],
   "position": "ao",
   "related": [
@@ -20,7 +22,7 @@
   ],
   "title": "Relational constraints don't resolve renamed args, and rad check never checks their names",
   "type": "bug",
-  "updated_at_millis": 1792958885038,
+  "updated_at_millis": 1796873749223,
   "history": [
     {"field":"column","value":"p2","at":1792957705674}
   ]
