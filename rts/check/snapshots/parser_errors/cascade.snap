@@ -1,0 +1,57 @@
+### TITLE ###
+OneTypoReportsOnce
+### DESCRIPTION ###
+Tree-sitter wraps the whole line in an ERROR and nests a second ERROR
+around '!!!' inside it. Only the outer one reports.
+### INPUT ###
+bad syntax here!!!
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  (none)
+
+# Diagnostics
+  [error] RAD10009 @ 1:1 - Unexpected 'bad syntax here!!!'
+
+### TITLE ###
+ConstantBeforeArgsBlockReportsOnce
+### DESCRIPTION ###
+An args block must come before other statements. The misplaced block
+becomes one ERROR with another nested around the declaration name.
+### INPUT ###
+X = 5
+args:
+    name str
+print(name)
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  (none)
+
+# Diagnostics
+  [error] RAD10009 @ 2:1 - Unexpected 'args:
+    name str'
+
+### TITLE ###
+SeparateErrorsStillEachReport
+### DESCRIPTION ###
+Errors on different lines sit in separate subtrees with no ERROR ancestor
+in common, so suppressing nested errors must not merge them.
+### INPUT ###
+a = 1 +* 2
+b = 2
+c = )
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  (none)
+
+# Diagnostics
+  [error] RAD10009 @ 1:8 - Unexpected '*'
+  [error] RAD10009 @ 3:1 - Unexpected 'c = )'

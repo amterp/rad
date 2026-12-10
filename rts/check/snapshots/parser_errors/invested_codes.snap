@@ -37,7 +37,6 @@ for i in [1, 2, 3]
 # Diagnostics
   [error] RAD10002 @ 1:1 - Missing ':' after 'for' header
     help: add ':' at the end of the line
-  [error] RAD10009 @ 1:10 - Unexpected '[1, 2, 3]'
 
 ### TITLE ###
 MissingIndentAfterIfFiresRAD10018

@@ -369,16 +369,6 @@ error[RAD10009]: Unexpected '"""'
   |
   = info: rad docs RAD10009
 
-error[RAD10009]: Unexpected '"'
-  --> <script>:1:8
-  |
-1 | text = """abc
-  |        ^
-2 |  Hi Alice
-3 |   How are you?
-  |
-  = info: rad docs RAD10009
-
 error[RAD10009]: Unexpected 'Hi'
   --> <script>:2:2
   |
@@ -389,17 +379,6 @@ error[RAD10009]: Unexpected 'Hi'
 4 |  """
   |
   = info: rad docs RAD10009
-
-error[RAD10001]: Invalid syntax
-  --> <script>:3:3
-  |
-2 |  Hi Alice
-3 |   How are you?
-  |   ^^^^^^^^^^^^
-4 |  """
-5 | print(text)
-  |
-  = info: rad docs RAD10001
 
 error[RAD10020]: Unterminated string literal (missing closing double quote)
   --> <script>:4:2
