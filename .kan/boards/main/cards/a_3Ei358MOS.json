@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "repl-errors-inside",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796883254845,
+  "creator": "Alexander Terp",
+  "description": "When a REPL turn calls a function defined in an earlier turn and hits an error inside it, the diagnostic renders the current turn's input with the earlier turn's line and column numbers.",
+  "effort": "s",
+  "id": "a_3Ei358MOS",
+  "position": "b2o",
+  "title": "REPL errors inside functions defined in an earlier turn show the current turn's source line",
+  "type": "bug",
+  "updated_at_millis": 1796883254845,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796883254845}
+  ]
+}

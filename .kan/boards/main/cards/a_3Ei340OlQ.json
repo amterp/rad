@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "to-json-pprint-http",
+  "alias_explicit": false,
+  "area": "core",
+  "column": "backlog-lo",
+  "created_at_millis": 1796883254154,
+  "creator": "Alexander Terp",
+  "description": "Passing a function value (e.g. to_json([fn(x) x]), pprint, or http_*(json=...)) hits the 'Bug! Unhandled type for RadToJsonType: core.RadFn' default instead of returning a clean Rad error.",
+  "effort": "xs",
+  "id": "a_3Ei340OlQ",
+  "position": "b2j",
+  "title": "to_json() / pprint() / http json= crashes on function values",
+  "type": "bug",
+  "updated_at_millis": 1796883254154,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796883254154}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "tree-sitter-rad",
+  "alias_explicit": false,
+  "area": "grammar",
+  "column": "backlog-lo",
+  "created_at_millis": 1796883254328,
+  "creator": "Alexander Terp",
+  "description": "After the ':' of a string interpolation format specifier, the grammar lexes leading whitespace into the following token (e.g. '{\"id\": 2}' produces padding ' 2', '{x: \u003c3}' produces alignment ' \u003c'). Covered statically by a RAD10001 check in rts/check/check.go, but the root cause is in tree-sitter-rad.",
+  "effort": "s",
+  "id": "a_3Ei34HO9t",
+  "position": "b2k",
+  "title": "tree-sitter-rad: whitespace after format spec ':' is lexed into the next token",
+  "type": "bug",
+  "updated_at_millis": 1796883254328,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796883254328}
+  ]
+}

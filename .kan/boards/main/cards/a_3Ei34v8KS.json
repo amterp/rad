@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "rad-check-silently",
+  "alias_explicit": false,
+  "area": "check",
+  "column": "backlog-lo",
+  "created_at_millis": 1796883254714,
+  "creator": "Alexander Terp",
+  "description": "Unlike relational constraints (RAD40032), enum, regex, range, and len constraints naming an undeclared arg are silently ignored at runtime and pass rad check. Making them an error rejects scripts that currently run, so it needs the breaking-change migration layers.",
+  "effort": "s",
+  "id": "a_3Ei34v8KS",
+  "position": "b2n",
+  "title": "rad check silently ignores enum/regex/range/len constraints naming an undeclared arg",
+  "type": "bug",
+  "updated_at_millis": 1796883254714,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796883254714}
+  ]
+}

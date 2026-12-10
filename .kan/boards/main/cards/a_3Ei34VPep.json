@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "ra-int64flag",
+  "alias_explicit": false,
+  "area": "libs",
+  "column": "backlog-lo",
+  "created_at_millis": 1796883254457,
+  "creator": "Alexander Terp",
+  "description": "Only StringFlag and IntFlag validate declared defaults against enum/regex/range/len constraints at registration in ra. RAD40027 now catches these statically in rad check, but the runtime library itself still accepts out-of-range defaults.",
+  "effort": "s",
+  "id": "a_3Ei34VPep",
+  "position": "b2l",
+  "title": "ra: Int64Flag, Float64Flag, and slice flags do not validate defaults against constraints",
+  "type": "bug",
+  "updated_at_millis": 1796883254457,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796883254457}
+  ]
+}

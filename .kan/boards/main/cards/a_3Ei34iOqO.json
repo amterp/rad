@@ -1,0 +1,19 @@
+{
+  "_v": 4,
+  "alias": "command-block",
+  "alias_explicit": false,
+  "area": "cli",
+  "column": "backlog-lo",
+  "created_at_millis": 1796883254584,
+  "creator": "Alexander Terp",
+  "description": "In a command block, a constraint whose left-hand side names an inherited namespace or top-level arg (e.g. verbose requires target) or the reverse direction of target mutually requires verbose passes rad check but is never attached to a flag at runtime because FromCmdBlock only attaches constraints to the command's own declared args.",
+  "effort": "s",
+  "id": "a_3Ei34iOqO",
+  "position": "b2m",
+  "title": "Command block relational constraints with an inherited arg on the left side are silently dropped",
+  "type": "bug",
+  "updated_at_millis": 1796883254584,
+  "history": [
+    {"field":"column","value":"backlog-lo","at":1796883254584}
+  ]
+}
