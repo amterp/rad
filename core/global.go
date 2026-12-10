@@ -174,7 +174,7 @@ func ResetGlobals() {
 	FlagCstTree = BoolRadArg{}
 	FlagAstTree = BoolRadArg{}
 	FlagRadArgsDump = BoolRadArg{}
-	FlagMockResponse = StringRadArg{}
+	FlagMockResponse = StringListRadArg{}
 	FlagTlsInsecure = BoolRadArg{}
 	FlagInteractive = BoolRadArg{}
 	FlagReply = StringListRadArg{}
