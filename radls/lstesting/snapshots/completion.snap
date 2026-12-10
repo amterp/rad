@@ -267,55 +267,55 @@ ShebangCompletionLineZero
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -615,6 +615,12 @@ ShebangCompletionLineZero
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -735,9 +741,21 @@ ShebangCompletionLineZero
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -1063,55 +1081,55 @@ x = 1
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -1411,6 +1429,12 @@ x = 1
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -1531,9 +1555,21 @@ x = 1
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -1856,55 +1892,55 @@ ShebangCompletionEmptyDocMiddleOfLine
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -2204,6 +2240,12 @@ ShebangCompletionEmptyDocMiddleOfLine
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -2324,9 +2366,21 @@ ShebangCompletionEmptyDocMiddleOfLine
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -2651,55 +2705,55 @@ y = 2
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -2999,6 +3053,12 @@ y = 2
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -3119,9 +3179,21 @@ y = 2
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -3455,55 +3527,55 @@ z = 3
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -3803,6 +3875,12 @@ z = 3
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -3923,9 +4001,21 @@ z = 3
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -4259,55 +4349,55 @@ x = 1
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -4607,6 +4697,12 @@ x = 1
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -4727,9 +4823,21 @@ x = 1
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -5063,55 +5171,55 @@ args:
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -5411,6 +5519,12 @@ args:
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -5531,9 +5645,21 @@ args:
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -5873,55 +5999,55 @@ fn greet(who: str):
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -6221,6 +6347,12 @@ fn greet(who: str):
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -6341,9 +6473,21 @@ fn greet(who: str):
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
@@ -6672,55 +6816,55 @@ later = 2
       "sortText": "2"
     },
     {
-      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_connect",
       "sortText": "2"
     },
     {
-      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_delete",
       "sortText": "2"
     },
     {
-      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_get",
       "sortText": "2"
     },
     {
-      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_head",
       "sortText": "2"
     },
     {
-      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_options",
       "sortText": "2"
     },
     {
-      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_patch",
       "sortText": "2"
     },
     {
-      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_post",
       "sortText": "2"
     },
     {
-      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_put",
       "sortText": "2"
     },
     {
-      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
+      "detail": "http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -\u003e { \"success\": bool, \"status_code\"?: int, \"headers\": map, \"body\"?: any, \"error\"?: str, \"duration_seconds\": float }",
       "kind": 3,
       "label": "http_trace",
       "sortText": "2"
@@ -7020,6 +7164,12 @@ later = 2
       "sortText": "2"
     },
     {
+      "detail": "set_env(_var: str, _value: str) -\u003e error?",
+      "kind": 3,
+      "label": "set_env",
+      "sortText": "2"
+    },
+    {
       "detail": "signal_ignore(_signal: [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"] | [\"sigint\", \"sigterm\", \"sighup\", \"sigusr1\", \"sigusr2\", \"sigpipe\", \"sigwinch\"][]) -\u003e void",
       "kind": 3,
       "label": "signal_ignore",
@@ -7140,9 +7290,21 @@ later = 2
       "sortText": "2"
     },
     {
+      "detail": "unset_env(_var: str) -\u003e error?",
+      "kind": 3,
+      "label": "unset_env",
+      "sortText": "2"
+    },
+    {
       "detail": "upper(_val: str) -\u003e str",
       "kind": 3,
       "label": "upper",
+      "sortText": "2"
+    },
+    {
+      "detail": "url_encode(_s: str) -\u003e str",
+      "kind": 3,
+      "label": "url_encode",
       "sortText": "2"
     },
     {
