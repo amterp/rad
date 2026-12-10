@@ -24,6 +24,6 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
