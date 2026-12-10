@@ -48,9 +48,13 @@ func (c *ScriptCommand) argChain() []*ScriptArg {
 	return args
 }
 
-func FromCmdBlock(cmdBlock *rl.CmdBlock, src string) (*ScriptCommand, error) {
+func FromCmdBlock(cmdBlock *rl.CmdBlock, src string, parentScope argScope) (*ScriptCommand, error) {
 	commandName := cmdBlock.Name
 	externalName := rts.ToExternalName(commandName)
+
+	scope := parentScope.with(cmdBlock.Decls)
+	requires := buildRelationMap(cmdBlock.Requirements, scope)
+	excludes := buildRelationMap(cmdBlock.Exclusions, scope)
 
 	args := make([]*ScriptArg, 0, len(cmdBlock.Decls))
 	for _, decl := range cmdBlock.Decls {
@@ -60,8 +64,8 @@ func FromCmdBlock(cmdBlock *rl.CmdBlock, src string) (*ScriptCommand, error) {
 		regexConstraint := cmdBlock.RegexConstraints[argName]
 		rangeConstraint := cmdBlock.RangeConstraints[argName]
 		lenConstraint := cmdBlock.LenConstraints[argName]
-		requiresConstraint := extractRelationsForArg(argName, cmdBlock.Requirements)
-		excludesConstraint := extractRelationsForArg(argName, cmdBlock.Exclusions)
+		requiresConstraint := requires[argName]
+		excludesConstraint := excludes[argName]
 
 		scriptArg := FromArgDecl(
 			decl,
@@ -95,7 +99,7 @@ func FromCmdBlock(cmdBlock *rl.CmdBlock, src string) (*ScriptCommand, error) {
 	}
 
 	for _, subBlock := range cmdBlock.SubCmds {
-		sub, err := FromCmdBlock(subBlock, src)
+		sub, err := FromCmdBlock(subBlock, src, scope)
 		if err != nil {
 			return nil, err
 		}
@@ -104,19 +108,4 @@ func FromCmdBlock(cmdBlock *rl.CmdBlock, src string) (*ScriptCommand, error) {
 	}
 
 	return cmd, nil
-}
-
-// extractRelationsForArg finds all related arg names for a given arg in a relation list.
-// Returns external (CLI-visible) names since that's what Ra uses for constraint checking.
-func extractRelationsForArg(argName string, relations []rl.ArgRelation) []string {
-	for _, rel := range relations {
-		if rel.Arg == argName {
-			result := make([]string, len(rel.Related))
-			for i, name := range rel.Related {
-				result[i] = rts.ToExternalName(name)
-			}
-			return result
-		}
-	}
-	return nil
 }

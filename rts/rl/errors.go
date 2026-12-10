@@ -149,6 +149,7 @@ const (
 	ErrConstraintTypeMismatch           Error = "40024"
 	ErrShellExprNoAccessor              Error = "40025"
 	ErrShellPostfixNotAccessor          Error = "40026"
+	ErrUndeclaredConstraintArg          Error = "40032"
 )
 
 func (e Error) String() string {

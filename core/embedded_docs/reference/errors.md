@@ -3538,3 +3538,45 @@ has no meaning at all. There's no version of them worth keeping working.
 - `rad docs migrations/v0.12` - the full change and its rationale
 - `rad docs RAD40025` - using a command as a value with no accessor
 - `rad docs guide/shell-commands` - the three command forms
+
+### RAD40032: Constraint Names an Undeclared Arg
+
+A `requires` or `excludes` constraint names an arg that the script never
+declared, usually because of a typo.
+
+```rad
+args:
+    since str?
+    until str?
+    since excludes untill   // Error: there's no arg called 'untill'
+```
+
+#### How to Fix
+
+Name an arg that's declared in the same `args:` block:
+
+```rad
+args:
+    since str?
+    until str?
+    since excludes until
+```
+
+A renamed arg can be named by the name the script uses or by its flag name, so
+both of these work:
+
+```rad
+args:
+    since str?
+    from_ "from" str?
+    since excludes from_    // the script's name
+    since excludes from     // the flag name, --from
+```
+
+Inside a `command` block, a constraint can name the command's own args, the
+args of the commands it sits inside, and the top-level `args:`. It can't name
+args that belong to a sibling command.
+
+#### See Also
+
+- `rad docs guide/args` - declaring args and their constraints

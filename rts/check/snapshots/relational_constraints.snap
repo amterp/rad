@@ -1,0 +1,105 @@
+### TITLE ###
+RelationalConstraintNamingUndeclaredArgIsReported
+### DESCRIPTION ###
+A typo on either side of a relational constraint used to pass the checker and
+fail every run with "Undefined flag".
+### INPUT ###
+args:
+    since str?
+    until str?
+    since excludes untill
+    sinse requires until
+    since mutually excludes bogus
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  since (arg): str?
+  until (arg): str?
+
+# Diagnostics
+  [error] RAD40032 @ 4:5 - 'untill' is not a declared arg
+    help: did you mean 'until'?
+  [error] RAD40032 @ 5:5 - 'sinse' is not a declared arg
+    help: did you mean 'since'?
+  [error] RAD40032 @ 6:5 - 'bogus' is not a declared arg
+
+### TITLE ###
+RenamedArgCanBeNamedByScriptOrExternalName
+### INPUT ###
+args:
+    since str?
+    from_ "from" str?
+    to_ "to" str?
+    since excludes from_
+    since excludes to
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  from_ (arg): str?
+  since (arg): str?
+  to_ (arg): str?
+
+# Diagnostics
+  (none)
+
+### TITLE ###
+CommandConstraintCanNameInheritedArgs
+### DESCRIPTION ###
+A command's constraints may name its own args, the args of the namespaces
+above it, and the top-level args.
+### INPUT ###
+args:
+    verbose_ "verbose" bool
+command db:
+    dry bool
+    command dump:
+        out str?
+        out requires dry
+        out requires verbose_
+        out mutually excludes verbose
+        calls fn():
+            pass
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  dry (cmdarg): bool
+  out (cmdarg): str?
+  verbose_ (arg): bool
+
+# Diagnostics
+  (none)
+
+### TITLE ###
+CommandConstraintNamingUndeclaredArgIsReported
+### INPUT ###
+command db:
+    dry bool
+    command dump:
+        out str?
+        out requires dyr
+        calls fn():
+            pass
+command other:
+    quiet bool
+    quiet excludes out
+    calls fn():
+        pass
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  dry (cmdarg): bool
+  out (cmdarg): str?
+  quiet (cmdarg): bool
+
+# Diagnostics
+  [error] RAD40032 @ 5:9 - 'dyr' is not a declared arg
+    help: did you mean 'dry'?
+  [error] RAD40032 @ 10:5 - 'out' is not a declared arg
