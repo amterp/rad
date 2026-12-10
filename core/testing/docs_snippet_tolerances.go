@@ -213,6 +213,10 @@ var docSnippetTolerances = map[string]Tolerance{
 		ExpectedCodes: []string{"RAD40027"},
 		Reason:        "demo: the default fails its own regex, the error being documented.",
 	},
+	"core/error_docs/40028.md#4297f4e6": {
+		ExpectedCodes: []string{"RAD40028"},
+		Reason:        "demo: a string command run as one interpolation, the warning being documented.",
+	},
 	"core/error_docs/40029.md#5fd3b918": {
 		ExpectedCodes: []string{"RAD40029"},
 		Reason:        "demo: the prefix search missing partial=true, the hint being documented.",

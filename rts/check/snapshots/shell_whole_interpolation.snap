@@ -1,0 +1,93 @@
+### TITLE ###
+WholeCommandIsOneStringInterpolation
+### DESCRIPTION ###
+Each command here is a str value interpolated as the whole body, which runs as
+one quoted word. Modifiers, surrounding whitespace, captures, the expression
+form and a typed parameter all count.
+### INPUT ###
+cmd = "echo hi there"
+$`{cmd}`
+quiet $` {cmd} `
+confirm $`{cmd}`
+code = $`{cmd}`
+out = $`{cmd}`.stdout
+
+fn run(c: str):
+    $`{c}`
+### CHECK ###
+# Identifier types
+  cmd @ 1:1 -> <no-type>
+  cmd @ 2:4 -> <no-type>
+  cmd @ 3:11 -> <no-type>
+  cmd @ 4:12 -> <no-type>
+  code @ 5:1 -> <no-type>
+  cmd @ 5:11 -> <no-type>
+  out @ 6:1 -> <no-type>
+  cmd @ 6:10 -> <no-type>
+  c @ 9:8 -> <no-type>
+
+# Symbol types
+  c (param): str
+  cmd (local): str
+  code (local): int
+  out (local): str
+  run (fn): fn(str) -> void
+
+# Diagnostics
+  [warn] RAD40028 @ 2:2 - The whole command is one interpolation, so it runs as a single quoted word
+    help: Run a command held in a string as $cmd. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40028 @ 3:8 - The whole command is one interpolation, so it runs as a single quoted word
+    help: Run a command held in a string as $cmd. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40028 @ 4:10 - The whole command is one interpolation, so it runs as a single quoted word
+    help: Run a command held in a string as $cmd. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40028 @ 5:9 - The whole command is one interpolation, so it runs as a single quoted word
+    help: Run a command held in a string as $cmd. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40028 @ 6:8 - The whole command is one interpolation, so it runs as a single quoted word
+    help: Run a command held in a string as $cmd. See https://amterp.dev/rad/migrations/v0.12/
+  [warn] RAD40028 @ 9:6 - The whole command is one interpolation, so it runs as a single quoted word
+    help: Run a command held in a string as $c. See https://amterp.dev/rad/migrations/v0.12/
+
+### TITLE ###
+CommandsThatRunAsWrittenStayQuiet
+### DESCRIPTION ###
+A list interpolation expands to one argument per element, so it's the right way
+to run an argv list. A command with more text, the $cmd form, a literal (left to
+RAD40017), a value of unknown type, and anything other than a plain variable
+(whose type the checker can't see inside a string) all stay quiet.
+### INPUT ###
+argv = ["echo", "hi"]
+cmd = "echo hi"
+arg = "x"
+cfg = {"cmd": "ls -la"}
+data = parse_json("{}")
+$`{argv}`
+$`{cmd} --flag {arg}`
+$cmd
+$`{"echo"}`
+$`{data}`
+$`{cfg.cmd}`
+### CHECK ###
+# Identifier types
+  argv @ 1:1 -> <no-type>
+  cmd @ 2:1 -> <no-type>
+  arg @ 3:1 -> <no-type>
+  cfg @ 4:1 -> <no-type>
+  data @ 5:1 -> <no-type>
+  parse_json @ 5:8 -> dynamic
+  argv @ 6:4 -> <no-type>
+  cmd @ 7:4 -> <no-type>
+  arg @ 7:17 -> <no-type>
+  cmd @ 8:2 -> str
+  data @ 10:4 -> <no-type>
+  cfg @ 11:4 -> <no-type>
+
+# Symbol types
+  arg (local): str
+  argv (local): str[]
+  cfg (local): { str: str }
+  cmd (local): str
+  data (local): any
+
+# Diagnostics
+  [warn] RAD40017 @ 9:3 - Interpolating the literal "echo" has no effect
+    help: Write the value directly, or escape a literal brace as '\{'.

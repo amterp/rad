@@ -150,6 +150,7 @@ const (
 	ErrShellExprNoAccessor              Error = "40025"
 	ErrShellPostfixNotAccessor          Error = "40026"
 	ErrArgDefaultViolatesConstraint     Error = "40027"
+	ErrShellCmdWholeInterpolation       Error = "40028"
 	ErrMatchesAnchoredPartial           Error = "40029"
 	ErrUndeclaredConstraintArg          Error = "40032"
 )
