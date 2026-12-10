@@ -2200,6 +2200,10 @@ success type and `error` (e.g. `int | error`). At runtime, if the call fails and
 nothing handles the error, the script halts. The checker points this out so the
 failure path is a deliberate choice rather than an accident.
 
+Calls whose arguments rule out the failure stay quiet: `clamp(x, 0, 10)`,
+`round(x)`, `truncate(s, 20)`, and `min(a, b)` over numbers. `round(x, n)` with a
+variable `n` is still flagged, since a negative `n` would fail.
+
 Note this is a hint, not an error: the script still runs, and succeeds whenever
 the call succeeds. The success type flows on (`port` above is `int`), so later
 uses type-check normally.
