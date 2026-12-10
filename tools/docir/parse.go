@@ -275,7 +275,9 @@ func markResult(blocks []Block) {
 
 // splitTableRow splits a table row on unescaped pipes, treating
 // backtick-delimited inline code as atomic so a literal pipe inside a
-// type like `int | float` doesn't get read as a column boundary.
+// type like `int | float` doesn't get read as a column boundary. A code
+// span opened by N backticks closes at the next run of exactly N, as in
+// CommonMark, so “$`a | b` “ stays one cell.
 func splitTableRow(line string) []string {
 	s := strings.TrimSpace(line)
 	s = strings.TrimPrefix(s, "|")
@@ -283,7 +285,7 @@ func splitTableRow(line string) []string {
 
 	var cells []string
 	var cur strings.Builder
-	inCode := false
+	codeRun := 0 // length of the backtick run that opened the current code span
 	for i := 0; i < len(s); i++ {
 		c := s[i]
 		switch {
@@ -291,9 +293,15 @@ func splitTableRow(line string) []string {
 			cur.WriteByte('|')
 			i++
 		case c == '`':
-			inCode = !inCode
-			cur.WriteByte(c)
-		case c == '|' && !inCode:
+			run := backtickRunLen(s, i)
+			if codeRun == 0 && closingBacktickRun(s, i+run, run) >= 0 {
+				codeRun = run
+			} else if run == codeRun {
+				codeRun = 0
+			}
+			cur.WriteString(s[i : i+run])
+			i += run - 1
+		case c == '|' && codeRun == 0:
 			cells = append(cells, strings.TrimSpace(cur.String()))
 			cur.Reset()
 		default:
@@ -404,4 +412,29 @@ func cleanTextLines(lines []string) []string {
 		prevBlank = blank
 	}
 	return out
+}
+
+func backtickRunLen(s string, i int) int {
+	n := 0
+	for i+n < len(s) && s[i+n] == '`' {
+		n++
+	}
+	return n
+}
+
+// closingBacktickRun returns the start of the first run of exactly n
+// backticks at or after from, or -1.
+func closingBacktickRun(s string, from, n int) int {
+	for i := from; i < len(s); {
+		if s[i] != '`' {
+			i++
+			continue
+		}
+		run := backtickRunLen(s, i)
+		if run == n {
+			return i
+		}
+		i += run
+	}
+	return -1
 }

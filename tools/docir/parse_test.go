@@ -198,3 +198,11 @@ func TestParse_PlainProseAndHeadingsPassThrough(t *testing.T) {
 		}
 	}
 }
+
+func TestSplitTableRow_MultiBacktickSpan(t *testing.T) {
+	got := splitTableRow("| ``$`a | b` `` | `c` |")
+	want := []string{"``$`a | b` ``", "`c`"}
+	if strings.Join(got, "\x00") != strings.Join(want, "\x00") {
+		t.Fatalf("got %q, want %q", got, want)
+	}
+}

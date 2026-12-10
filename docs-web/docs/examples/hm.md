@@ -436,7 +436,7 @@ Your notes live at `~/.rad/stashes/J8xKmN3pQrT/files/entries/` and your preferen
 | [`read_file()`](../reference/functions.md#read_file)              | Reading entry content in `do_show()`               |
 | [`get_stash_path()`](../reference/functions.md#get_stash_path)    | Getting entries paths                              |
 | [Script commands](../guide/script-commands.md)                    | `command show:`, `command edit:`, `command list:`  |
-| [Shell commands](../guide/shell-commands.md)                      | `$\`{editor} {result.full_path}\``                 |
+| [Shell commands](../guide/shell-commands.md)                      | `` $`{editor} {result.full_path}` ``               |
 | [`find_paths()`](../reference/functions.md#find_paths)            | Listing files in the entries directory             |
 | [`get_path()`](../reference/functions.md#get_path)                | Checking if directory exists, extracting base name |
 | [Custom functions](../guide/functions.md)                         | `fn do_show():`, etc.                              |
