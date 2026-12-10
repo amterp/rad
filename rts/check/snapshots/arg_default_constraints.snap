@@ -1,0 +1,193 @@
+### TITLE ###
+DefaultsThatViolateTheirOwnConstraint
+### DESCRIPTION ###
+An enum or regex default that fails its constraint stops every run, --help
+included. A range or len default that fails is the value the script would
+reject if a user typed it. Each kind reports on the default itself, and a list
+default reports the element at fault.
+### INPUT ###
+args:
+    start s str = ""
+    env str = "staging"
+    tag str = "v1"
+    port int = 0
+    ratio float = 1.0
+    envs str[] = ["dev", "qa"]
+    sizes int[] = [1, 50, 2]
+    picks int[] = [1]
+    start regex r"^[0-9]{2}$"
+    env enum ["dev", "prd"]
+    tag regex "^[0-9]"
+    port range [1, 65535]
+    ratio range [0, 1)
+    envs enum ["dev", "prd"]
+    sizes range [1, 10]
+    picks len [2, 3]
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  env (arg): str
+  envs (arg): str[]
+  picks (arg): int[]
+  port (arg): int
+  ratio (arg): float
+  sizes (arg): int[]
+  start (arg): str
+  tag (arg): str
+
+# Diagnostics
+  [error] RAD40027 @ 2:19 - Default "" does not match the regex constraint
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 3:15 - Default "staging" is not one of the enum values
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 4:15 - Default "v1" does not match the regex constraint
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 5:16 - Default 0 is outside the range [1, 65535]
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 6:19 - Default 1 is outside the range [0, 1)
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 7:26 - Default "qa" is not one of the enum values
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 8:23 - Default 50 is outside the range [1, 10]
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 9:19 - Default has 1 value, outside the len [2, 3]
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+
+### TITLE ###
+DefaultsThatSatisfyTheirConstraintAreQuiet
+### DESCRIPTION ###
+Boundary values on inclusive bounds, open bounds, an unanchored regex that finds
+its match anywhere (like the runtime), and args with no default at all.
+### INPUT ###
+args:
+    code str = "12a"
+    env str = "dev"
+    port int = 1
+    top int = 65535
+    floor float = 0.5
+    big int = 1000000
+    envs str[] = ["dev", "prd"]
+    picks int[] = [1, 2]
+    name str
+    code regex "[0-9]{2}"
+    env enum ["dev", "prd"]
+    port range [1, 65535]
+    top range [1, 65535]
+    floor range [0.5,]
+    big range [10,]
+    envs enum ["dev", "prd"]
+    picks len [2, 3]
+    name regex "^x"
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  big (arg): int
+  code (arg): str
+  env (arg): str
+  envs (arg): str[]
+  floor (arg): float
+  name (arg): str
+  picks (arg): int[]
+  port (arg): int
+  top (arg): int
+
+# Diagnostics
+  (none)
+
+### TITLE ###
+ExclusiveAndOpenBounds
+### INPUT ###
+args:
+    a int = 0
+    b float = 0.5
+    c int = 10
+    a range (0, 10]
+    b range (0.5,]
+    c range (, 10)
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  a (arg): int
+  b (arg): float
+  c (arg): int
+
+# Diagnostics
+  [error] RAD40027 @ 2:13 - Default 0 is outside the range (0, 10]
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 3:15 - Default 0.5 is outside the range (0.5,]
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+  [error] RAD40027 @ 4:13 - Default 10 is outside the range (, 10)
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+
+### TITLE ###
+InvalidRegexConstraint
+### DESCRIPTION ###
+A regex that doesn't compile fails every run. It reports with the runtime's own
+code, whether or not the arg has a default.
+### INPUT ###
+args:
+    s str = "a"
+    t str
+    s regex "[a-"
+    t regex "(x"
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  s (arg): str
+  t (arg): str
+
+# Diagnostics
+  [error] RAD20024 @ 4:5 - Invalid regex constraint: missing closing ]
+    help: Fix the pattern - every run fails while it doesn't compile.
+  [error] RAD20024 @ 5:5 - Invalid regex constraint: missing closing )
+    help: Fix the pattern - every run fails while it doesn't compile.
+
+### TITLE ###
+CommandBlockDefaults
+### INPUT ###
+command deploy:
+    env str = "staging"
+    env enum ["dev", "prd"]
+    calls on_deploy
+
+fn on_deploy():
+    pass
+### CHECK ###
+# Identifier types
+  on_deploy @ 4:11 -> fn() -> void
+
+# Symbol types
+  env (cmdarg): str
+  on_deploy (fn): fn() -> void
+
+# Diagnostics
+  [error] RAD40027 @ 2:15 - Default "staging" is not one of the enum values
+    help: Change the default so it satisfies the constraint, or relax the constraint.
+
+### TITLE ###
+TypeMismatchIsReportedOnceNotTwice
+### DESCRIPTION ###
+An enum on an int already reports RAD40024; checking the default against it
+would only repeat the same mistake.
+### INPUT ###
+args:
+    n int = 5
+    n enum ["a"]
+### CHECK ###
+# Identifier types
+  (none)
+
+# Symbol types
+  n (arg): int
+
+# Diagnostics
+  [error] RAD40024 @ 3:5 - 'n' is int, so an enum constraint cannot apply
+    help: Enum constraints need a str arg.

@@ -1,0 +1,24 @@
+### TITLE ###
+DefaultFailingItsRegexStopsTheRun
+### DESCRIPTION ###
+The default fails its own regex, so every run, --help included, would fail at
+arg registration. The checker reports it before that.
+### INPUT ###
+args:
+    start s str = ""
+    start regex r"^[0-9]{2}$"
+print(start)
+### STDERR ###
+error[RAD40027]: Default "" does not match the regex constraint
+  --> <script>:2:19
+  |
+1 | args:
+2 |     start s str = ""
+  |                   ^^
+3 |     start regex r"^[0-9]{2}$"
+4 | print(start)
+  |
+  = help: Change the default so it satisfies the constraint, or relax the constraint.
+  = info: rad docs RAD40027
+### EXIT ###
+1

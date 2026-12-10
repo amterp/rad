@@ -153,11 +153,15 @@ args:
 	name str
 	name regex "+"
 ### STDERR ###
-Error at L3:2
-
-  	name regex "+"
-   ^^^^^^^^^^^^^^
-   Invalid regex '+': error parsing regexp: missing argument to repetition operator: `+`
+error[RAD20024]: Invalid regex constraint: missing argument to repetition operator
+  --> <script>:3:2
+  |
+2 |     name str
+3 |     name regex "+"
+  |     ^^^^^^^^^^^^^^
+  |
+  = help: Fix the pattern - every run fails while it doesn't compile.
+  = info: rad docs RAD20024
 ### EXIT ###
 1
 

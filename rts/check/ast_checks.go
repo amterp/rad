@@ -620,6 +620,8 @@ func (c *RadCheckerImpl) checkArgConstraints(
 			"len needs a list ("+decl.TypeName+"[]) or a variadic (*"+name+")."))
 	}
 
+	found = append(found, c.argDefaultIssues(decls, enums, regexes, ranges, lens)...)
+
 	sort.Slice(found, func(i, j int) bool {
 		a, b := found[i].Range.Start, found[j].Range.Start
 		if a.Line != b.Line {
