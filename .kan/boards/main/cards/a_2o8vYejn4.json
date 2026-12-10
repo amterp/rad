@@ -3,7 +3,7 @@
   "alias": "print-err-mangles",
   "alias_explicit": false,
   "area": "core",
-  "column": "next",
+  "column": "done",
   "comments": [
     {
       "id": "c_3EdE8ZEwC",
@@ -21,15 +21,16 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "a5",
+  "position": "Zz",
   "source": [
     "friction-153"
   ],
   "title": "print_err mangles any message containing %",
   "type": "bug",
-  "updated_at_millis": 1796873747142,
+  "updated_at_millis": 1796878534810,
   "history": [
     {"field":"column","value":"p0-tier1","at":1792957703456},
-    {"field":"column","value":"next","at":1796871791771}
+    {"field":"column","value":"next","at":1796871791771},
+    {"field":"column","value":"done","at":1796878534810}
   ]
 }

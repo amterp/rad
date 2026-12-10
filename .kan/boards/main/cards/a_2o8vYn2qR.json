@@ -3,7 +3,7 @@
   "alias": "a-json-path-that",
   "alias_explicit": false,
   "area": "core",
-  "column": "backlog-lo",
+  "column": "done",
   "comments": [
     {
       "id": "c_3EeVHDAN5",
@@ -21,7 +21,7 @@
     "ai-hi",
     "slam-dunk"
   ],
-  "position": "ae",
+  "position": "Zv",
   "related": [
     "3d85RHxy"
   ],
@@ -30,8 +30,9 @@
   ],
   "title": "A JSON path that meets null partway through panics",
   "type": "bug",
-  "updated_at_millis": 1796874805595,
+  "updated_at_millis": 1796878535199,
   "history": [
-    {"field":"column","value":"p2","at":1792957703544}
+    {"field":"column","value":"p2","at":1792957703544},
+    {"field":"column","value":"done","at":1796878535199}
   ]
 }
