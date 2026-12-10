@@ -1887,6 +1887,42 @@ rad greet.rad --name world
 - `rad docs guide/repl` - what a session can and cannot do
 - `rad docs guide/args` - declaring a script's command-line interface
 
+### RAD20050: Circular Data Cannot Become JSON
+
+A list or map contains itself, directly or through other lists and maps, and
+something tried to turn it into JSON. JSON has no way to refer back to a value
+it already holds, so circular data has no JSON form.
+
+`to_json`, `pprint`, the `json=` argument of the `http_*` functions, saving
+stash state, and `rad` blocks over a list or map all convert to JSON.
+
+#### Example
+
+```rad
+node = {"name": "root"}
+node["parent"] = node   // node now contains itself
+
+print(to_json(node))
+```
+
+`print(node)` still works and shows the loop as `{...}`:
+
+```
+{ "name": "root", "parent": {...} }
+```
+
+#### How to Fix
+
+Store something that identifies the other value, such as its name or index,
+instead of the value itself:
+
+```rad
+nodes = {"root": {"name": "root", "parent": null}}
+nodes["child"] = {"name": "child", "parent": "root"}
+
+print(to_json(nodes))
+```
+
 ### RAD20051: Maximum Call Depth Exceeded
 
 A chain of function calls went more than 10,000 calls deep without returning.

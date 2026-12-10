@@ -22,7 +22,7 @@ var FuncPPrint = BuiltInFunc{
 	Execute: func(f FuncInvocation) RadValue {
 		item := f.GetArg("_item")
 
-		jsonStruct := RadToJsonType(item)
+		jsonStruct := RadToJsonType(f.i, f.callNode, item)
 		output := prettify(f.i, f.callNode, jsonStruct)
 		RP.Print(output)
 		return VOID_SENTINEL

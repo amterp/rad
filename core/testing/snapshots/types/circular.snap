@@ -1,0 +1,144 @@
+### TITLE ###
+A map containing itself prints with a marker
+### INPUT ###
+m = {"name": "root"}
+m["self"] = m
+print(m)
+print(str(m))
+print("m is {m}")
+### STDOUT ###
+{ "name": "root", "self": {...} }
+{ "name": "root", "self": {...} }
+m is { "name": "root", "self": {...} }
+
+### TITLE ###
+A list containing itself prints with a marker
+### INPUT ###
+a = [1, 2]
+a += [0]
+a[2] = a
+print(a)
+### STDOUT ###
+[ 1, 2, [...] ]
+
+### TITLE ###
+A cycle through two containers prints with a marker
+### INPUT ###
+a = {"name": "a"}
+b = {"name": "b", "a": a}
+a["b"] = b
+print(a)
+print(b)
+### STDOUT ###
+{ "name": "a", "b": { "name": "b", "a": {...} } }
+{ "name": "b", "a": { "name": "a", "b": {...} } }
+
+### TITLE ###
+A shared but acyclic list prints in full each time
+### INPUT ###
+a = [1]
+b = [a, a]
+print(b)
+### STDOUT ###
+[ [ 1 ], [ 1 ] ]
+
+### TITLE ###
+Comparing circular data terminates
+### INPUT ###
+m = {}
+m["self"] = m
+n = {}
+n["self"] = n
+o = {}
+o["self"] = {"self": 1}
+print(m == m)
+print(m == n)
+print(m == o)
+print(m != o)
+print(m in [1, m])
+print({"x": m} in [{"x": n}])
+### STDOUT ###
+true
+true
+false
+true
+true
+true
+
+### TITLE ###
+Circular data can be passed to typed parameters
+### INPUT ###
+fn keys_of(m: map) -> list:
+    return keys(m)
+
+fn first(l: any[]) -> any:
+    return l[0]
+
+m = {}
+m["self"] = m
+a = [1]
+a += [0]
+a[1] = a
+print(keys_of(m))
+print(first(a))
+### STDOUT ###
+[ "self" ]
+1
+
+### TITLE ###
+A type error message can print circular data
+### INPUT ###
+fn want_int(x: int):
+    pass
+
+m = {}
+m["self"] = m
+want_int(m)
+### STDERR ###
+error[RAD30001]: Value '{ "self": {...} }' (map) is not compatible with expected type 'int'
+  --> <script>:6:10
+  |
+5 | m["self"] = m
+6 | want_int(m)
+  |          ^
+  |
+  = info: rad docs RAD30001
+### EXIT ###
+1
+
+### TITLE ###
+Converting circular data to JSON is an error
+### INPUT ###
+m = {}
+m["self"] = m
+print(to_json(m))
+### STDERR ###
+error[RAD20050]: Cannot convert circular data to JSON
+  --> <script>:3:7
+  |
+2 | m["self"] = m
+3 | print(to_json(m))
+  |       ^^^^^^^^^^
+  |
+  = info: rad docs RAD20050
+### EXIT ###
+1
+
+### TITLE ###
+Pretty-printing circular data is an error
+### INPUT ###
+a = [1]
+a += [0]
+a[1] = a
+pprint(a)
+### STDERR ###
+error[RAD20050]: Cannot convert circular data to JSON
+  --> <script>:4:1
+  |
+3 | a[1] = a
+4 | pprint(a)
+  | ^^^^^^^^^
+  |
+  = info: rad docs RAD20050
+### EXIT ###
+1

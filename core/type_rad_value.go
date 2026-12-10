@@ -307,6 +307,16 @@ func (v RadValue) GoMapKey() string {
 }
 
 func (left RadValue) Equals(right RadValue) bool {
+	return left.equals(right, nil)
+}
+
+// comparingPairs holds the pairs of lists or maps being compared by the calls
+// enclosing this one. Circular data leads back to a pair already under
+// comparison; that inner comparison counts as equal, so the result rests on
+// everything else the two sides hold and the walk terminates.
+type comparingPairs map[[2]any]bool
+
+func (left RadValue) equals(right RadValue, comparing comparingPairs) bool {
 	leftT := left.Type()
 	rightT := right.Type()
 
@@ -338,10 +348,10 @@ func (left RadValue) Equals(right RadValue) bool {
 		return left.Val == right.Val
 	case *RadList:
 		coercedRight := right.Val.(*RadList)
-		return coercedLeft.Equals(coercedRight)
+		return coercedLeft.equals(coercedRight, comparing)
 	case *RadMap:
 		coercedRight := right.Val.(*RadMap)
-		return coercedLeft.Equals(coercedRight)
+		return coercedLeft.equals(coercedRight, comparing)
 	case RadNull:
 		// we know they're both null, so true
 		return true
@@ -462,7 +472,16 @@ func (v RadValue) Accept(visitor *RadTypeVisitor) {
 	visitor.UnhandledTypeError(v)
 }
 
-func (v RadValue) ToGoValue() (out interface{}) {
+func (v RadValue) ToGoValue() interface{} {
+	return v.toGoValue(nil)
+}
+
+// goValues maps each list and map already converted to its Go counterpart. A
+// list or map met again reuses that counterpart, so circular data converts to
+// equally circular Go data instead of recursing forever.
+type goValues map[any]interface{}
+
+func (v RadValue) toGoValue(built goValues) (out interface{}) {
 	if v == VOID_SENTINEL {
 		return nil // or should we return an error?
 	}
@@ -481,10 +500,10 @@ func (v RadValue) ToGoValue() (out interface{}) {
 			out = actual.Plain()
 		}).
 		ForList(func(val RadValue, actual *RadList) {
-			out = actual.ToGoList()
+			out = actual.toGoList(built)
 		}).
 		ForMap(func(val RadValue, actual *RadMap) {
-			out = actual.ToGoMap()
+			out = actual.toGoMap(built)
 		}).
 		ForNull(func(val RadValue, actual RadNull) {
 			out = nil

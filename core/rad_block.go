@@ -581,9 +581,9 @@ func (r *radInvocation) resolveData() (data interface{}, err error) {
 	// could legitimately resolve to a URL on one code path and a list/map on another.
 
 	NewTypeVisitor(r.i, r.srcExprNode).ForList(func(val RadValue, _ *RadList) {
-		data = RadToJsonType(val)
+		data = RadToJsonType(r.i, r.srcExprNode, val)
 	}).ForMap(func(val RadValue, _ *RadMap) {
-		data = RadToJsonType(val)
+		data = RadToJsonType(r.i, r.srcExprNode, val)
 	}).ForDefault(func(val RadValue) {
 		r.i.emitErrorf(rl.ErrTypeMismatch, r.srcExprNode, "Rad block source must be a string (URL), list, or map. Got %q", TypeAsString(val))
 	}).Visit(src)

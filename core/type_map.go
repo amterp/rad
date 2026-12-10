@@ -141,16 +141,28 @@ func (m *RadMap) Range(fn func(key, value RadValue) bool) {
 }
 
 func (m *RadMap) ToString() string {
+	return m.toString(nil)
+}
+
+func (m *RadMap) toString(path containerPath) string {
 	if m.Len() == 0 {
 		return "{ }"
 	}
+	if path[m] {
+		return "{...}"
+	}
+	if path == nil {
+		path = containerPath{}
+	}
+	path[m] = true
+	defer delete(path, m)
 
 	var sb strings.Builder
 	sb.WriteString("{ ")
 
 	for i, key := range m.keys {
 		value := m.mapping[key.Hash()]
-		sb.WriteString(fmt.Sprintf(`%s: %s`, ToPrintable(key), ToPrintable(value)))
+		sb.WriteString(fmt.Sprintf(`%s: %s`, toPrintable(key, true, path), toPrintable(value, true, path)))
 
 		if i < len(m.keys)-1 {
 			sb.WriteString(", ")
@@ -162,14 +174,27 @@ func (m *RadMap) ToString() string {
 }
 
 func (l *RadMap) Equals(right *RadMap) bool {
+	return l.equals(right, nil)
+}
+
+func (l *RadMap) equals(right *RadMap, comparing comparingPairs) bool {
 	if l.Len() != right.Len() {
 		return false
 	}
+	pair := [2]any{l, right}
+	if comparing[pair] {
+		return true
+	}
+	if comparing == nil {
+		comparing = comparingPairs{}
+	}
+	comparing[pair] = true
+	defer delete(comparing, pair)
 
 	for _, key := range l.Keys() {
 		if val, exists := right.Get(key); !exists {
 			return false
-		} else if !val.Equals(l.mapping[key.Hash()]) {
+		} else if !l.mapping[key.Hash()].equals(val, comparing) {
 			return false
 		}
 	}
@@ -192,9 +217,20 @@ func (m *RadMap) AsErrMsg(i *Interpreter, node rl.Node) string {
 }
 
 func (m *RadMap) ToGoMap() map[string]interface{} {
+	return m.toGoMap(nil)
+}
+
+func (m *RadMap) toGoMap(built goValues) map[string]interface{} {
+	if goMap, ok := built[m]; ok {
+		return goMap.(map[string]interface{})
+	}
+	if built == nil {
+		built = goValues{}
+	}
 	goMap := make(map[string]interface{}, len(m.mapping))
+	built[m] = goMap
 	for _, key := range m.keys {
-		goMap[key.GoMapKey()] = m.mapping[key.Hash()].ToGoValue()
+		goMap[key.GoMapKey()] = m.mapping[key.Hash()].toGoValue(built)
 	}
 	return goMap
 }

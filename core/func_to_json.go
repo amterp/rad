@@ -16,7 +16,7 @@ var FuncToJson = BuiltInFunc{
 			return f.ReturnErrf(rl.ErrNumInvalidRange, "Indent must be non-negative, got %d", indent)
 		}
 
-		jsonStruct := RadToJsonType(f.GetArg("_val"))
+		jsonStruct := RadToJsonType(f.i, f.callNode, f.GetArg("_val"))
 
 		buf := &bytes.Buffer{}
 		enc := json.NewEncoder(buf)
