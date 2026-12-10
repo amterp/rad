@@ -1447,11 +1447,11 @@ parse_date("22/03/2026", format="DD/MM/YYYY")      // OK: custom format
 
 When no `format` is specified, `parse_date` tries these formats:
 
-- `YYYY-MM-DDTHH:mm:ssZ` or `...+HH:MM` (RFC 3339, with optional fractional seconds)
-- `YYYY-MM-DD HH:mm:ss+HH:MM` (space-separated with timezone offset, with optional fractional seconds)
-- `YYYY-MM-DDTHH:mm:ss` (ISO datetime, with optional fractional seconds)
-- `YYYY-MM-DD HH:mm:ss` (space-separated, with optional fractional seconds)
+- `YYYY-MM-DDTHH:mm:ss` or `YYYY-MM-DD HH:mm:ss`, with optional fractional seconds
+- The same without seconds (e.g. `2026-03-22 14:30`)
+- Any of the above with `Z` or an offset, with or without a colon (`+05:00`, `+0500`)
 - `YYYY-MM-DD` (date only)
+- `HH:mm` or `HH:mm:ss` alone, meaning that time today in the `tz` timezone
 
 #### Format Tokens
 
@@ -1465,6 +1465,7 @@ When using the `format` parameter, these tokens are available:
 | `HH`   | 2-digit hour (24h)| `14`    |
 | `mm`   | 2-digit minute    | `30`    |
 | `ss`   | 2-digit second    | `00`    |
+| `ZZ`   | UTC offset without a colon, or `Z` | `+0530` |
 
 Note: `MM` (uppercase) is month, `mm` (lowercase) is minute. Mixing these
 up will produce wrong results or parse errors.

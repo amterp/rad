@@ -120,6 +120,9 @@ The function signature for `join` shows these optional parameters: `join(list, s
 
     This produces: [`https://api.github.com/repos/amterp/rad/commits?path=README.md&per_page=5`](https://api.github.com/repos/amterp/rad/commits?path=README.md&per_page=5)
 
+    For real requests, prefer the `query` argument of the `http_*` functions, which encodes values
+    for you: `http_get(url, query={"path": "README.md", "per_page": 5})`.
+
 ### Named Arguments
 
 Some functions accept **named arguments** that you pass using `name=value` syntax. Named arguments always come after positional arguments and are typically optional.
