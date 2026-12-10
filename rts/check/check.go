@@ -106,6 +106,7 @@ func (c *RadCheckerImpl) Check() (Result, error) {
 	c.addArgConstraintErrors(&diagnostics)
 	c.addRelationalConstraintNameErrors(&diagnostics)
 	c.addRegexPatternWithoutRegexArgWarnings(resolved, &diagnostics)
+	c.addMatchesPrefixAnchorHints(resolved, &diagnostics)
 	c.addConstantInterpolationWarnings(&diagnostics)
 	c.addMisleadingShellCaptureNameWarnings(&diagnostics)
 	c.addShellExprAccessorErrors(&diagnostics)

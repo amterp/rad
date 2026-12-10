@@ -1,0 +1,132 @@
+### TITLE ###
+PrefixSearchWrittenForAFullMatch
+### DESCRIPTION ###
+matches() anchors the whole pattern itself, so a leading '^' with an open end
+reads as a search that forgot partial=true. Each call here returns false on
+"# heading".
+### INPUT ###
+line = "# heading"
+a = matches(line, r"^#{1,6}\s")
+b = line.matches(r"^#")
+c = matches(line, "^#", partial=false)
+d = matches(line, r"(?i)^# H")
+### CHECK ###
+# Identifier types
+  line @ 1:1 -> <no-type>
+  a @ 2:1 -> <no-type>
+  matches @ 2:5 -> dynamic
+  line @ 2:13 -> str
+  b @ 3:1 -> <no-type>
+  line @ 3:5 -> str
+  matches @ 3:10 -> dynamic
+  c @ 4:1 -> <no-type>
+  matches @ 4:5 -> dynamic
+  line @ 4:13 -> str
+  d @ 5:1 -> <no-type>
+  matches @ 5:5 -> dynamic
+  line @ 5:13 -> str
+
+# Symbol types
+  a (local): bool
+  b (local): bool
+  c (local): bool
+  d (local): bool
+  line (local): str
+
+# Diagnostics
+  [hint] RAD40029 @ 2:19 - This pattern starts with '^', but matches() already matches the whole string
+    help: Pass partial=true for a prefix match, or drop the '^'.
+  [hint] RAD40029 @ 3:18 - This pattern starts with '^', but matches() already matches the whole string
+    help: Pass partial=true for a prefix match, or drop the '^'.
+  [hint] RAD40029 @ 4:19 - This pattern starts with '^', but matches() already matches the whole string
+    help: Pass partial=true for a prefix match, or drop the '^'.
+  [hint] RAD40029 @ 5:19 - This pattern starts with '^', but matches() already matches the whole string
+    help: Pass partial=true for a prefix match, or drop the '^'.
+
+### TITLE ###
+PatternsThatStillMeanWhatTheySayStayQuiet
+### DESCRIPTION ###
+An end anchor, a swallowing tail, (?m), partial=true, a computed partial, an
+interpolated pattern, and a pattern with no '^' all work as written.
+### INPUT ###
+line = "# heading"
+p = true
+x = "#"
+a = matches(line, r"^#.*$")
+b = matches(line, r"^(# heading|other)$")
+c = matches(line, r"^#.*")
+d = matches(line, r"(?m)^#")
+e = matches(line, r"^#", partial=true)
+f = matches(line, r"^#", partial=p)
+g = matches(line, "^{x}")
+h = matches(line, r"#.*")
+i = matches(line, r"^# heading\z")
+### CHECK ###
+# Identifier types
+  line @ 1:1 -> <no-type>
+  p @ 2:1 -> <no-type>
+  x @ 3:1 -> <no-type>
+  a @ 4:1 -> <no-type>
+  matches @ 4:5 -> dynamic
+  line @ 4:13 -> str
+  b @ 5:1 -> <no-type>
+  matches @ 5:5 -> dynamic
+  line @ 5:13 -> str
+  c @ 6:1 -> <no-type>
+  matches @ 6:5 -> dynamic
+  line @ 6:13 -> str
+  d @ 7:1 -> <no-type>
+  matches @ 7:5 -> dynamic
+  line @ 7:13 -> str
+  e @ 8:1 -> <no-type>
+  matches @ 8:5 -> dynamic
+  line @ 8:13 -> str
+  f @ 9:1 -> <no-type>
+  matches @ 9:5 -> dynamic
+  line @ 9:13 -> str
+  p @ 9:34 -> bool
+  g @ 10:1 -> <no-type>
+  matches @ 10:5 -> dynamic
+  line @ 10:13 -> str
+  x @ 10:22 -> <no-type>
+  h @ 11:1 -> <no-type>
+  matches @ 11:5 -> dynamic
+  line @ 11:13 -> str
+  i @ 12:1 -> <no-type>
+  matches @ 12:5 -> dynamic
+  line @ 12:13 -> str
+
+# Symbol types
+  a (local): bool
+  b (local): bool
+  c (local): bool
+  d (local): bool
+  e (local): bool
+  f (local): bool
+  g (local): bool
+  h (local): bool
+  i (local): bool
+  line (local): str
+  p (local): bool
+  x (local): str
+
+# Diagnostics
+  (none)
+
+### TITLE ###
+UserFunctionNamedMatchesIsNotTheBuiltin
+### INPUT ###
+fn matches(s, p):
+    return true
+a = matches("x", "^x")
+### CHECK ###
+# Identifier types
+  a @ 3:1 -> <no-type>
+  matches @ 3:5 -> fn(any, any) -> bool
+
+# Symbol types
+  a (local): bool
+  matches (fn): fn(any, any) -> bool
+
+# Diagnostics
+  (none)
