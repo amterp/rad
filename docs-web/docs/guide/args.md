@@ -459,6 +459,8 @@ If a user gives an input which doesn't meet one of the listed constraints, Rad w
 
 2. The usage string.
 
+A default has to satisfy its own arg's constraints too. If it doesn't, `rad check` reports it as an error, since a user who typed that same value would be rejected.
+
 ### Enums
 
 If you have a string argument where you really only want to accept some limited number of known values, you can use an **enum constraint**.
