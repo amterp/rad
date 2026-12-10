@@ -3541,6 +3541,58 @@ has no meaning at all. There's no version of them worth keeping working.
 - `rad docs RAD40025` - using a command as a value with no accessor
 - `rad docs guide/shell-commands` - the three command forms
 
+### RAD40027: Default Breaks Its Own Constraint
+
+An arg's default value fails a constraint declared on that same arg.
+
+```rad
+args:
+    start str = ""
+    start regex r"^[0-9]{2}$"   // Error: "" isn't two digits
+```
+
+#### How to Fix
+
+Make the two agree. Either pick a default the constraint accepts:
+
+```rad
+args:
+    start str = "00"
+    start regex r"^[0-9]{2}$"
+```
+
+or relax the constraint so the default fits. For an "unset" default, an optional
+arg is often what you meant:
+
+```rad
+args:
+    start str?
+    start regex r"^[0-9]{2}$"
+```
+
+Every constraint is checked the same way: `enum` and `regex` on a `str` default,
+`range` on an `int` or `float` default, and `len` on how many values a list
+default holds. A list default is checked element by element, like values passed
+on the command line.
+
+#### Why This Is an Error
+
+For `enum` and `regex`, Rad validates the default when it registers the arg, so
+the script fails on every run - `--help` included - before any of its code runs.
+
+A `range` or `len` default isn't validated at registration, so the script runs
+with it. But a user who typed that same value would be rejected, which means the
+constraint doesn't describe what the script actually accepts. Either the default
+or the constraint is wrong.
+
+A `regex` that doesn't compile is reported as RAD20024, the same code the
+runtime uses.
+
+#### See Also
+
+- `rad docs guide/args` - declaring args and their constraints
+- `rad docs RAD40024` - a constraint that doesn't fit the arg's type
+
 ### RAD40032: Constraint Names an Undeclared Arg
 
 A `requires` or `excludes` constraint names an arg that the script never

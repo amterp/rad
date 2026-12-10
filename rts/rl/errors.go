@@ -149,6 +149,7 @@ const (
 	ErrConstraintTypeMismatch           Error = "40024"
 	ErrShellExprNoAccessor              Error = "40025"
 	ErrShellPostfixNotAccessor          Error = "40026"
+	ErrArgDefaultViolatesConstraint     Error = "40027"
 	ErrUndeclaredConstraintArg          Error = "40032"
 )
 
