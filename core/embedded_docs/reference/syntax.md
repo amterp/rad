@@ -268,7 +268,12 @@ pattern = r"\d{4}"     // \d{4}   -- or use a raw string
 ```
 
 Rad warns (`RAD40017`) when an interpolation holds a literal, since that is
-almost always this mistake.
+almost always this mistake. A literal with a format spec, like
+`"{'Name':<10}"`, is exempt, because the spec is the point.
+
+A format spec can't start with whitespace: `"{x: <3}"` and `'{"id": 2}'`
+are syntax errors (`RAD10001`). For JSON-like text, escape the brace
+(`'\{"id": 2}'`) or use a raw string.
 
 Exemption 2 is deliberately narrow. `"{name"` stays an error rather than
 printing itself, because a forgotten closing brace should be loud.
