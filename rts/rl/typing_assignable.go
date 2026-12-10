@@ -369,6 +369,17 @@ func (t *TypingListT) IsAssignableFrom(other TypingT) bool {
 	if _, ok := other.(*TypingAnyListT); ok {
 		return true
 	}
+	// A tuple is a list at runtime, so [T1, T2] flows into U[] whenever every
+	// position is assignable to U. This lets typed list targets accept fixed-row
+	// results such as zip(a, b) -> [int, int][] flowing into int[][].
+	if tup, ok := other.(*TypingTupleT); ok {
+		for _, elem := range tup.types {
+			if !IsAssignable(t.elem, elem) {
+				return false
+			}
+		}
+		return true
+	}
 	o, ok := other.(*TypingListT)
 	if !ok {
 		return false
