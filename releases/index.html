@@ -2377,6 +2377,37 @@
 <p>All Rad releases. Newest first.</p>
 <hr />
 <h2 id="v0130-2026-12-13"><a href="https://github.com/amterp/rad/releases/tag/v0.13.0">v0.13.0</a> - 2026-12-13<a class="headerlink" href="#v0130-2026-12-13" title="Permanent link">&para;</a></h2>
+<p>v0.13.0 has no breaking language changes. It adds <code>query=</code> and <code>timeout=</code> to the HTTP functions, three new builtins (<code>url_encode</code>, <code>set_env</code>, <code>unset_env</code>), wider <code>parse_date()</code> support, new <code>rad check</code> diagnostics, and a sweep of runtime correctness fixes.</p>
+<p><strong>✨ Highlights</strong></p>
+<p><strong>HTTP requests gain <code>query=</code> and <code>timeout=</code>, and keep your <code>Content-Type</code>.</strong> All nine <code>http_*</code> functions now accept <code>query</code> (a map of parameters, encoded and appended in order, with list values repeating the key) and <code>timeout</code> (seconds as a number, or a duration string like <code>"500ms"</code> or <code>"2s"</code>, returning <code>{success: false, error: ...}</code> on expiry). Passing <code>headers=</code> alongside <code>json=</code> also keeps the automatic <code>Content-Type: application/json</code> header unless your headers already set one.</p>
+<div class="highlight"><pre><span></span><code>r = http_get(
+    "https://api.example.com/issues",
+    query={"state": "open", "label": ["bug", "cli"]},
+    timeout="5s",
+)
+</code></pre></div>
+<p><strong>Three new builtins, and wider <code>parse_date()</code>.</strong></p>
+<ul>
+<li><code>url_encode()</code> - percent-encodes a string for URLs (<code>%20</code> for spaces), without being double-encoded when passed to <code>http_*</code></li>
+<li><code>set_env()</code> and <code>unset_env()</code> - set or remove environment variables for the rest of the script and any commands it runs</li>
+</ul>
+<p><code>parse_date()</code> now auto-detects datetimes without seconds (<code>2026-03-22 14:30</code>), colonless UTC offsets like <code>+0000</code> / <code>-0500</code> (as Jira emits), and bare times of day (<code>14:30</code>, resolved against today). Custom formats also gain the <code>ZZ</code> token for colonless offsets.</p>
+<p><strong>Safer runtime behavior and exact 64-bit integers.</strong></p>
+<ul>
+<li>List slices and concatenation (<code>a[:2] + b</code>, <code>b = a[:2]; b[0] = "z"</code>) copy their storage instead of mutating the original list.</li>
+<li>Deleting keys from a map while looping over it skips deleted keys cleanly instead of duplicating entries or crashing.</li>
+<li>Circular lists and maps print as <code>[...]</code> / <code>{...}</code>, compare safely with <code>==</code> and <code>in</code>, and fail cleanly with <code>RAD20050</code> when serialized to JSON. Runaway recursion stops at 10,000 calls with <code>RAD20051</code> and elides the middle of deep stacks.</li>
+<li>Math builtins (<code>min</code>, <code>max</code>, <code>sum</code>, <code>clamp</code>, <code>round</code>, <code>floor</code>, <code>ceil</code>) and <code>rad</code> block JSON paths preserve full 64-bit integer precision above 2^53.</li>
+<li><code>print_err()</code> prints literal <code>%</code> characters verbatim, <code>zip(..., fill=null)</code> pads with <code>null</code> instead of truncating (and reports <code>RAD20014</code> with <code>strict=true</code>), JSON paths meeting <code>null</code> report a <code>RAD30001</code> type error, and missing <code>HOME</code> / <code>RAD_HOME</code> exits cleanly instead of panicking.</li>
+</ul>
+<p><strong>Sharper <code>rad check</code>, <code>rad fmt</code>, and CLI fixes.</strong></p>
+<ul>
+<li><code>rad check</code> catches arg defaults that break their own constraint (<code>RAD40027</code>), whole-string shell interpolations like <code>$`{cmd}`</code> (<code>RAD40028</code>), <code>matches()</code> patterns starting with <code>^</code> without <code>partial=true</code> (<code>RAD40029</code>), impossible <code>for</code> loop unpacks (<code>RAD40030</code>/<code>RAD40031</code>), undeclared args in <code>requires</code>/<code>excludes</code> constraints (<code>RAD40032</code>), doubled-backslash <code>split()</code>/<code>replace()</code> patterns like <code>'\\n'</code> (<code>RAD40016</code>), and whitespace after a format-spec <code>:</code> (<code>RAD10001</code>, e.g. <code>'{"id": 2}'</code> or <code>'{x: &gt;3}'</code>).</li>
+<li>Fewer false positives: <code>RAD40017</code> skips formatted literals like <code>"{'Name':&lt;10}"</code>, <code>--strict</code> (<code>RAD30011</code>) skips provably safe calls like <code>round(x)</code> and <code>clamp(x, 0, 10)</code>, and nested syntax errors collapse to one diagnostic.</li>
+<li><code>rad fmt</code> formats top-level multi-value assignments (<code>a, b = 1, 2</code>) cleanly and explains why a skipped file wasn't formatted.</li>
+<li><code>--mock-response</code> is repeatable again (first matching pattern wins) and splits on the last colon so URLs with ports and Windows paths both work. Relational constraints (<code>requires</code>/<code>excludes</code>/<code>mutually</code>) now resolve renamed args across top-level and <code>command</code> blocks.</li>
+</ul>
+<p>See the full list of commits below. Don't hesitate to ask questions or raise issues!</p>
 <ul>
 <li>feat(check): hint when a matches() pattern starts with '^' but not '$' (<a href="https://github.com/amterp/rad/commit/c0c203f3">c0c203f3</a>)</li>
 <li>feat(check): report arg defaults that break their own constraint (<a href="https://github.com/amterp/rad/commit/3eb66d36">3eb66d36</a>)</li>
