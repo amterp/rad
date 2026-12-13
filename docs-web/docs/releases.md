@@ -8,6 +8,43 @@ All Rad releases. Newest first.
 
 ---
 
+## [v0.13.0](https://github.com/amterp/rad/releases/tag/v0.13.0) - 2026-12-13
+
+- feat(check): hint when a matches() pattern starts with '^' but not '$' ([c0c203f3](https://github.com/amterp/rad/commit/c0c203f3))
+- feat(check): report arg defaults that break their own constraint ([3eb66d36](https://github.com/amterp/rad/commit/3eb66d36))
+- feat(check): report for loops that cannot unpack their elements ([d56381ac](https://github.com/amterp/rad/commit/d56381ac))
+- feat(check): warn when a shell command is one string interpolation ([af2f2833](https://github.com/amterp/rad/commit/af2f2833))
+- feat: add query= to the http functions ([92446742](https://github.com/amterp/rad/commit/92446742))
+- feat: add set_env and unset_env ([2afff423](https://github.com/amterp/rad/commit/2afff423))
+- feat: add timeout= to the http functions ([636b03b3](https://github.com/amterp/rad/commit/636b03b3))
+- feat: add url_encode for building URLs by hand ([708aa782](https://github.com/amterp/rad/commit/708aa782))
+- feat: widen the date formats parse_date accepts ([7ac27b77](https://github.com/amterp/rad/commit/7ac27b77))
+- fix(args): resolve renamed args in relational constraints ([57cec6ab](https://github.com/amterp/rad/commit/57cec6ab))
+- fix(check): allow tuples to assign to matching typed list targets ([b8208ac3](https://github.com/amterp/rad/commit/b8208ac3))
+- fix(check): don't flag builtin calls that provably can't fail ([61832980](https://github.com/amterp/rad/commit/61832980))
+- fix(check): report one diagnostic per nested syntax error ([77afe001](https://github.com/amterp/rad/commit/77afe001))
+- fix(check): report whitespace after a format colon instead of panicking ([ceebdfd0](https://github.com/amterp/rad/commit/ceebdfd0))
+- fix(check): skip RAD40017 when the literal carries a format spec ([2e7ef29f](https://github.com/amterp/rad/commit/2e7ef29f))
+- fix(check): warn on doubled-backslash split patterns like '\\n' ([63b8bdc7](https://github.com/amterp/rad/commit/63b8bdc7))
+- fix(cli): make --mock-response repeatable and split on last colon ([8469873e](https://github.com/amterp/rad/commit/8469873e))
+- fix(docs): keep wrapped parameter descriptions in rad docs ([f34ec4fb](https://github.com/amterp/rad/commit/f34ec4fb))
+- fix(docs): render code spans that contain backticks ([54a4f170](https://github.com/amterp/rad/commit/54a4f170))
+- fix(fmt): format multi-value assignments and say why a file is skipped ([77e4f094](https://github.com/amterp/rad/commit/77e4f094))
+- fix(funcs): keep ints above 2^53 exact in math builtins ([69e6aff9](https://github.com/amterp/rad/commit/69e6aff9))
+- fix(http): stringify scalar query keys instead of hard-exiting ([87531219](https://github.com/amterp/rad/commit/87531219))
+- fix(rad): keep JSON ints above 2^53 exact in rad blocks ([9e966956](https://github.com/amterp/rad/commit/9e966956))
+- fix: exit cleanly when rad cannot find a home directory ([e96e5abb](https://github.com/amterp/rad/commit/e96e5abb))
+- fix: handle circular lists and maps without crashing ([98638cfb](https://github.com/amterp/rad/commit/98638cfb))
+- fix: iterate a key snapshot when looping over a map ([dbcb7d05](https://github.com/amterp/rad/commit/dbcb7d05))
+- fix: keep the json Content-Type when http headers are given ([02a5896c](https://github.com/amterp/rad/commit/02a5896c))
+- fix: pad with null when zip is given fill=null ([8379ae71](https://github.com/amterp/rad/commit/8379ae71))
+- fix: print literal percent signs in print_err ([49aea33c](https://github.com/amterp/rad/commit/49aea33c))
+- fix: report null partway through a json path as a type error ([7c23c5db](https://github.com/amterp/rad/commit/7c23c5db))
+- fix: stop list slicing and concatenation from aliasing operands ([1ab8b284](https://github.com/amterp/rad/commit/1ab8b284))
+- fix: stop runaway recursion with an error instead of a crash ([46c07780](https://github.com/amterp/rad/commit/46c07780))
+
+---
+
 ## [v0.12.1](https://github.com/amterp/rad/releases/tag/v0.12.1) - 2026-08-18
 
 - ci: reject commit subjects that break the release notes ([8f3f32a0](https://github.com/amterp/rad/commit/8f3f32a0))
