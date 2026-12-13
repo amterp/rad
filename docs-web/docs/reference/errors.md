@@ -1407,8 +1407,7 @@ As a workaround, try restructuring the problematic code - sometimes a different 
 
 ### RAD20043: Failed to Parse Duration
 
-A string passed to `parse_duration`, or as the `timeout` of an `http_*` function, could not be
-interpreted as a valid duration.
+A string passed to `parse_duration`, or as the `timeout` of an `http_*` function, could not be interpreted as a valid duration.
 
 #### Example
 
@@ -1891,12 +1890,12 @@ rad greet.rad --name world
 
 ### RAD20050: Circular Data Cannot Become JSON
 
-A list or map contains itself, directly or through other lists and maps, and
-something tried to turn it into JSON. JSON has no way to refer back to a value
-it already holds, so circular data has no JSON form.
+A list or map contains itself, directly or through other lists and maps, and something tried to
+turn it into JSON. JSON has no way to refer back to a value it already holds, so circular data
+has no JSON form.
 
-`to_json`, `pprint`, the `json=` argument of the `http_*` functions, saving
-stash state, and `rad` blocks over a list or map all convert to JSON.
+`to_json`, `pprint`, the `json=` argument of the `http_*` functions, saving stash state, and `rad`
+blocks over a list or map all convert to JSON.
 
 #### Example
 
@@ -1915,8 +1914,8 @@ print(to_json(node))
 
 #### How to Fix
 
-Store something that identifies the other value, such as its name or index,
-instead of the value itself:
+Store something that identifies the other value, such as its name or index, instead of the value
+itself:
 
 ```rad
 nodes = {"root": {"name": "root", "parent": null}}
@@ -1927,9 +1926,8 @@ print(to_json(nodes))
 
 ### RAD20051: Maximum Call Depth Exceeded
 
-A chain of function calls went more than 10,000 calls deep without returning.
-This almost always means a recursive function never reaches the case that
-stops it.
+A chain of function calls went more than 10,000 calls deep without returning. This almost always
+means a recursive function never reaches the case that stops it.
 
 #### Example
 
@@ -1941,9 +1939,8 @@ fn countdown(n):
 countdown(3)
 ```
 
-The error's stack shows the most recent calls first, so the function that
-keeps calling itself is usually at the top. The middle of a deep stack is
-left out.
+The error's stack shows the most recent calls first, so the function that keeps calling itself is
+usually at the top. The middle of a deep stack is left out.
 
 #### How to Fix
 
@@ -1959,11 +1956,11 @@ fn countdown(n):
 countdown(3)
 ```
 
-Two functions that call each other (`a` calls `b`, `b` calls `a`) need the
-same: some path through one of them has to return.
+Two functions that call each other (`a` calls `b`, `b` calls `a`) need the same: some path through
+one of them has to return.
 
-If the recursion is correct but genuinely needs to go deeper than 10,000
-calls, rewrite it as a loop:
+If the recursion is correct but genuinely needs to go deeper than 10,000 calls, rewrite it as a
+loop:
 
 ```rad
 n = 20000
@@ -3561,8 +3558,8 @@ args:
     start regex r"^[0-9]{2}$"
 ```
 
-or relax the constraint so the default fits. For an "unset" default, an optional
-arg is often what you meant:
+or relax the constraint so the default fits. For an "unset" default, an optional arg is often what
+you meant:
 
 ```rad
 args:
@@ -3570,23 +3567,20 @@ args:
     start regex r"^[0-9]{2}$"
 ```
 
-Every constraint is checked the same way: `enum` and `regex` on a `str` default,
-`range` on an `int` or `float` default, and `len` on how many values a list
-default holds. A list default is checked element by element, like values passed
-on the command line.
+Every constraint is checked the same way: `enum` and `regex` on a `str` default, `range` on an
+`int` or `float` default, and `len` on how many values a list default holds. A list default is
+checked element by element, like values passed on the command line.
 
 #### Why This Is an Error
 
-For `enum` and `regex`, Rad validates the default when it registers the arg, so
-the script fails on every run - `--help` included - before any of its code runs.
+For `enum` and `regex`, Rad validates the default when it registers the arg, so the script fails on
+every run - `--help` included - before any of its code runs.
 
-A `range` or `len` default isn't validated at registration, so the script runs
-with it. But a user who typed that same value would be rejected, which means the
-constraint doesn't describe what the script actually accepts. Either the default
-or the constraint is wrong.
+A `range` or `len` default isn't validated at registration, so the script runs with it. But a user
+who typed that same value would be rejected, which means the constraint doesn't describe what the
+script actually accepts. Either the default or the constraint is wrong.
 
-A `regex` that doesn't compile is reported as RAD20024, the same code the
-runtime uses.
+A `regex` that doesn't compile is reported as RAD20024, the same code the runtime uses.
 
 #### See Also
 
@@ -3595,17 +3589,16 @@ runtime uses.
 
 ### RAD40028: Shell Command Is One Interpolation
 
-A shell command's whole body is a single string variable, so the string runs as
-one quoted word instead of as a command line.
+A shell command's whole body is a single string variable, so the string runs as one quoted word
+instead of as a command line.
 
 ```rad
 cmd = "echo hi there"
 $`{cmd}`   // looks for a program named "echo hi there", exits 127
 ```
 
-Rad quotes every interpolated value as one argument, which is what keeps a path
-with spaces in one piece. When the interpolation is the whole command, that one
-argument is the program name.
+Rad quotes every interpolated value as one argument, which is what keeps a path with spaces in one
+piece. When the interpolation is the whole command, that one argument is the program name.
 
 #### How to Fix
 
@@ -3616,9 +3609,9 @@ cmd = "echo hi there"
 $cmd
 ```
 
-`$cmd` hands the string to the shell as written, so it splits into words the way
-the command line would. For a command assembled from parts, a list is safer,
-since each element stays one argument however many spaces it holds:
+`$cmd` hands the string to the shell as written, so it splits into words the way the command line
+would. For a command assembled from parts, a list is safer, since each element stays one argument
+however many spaces it holds:
 
 ```rad
 path = "my file.txt"
@@ -3628,27 +3621,27 @@ $cmd
 
 #### Ignore It When
 
-The variable always holds a single word with no spaces, such as `editor =
-"vim"`. `` $`{editor}` `` runs fine then, which is why this is a warning and not
-an error - but `$editor` works too and keeps working if the value grows a flag.
+The variable always holds a single word with no spaces, such as `editor = "vim"`. `` $`{editor}` ``
+runs fine then, which is why this is a warning and not an error - but `$editor` works too and
+keeps working if the value grows a flag.
 
-A list variable never triggers this: `` $`{argv}` `` expands to one argument per
-element, which is the right way to run an argv list.
+A list variable never triggers this: `` $`{argv}` `` expands to one argument per element, which is
+the right way to run an argv list.
 
 See `rad docs migrations/v0.12` for the quoting change behind this.
 
 ### RAD40029: matches() Pattern Starts With `^`
 
-`matches()` checks the whole string by default, so a pattern that starts with `^`
-but has an open end usually means a prefix search that forgot `partial=true`.
+`matches()` checks the whole string by default, so a pattern that starts with `^` but has an open
+end usually means a prefix search that forgot `partial=true`.
 
 ```rad
 line = "# Heading"
 matches(line, r"^#{1,6}\s")   // false: the pattern must cover the whole line
 ```
 
-`matches()` wraps the pattern as `^(?:pattern)$`, so the `^` you wrote adds
-nothing, and `#{1,6}\s` has to match all of `"# Heading"` - which it doesn't.
+`matches()` wraps the pattern as `^(?:pattern)$`, so the `^` you wrote adds nothing, and
+`#{1,6}\s` has to match all of `"# Heading"` - which it doesn't.
 
 #### How to Fix
 
@@ -3668,18 +3661,16 @@ matches(code, r"\d+")   // true
 
 #### Ignore It When
 
-The pattern already covers the whole string and the `^` is only redundant, as in
-`r"^\d+"` checked against `"42"`. That call works; this is a hint, not a
-warning, for exactly that reason.
+The pattern already covers the whole string and the `^` is only redundant, as in `r"^\d+"` checked
+against `"42"`. That call works; this is a hint, not a warning, for exactly that reason.
 
-The hint stays quiet when the pattern ends in `$`, `\z`, `.*` or `.+`, when it
-uses the `(?m)` flag, and when `partial` is anything other than a literal
-`false`.
+The hint stays quiet when the pattern ends in `$`, `\z`, `.*` or `.+`, when it uses the `(?m)`
+flag, and when `partial` is anything other than a literal `false`.
 
 ### RAD40030: Loop Unpacks Plain Values
 
-A `for` loop names two or more variables, but each element it iterates is a
-single value, so there is nothing to unpack.
+A `for` loop names two or more variables, but each element it iterates is a single value, so there
+is nothing to unpack.
 
 ```rad
 names = ["alice", "bob"]
@@ -3687,14 +3678,14 @@ for i, name in names:   // Error: each element is one str
     print(i, name)
 ```
 
-With several loop variables, Rad unpacks each element as a list across them, as
-in `for name, age in [["alice", 30]]`. A string, number or map element can't be
-split that way, and the loop fails on its first iteration.
+With several loop variables, Rad unpacks each element as a list across them, as in
+`for name, age in [["alice", 30]]`. A string, number or map element can't be split that way, and
+the loop fails on its first iteration.
 
 #### How to Fix
 
-The example above is the index-first loop Rad used before v0.7. To get the index
-now, name the loop context with `with` and read `idx` from it:
+The example above is the index-first loop Rad used before v0.7. To get the index now, name the
+loop context with `with` and read `idx` from it:
 
 ```rad
 names = ["alice", "bob"]
@@ -3702,8 +3693,7 @@ for name in names with loop:
     print(loop.idx, name)
 ```
 
-If the elements are maps and you meant to read two fields, take one variable and
-index into it:
+If the elements are maps and you meant to read two fields, take one variable and index into it:
 
 ```rad
 people = [{"name": "alice", "age": 30}]
@@ -3718,8 +3708,8 @@ for person in people:
 
 ### RAD40031: Loop Unpacks More Values Than Each Element Has
 
-A `for` loop names more variables than each element holds, so the loop fails on
-its first iteration.
+A `for` loop names more variables than each element holds, so the loop fails on its first
+iteration.
 
 ```rad
 names = ["alice", "bob"]
@@ -3728,13 +3718,12 @@ for name, age, city in zip(names, ages):   // Error: each row has 2 values
     print(name, age, city)
 ```
 
-Each element is unpacked across the loop variables in order, and it needs at
-least one value per variable. Extra values are fine; too few are not. `zip`
-returns one value per list it was given, and a list of list literals has a known
-length too.
+Each element is unpacked across the loop variables in order, and it needs at least one value per
+variable. Extra values are fine; too few are not. `zip` returns one value per list it was given,
+and a list of list literals has a known length too.
 
-A map loop is a special case: it yields a key and a value, so it takes one or
-two variables, never three.
+A map loop is a special case: it yields a key and a value, so it takes one or two variables, never
+three.
 
 #### How to Fix
 
@@ -3755,8 +3744,8 @@ or add the missing data to the rows, such as a third list to `zip`.
 
 ### RAD40032: Constraint Names an Undeclared Arg
 
-A `requires` or `excludes` constraint names an arg that the script never
-declared, usually because of a typo.
+A `requires` or `excludes` constraint names an arg that the script never declared, usually because
+of a typo.
 
 ```rad
 args:
@@ -3776,8 +3765,7 @@ args:
     since excludes until
 ```
 
-A renamed arg can be named by the name the script uses or by its flag name, so
-both of these work:
+A renamed arg can be named by the name the script uses or by its flag name, so both of these work:
 
 ```rad
 args:
@@ -3787,9 +3775,8 @@ args:
     since excludes from     // the flag name, --from
 ```
 
-Inside a `command` block, a constraint can name the command's own args, the
-args of the commands it sits inside, and the top-level `args:`. It can't name
-args that belong to a sibling command.
+Inside a `command` block, a constraint can name the command's own args, the args of the commands it
+sits inside, and the top-level `args:`. It can't name args that belong to a sibling command.
 
 #### See Also
 

@@ -1791,8 +1791,7 @@ JSON: strings are escaped and quoted, including top-level ones. HTML characters
 
 Map keys are currently emitted in alphabetical order, not insertion order.
 
-A list or map that contains itself has no JSON form and stops the script with
-RAD20050.
+A list or map that contains itself has no JSON form and stops the script with RAD20050.
 
 See also: `parse_json`, `pprint`
 
@@ -2915,11 +2914,11 @@ time = parse_date("bad input") catch:
 
 - `YYYY-MM-DD` (e.g., `2026-03-22`)
 - `YYYY-MM-DDTHH:mm:ss` (e.g., `2026-03-22T14:30:00`)
-- `YYYY-MM-DDTHH:mm:ssZ` or with offset, with or without a colon (e.g., `2026-03-22T14:30:00+05:00`,
-  `2026-03-22T14:30:00+0500`)
+- `YYYY-MM-DDTHH:mm:ssZ` or with an offset, with or without a colon
+  (e.g., `2026-03-22T14:30:00+05:00`, `2026-03-22T14:30:00+0500`)
 - `YYYY-MM-DD HH:mm:ss` (space-separated)
-- All of the above with optional fractional seconds (e.g., `.123456`), or without seconds (e.g.,
-  `2026-03-22 14:30`)
+- All of the above with optional fractional seconds (e.g., `.123456`), or without seconds
+  (e.g., `2026-03-22 14:30`)
 - `HH:mm` or `HH:mm:ss` alone (e.g., `14:30`), meaning that time today in the `tz` timezone
 
 **Format tokens** (for the `format` parameter):
