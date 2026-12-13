@@ -19,7 +19,7 @@ jobs:
         run: |
           brew tap amterp/rad
           brew trust amterp/rad
-      - uses: dawidd6/action-homebrew-bump-formula@v7
+      - uses: dawidd6/action-homebrew-bump-formula@v11
         with:
           token: ${{ secrets.HOMEBREW_GITHUB_API_TOKEN }}
           formula: rad
