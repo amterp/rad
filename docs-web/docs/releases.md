@@ -10,6 +10,44 @@ All Rad releases. Newest first.
 
 ## [v0.13.0](https://github.com/amterp/rad/releases/tag/v0.13.0) - 2026-12-13
 
+v0.13.0 has no breaking language changes. It adds `query=` and `timeout=` to the HTTP functions, three new builtins (`url_encode`, `set_env`, `unset_env`), wider `parse_date()` support, new `rad check` diagnostics, and a sweep of runtime correctness fixes.
+
+**✨ Highlights**
+
+**HTTP requests gain `query=` and `timeout=`, and keep your `Content-Type`.** All nine `http_*` functions now accept `query` (a map of parameters, encoded and appended in order, with list values repeating the key) and `timeout` (seconds as a number, or a duration string like `"500ms"` or `"2s"`, returning `{success: false, error: ...}` on expiry). Passing `headers=` alongside `json=` also keeps the automatic `Content-Type: application/json` header unless your headers already set one.
+
+```rad
+r = http_get(
+    "https://api.example.com/issues",
+    query={"state": "open", "label": ["bug", "cli"]},
+    timeout="5s",
+)
+```
+
+**Three new builtins, and wider `parse_date()`.**
+
+- `url_encode()` - percent-encodes a string for URLs (`%20` for spaces), without being double-encoded when passed to `http_*`
+- `set_env()` and `unset_env()` - set or remove environment variables for the rest of the script and any commands it runs
+
+`parse_date()` now auto-detects datetimes without seconds (`2026-03-22 14:30`), colonless UTC offsets like `+0000` / `-0500` (as Jira emits), and bare times of day (`14:30`, resolved against today). Custom formats also gain the `ZZ` token for colonless offsets.
+
+**Safer runtime behavior and exact 64-bit integers.**
+
+- List slices and concatenation (`a[:2] + b`, `b = a[:2]; b[0] = "z"`) copy their storage instead of mutating the original list.
+- Deleting keys from a map while looping over it skips deleted keys cleanly instead of duplicating entries or crashing.
+- Circular lists and maps print as `[...]` / `{...}`, compare safely with `==` and `in`, and fail cleanly with `RAD20050` when serialized to JSON. Runaway recursion stops at 10,000 calls with `RAD20051` and elides the middle of deep stacks.
+- Math builtins (`min`, `max`, `sum`, `clamp`, `round`, `floor`, `ceil`) and `rad` block JSON paths preserve full 64-bit integer precision above 2^53.
+- `print_err()` prints literal `%` characters verbatim, `zip(..., fill=null)` pads with `null` instead of truncating (and reports `RAD20014` with `strict=true`), JSON paths meeting `null` report a `RAD30001` type error, and missing `HOME` / `RAD_HOME` exits cleanly instead of panicking.
+
+**Sharper `rad check`, `rad fmt`, and CLI fixes.**
+
+- `rad check` catches arg defaults that break their own constraint (`RAD40027`), whole-string shell interpolations like `` $`{cmd}` `` (`RAD40028`), `matches()` patterns starting with `^` without `partial=true` (`RAD40029`), impossible `for` loop unpacks (`RAD40030`/`RAD40031`), undeclared args in `requires`/`excludes` constraints (`RAD40032`), doubled-backslash `split()`/`replace()` patterns like `'\\n'` (`RAD40016`), and whitespace after a format-spec `:` (`RAD10001`, e.g. `'{"id": 2}'` or `'{x: >3}'`).
+- Fewer false positives: `RAD40017` skips formatted literals like `"{'Name':<10}"`, `--strict` (`RAD30011`) skips provably safe calls like `round(x)` and `clamp(x, 0, 10)`, and nested syntax errors collapse to one diagnostic.
+- `rad fmt` formats top-level multi-value assignments (`a, b = 1, 2`) cleanly and explains why a skipped file wasn't formatted.
+- `--mock-response` is repeatable again (first matching pattern wins) and splits on the last colon so URLs with ports and Windows paths both work. Relational constraints (`requires`/`excludes`/`mutually`) now resolve renamed args across top-level and `command` blocks.
+
+See the full list of commits below. Don't hesitate to ask questions or raise issues!
+
 - feat(check): hint when a matches() pattern starts with '^' but not '$' ([c0c203f3](https://github.com/amterp/rad/commit/c0c203f3))
 - feat(check): report arg defaults that break their own constraint ([3eb66d36](https://github.com/amterp/rad/commit/3eb66d36))
 - feat(check): report for loops that cannot unpack their elements ([d56381ac](https://github.com/amterp/rad/commit/d56381ac))
