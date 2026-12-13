@@ -1440,6 +1440,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0130-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.13.0 - 2026-12-13
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0121-2026-08-18" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -1903,6 +1914,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#v0130-2026-12-13" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        v0.13.0 - 2026-12-13
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0121-2026-08-18" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2353,6 +2375,42 @@
 
 <h1 id="release-notes">Release Notes<a class="headerlink" href="#release-notes" title="Permanent link">&para;</a></h1>
 <p>All Rad releases. Newest first.</p>
+<hr />
+<h2 id="v0130-2026-12-13"><a href="https://github.com/amterp/rad/releases/tag/v0.13.0">v0.13.0</a> - 2026-12-13<a class="headerlink" href="#v0130-2026-12-13" title="Permanent link">&para;</a></h2>
+<ul>
+<li>feat(check): hint when a matches() pattern starts with '^' but not '$' (<a href="https://github.com/amterp/rad/commit/c0c203f3">c0c203f3</a>)</li>
+<li>feat(check): report arg defaults that break their own constraint (<a href="https://github.com/amterp/rad/commit/3eb66d36">3eb66d36</a>)</li>
+<li>feat(check): report for loops that cannot unpack their elements (<a href="https://github.com/amterp/rad/commit/d56381ac">d56381ac</a>)</li>
+<li>feat(check): warn when a shell command is one string interpolation (<a href="https://github.com/amterp/rad/commit/af2f2833">af2f2833</a>)</li>
+<li>feat: add query= to the http functions (<a href="https://github.com/amterp/rad/commit/92446742">92446742</a>)</li>
+<li>feat: add set_env and unset_env (<a href="https://github.com/amterp/rad/commit/2afff423">2afff423</a>)</li>
+<li>feat: add timeout= to the http functions (<a href="https://github.com/amterp/rad/commit/636b03b3">636b03b3</a>)</li>
+<li>feat: add url_encode for building URLs by hand (<a href="https://github.com/amterp/rad/commit/708aa782">708aa782</a>)</li>
+<li>feat: widen the date formats parse_date accepts (<a href="https://github.com/amterp/rad/commit/7ac27b77">7ac27b77</a>)</li>
+<li>fix(args): resolve renamed args in relational constraints (<a href="https://github.com/amterp/rad/commit/57cec6ab">57cec6ab</a>)</li>
+<li>fix(check): allow tuples to assign to matching typed list targets (<a href="https://github.com/amterp/rad/commit/b8208ac3">b8208ac3</a>)</li>
+<li>fix(check): don't flag builtin calls that provably can't fail (<a href="https://github.com/amterp/rad/commit/61832980">61832980</a>)</li>
+<li>fix(check): report one diagnostic per nested syntax error (<a href="https://github.com/amterp/rad/commit/77afe001">77afe001</a>)</li>
+<li>fix(check): report whitespace after a format colon instead of panicking (<a href="https://github.com/amterp/rad/commit/ceebdfd0">ceebdfd0</a>)</li>
+<li>fix(check): skip RAD40017 when the literal carries a format spec (<a href="https://github.com/amterp/rad/commit/2e7ef29f">2e7ef29f</a>)</li>
+<li>fix(check): warn on doubled-backslash split patterns like '\n' (<a href="https://github.com/amterp/rad/commit/63b8bdc7">63b8bdc7</a>)</li>
+<li>fix(cli): make --mock-response repeatable and split on last colon (<a href="https://github.com/amterp/rad/commit/8469873e">8469873e</a>)</li>
+<li>fix(docs): keep wrapped parameter descriptions in rad docs (<a href="https://github.com/amterp/rad/commit/f34ec4fb">f34ec4fb</a>)</li>
+<li>fix(docs): render code spans that contain backticks (<a href="https://github.com/amterp/rad/commit/54a4f170">54a4f170</a>)</li>
+<li>fix(fmt): format multi-value assignments and say why a file is skipped (<a href="https://github.com/amterp/rad/commit/77e4f094">77e4f094</a>)</li>
+<li>fix(funcs): keep ints above 2^53 exact in math builtins (<a href="https://github.com/amterp/rad/commit/69e6aff9">69e6aff9</a>)</li>
+<li>fix(http): stringify scalar query keys instead of hard-exiting (<a href="https://github.com/amterp/rad/commit/87531219">87531219</a>)</li>
+<li>fix(rad): keep JSON ints above 2^53 exact in rad blocks (<a href="https://github.com/amterp/rad/commit/9e966956">9e966956</a>)</li>
+<li>fix: exit cleanly when rad cannot find a home directory (<a href="https://github.com/amterp/rad/commit/e96e5abb">e96e5abb</a>)</li>
+<li>fix: handle circular lists and maps without crashing (<a href="https://github.com/amterp/rad/commit/98638cfb">98638cfb</a>)</li>
+<li>fix: iterate a key snapshot when looping over a map (<a href="https://github.com/amterp/rad/commit/dbcb7d05">dbcb7d05</a>)</li>
+<li>fix: keep the json Content-Type when http headers are given (<a href="https://github.com/amterp/rad/commit/02a5896c">02a5896c</a>)</li>
+<li>fix: pad with null when zip is given fill=null (<a href="https://github.com/amterp/rad/commit/8379ae71">8379ae71</a>)</li>
+<li>fix: print literal percent signs in print_err (<a href="https://github.com/amterp/rad/commit/49aea33c">49aea33c</a>)</li>
+<li>fix: report null partway through a json path as a type error (<a href="https://github.com/amterp/rad/commit/7c23c5db">7c23c5db</a>)</li>
+<li>fix: stop list slicing and concatenation from aliasing operands (<a href="https://github.com/amterp/rad/commit/1ab8b284">1ab8b284</a>)</li>
+<li>fix: stop runaway recursion with an error instead of a crash (<a href="https://github.com/amterp/rad/commit/46c07780">46c07780</a>)</li>
+</ul>
 <hr />
 <h2 id="v0121-2026-08-18"><a href="https://github.com/amterp/rad/releases/tag/v0.12.1">v0.12.1</a> - 2026-08-18<a class="headerlink" href="#v0121-2026-08-18" title="Permanent link">&para;</a></h2>
 <ul>
