@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -4284,7 +4284,11 @@ interpolation of the number 4, so it produces <code>\d4</code>:</p>
 pattern = r"\d{4}"     // \d{4}   -- or use a raw string
 </code></pre></div>
 <p>Rad warns (<code>RAD40017</code>) when an interpolation holds a literal, since that is
-almost always this mistake.</p>
+almost always this mistake. A literal with a format spec, like
+<code>"{'Name':&lt;10}"</code>, is exempt, because the spec is the point.</p>
+<p>A format spec can't start with whitespace: <code>"{x: &lt;3}"</code> and <code>'{"id": 2}'</code>
+are syntax errors (<code>RAD10001</code>). For JSON-like text, escape the brace
+(<code>'\{"id": 2}'</code>) or use a raw string.</p>
 <p>Exemption 2 is deliberately narrow. <code>"{name"</code> stays an error rather than
 printing itself, because a forgotten closing brace should be loud.</p>
 <p>An interpolation must not open with a same-delimiter string, since <code>"{"</code> is
@@ -4405,7 +4409,7 @@ for item in items with loop:
 
 // Iterate with unpacking (for lists of lists)
 data = [["alice", 25], ["bob", 30], ["charlie", 35]]
-for name, age in data:
+for name, age in data:   // each row needs at least 2 values; extras are ignored
     print(name, age)
 
 // Unpacking WITH context
@@ -4612,6 +4616,8 @@ uppers = [upper(word) for word in words]
 - <code>a mutually requires b</code>
 - <code>a excludes b</code>
 - <code>a mutually excludes b</code></p>
+<p>Constraint names use an arg's script name (<code>from_</code> for <code>from_ "from" str?</code>); the external name is also accepted. In a <code>command</code> block, the right-hand side may also name args of enclosing commands or the top-level <code>args:</code> block (the left-hand side must be an arg declared on that command). A name that matches no arg is a check error (RAD40032).</p>
+<p>A default must satisfy its own arg's <code>enum</code>, <code>regex</code>, <code>range</code> and <code>len</code> constraints; <code>rad check</code> reports one that doesn't (RAD40027).</p>
 <h2 id="script-commands">Script Commands<a class="headerlink" href="#script-commands" title="Permanent link">&para;</a></h2>
 <p>Organize CLI tools around subcommands, like <code>git commit</code> or <code>docker build</code>. The <code>args:</code> and <code>command</code> blocks must appear before any executable code.</p>
 <div class="highlight"><pre><span></span><code>#!/usr/bin/env rad
@@ -5590,10 +5596,10 @@ code, stdout = $`potentially_failing_command` catch:
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

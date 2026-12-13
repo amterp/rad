@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1603,6 +1603,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#url_encode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        url_encode
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -2697,6 +2708,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#set_env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#signal_ignore" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2734,6 +2756,17 @@
     <span class="md-ellipsis">
       
         type_of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unset_env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unset_env
       
     </span>
   </a>
@@ -3570,6 +3603,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#url_encode" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        url_encode
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -4664,6 +4708,17 @@
 </li>
         
           <li class="md-nav__item">
+  <a href="#set_env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        set_env
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#signal_ignore" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -4701,6 +4756,17 @@
     <span class="md-ellipsis">
       
         type_of
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#unset_env" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        unset_env
       
     </span>
   </a>
@@ -5151,7 +5217,7 @@ yellow(42)             // -&gt; "42" wrapped in the yellow escape
 <h2 id="http">HTTP<a class="headerlink" href="#http" title="Permanent link">&para;</a></h2>
 <h3 id="http_connect">http_connect<a class="headerlink" href="#http_connect" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP CONNECT to <code>url</code> and returns the response as a map. Typically used for tunnelling through a proxy.</p>
-<div class="highlight"><pre><span></span><code>http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_connect("https://api.example.com/resource")
 if r.success:
@@ -5166,11 +5232,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_delete">http_delete<a class="headerlink" href="#http_delete" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP DELETE to <code>url</code> and returns the response as a map.</p>
-<div class="highlight"><pre><span></span><code>http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_delete("https://api.example.com/resource")
 if r.success:
@@ -5185,11 +5253,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_get">http_get<a class="headerlink" href="#http_get" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP GET to <code>url</code> and returns the response as a map. See <code>## Notes</code> for the response shape.</p>
-<div class="highlight"><pre><span></span><code>http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_get("https://api.example.com/resource")
 if r.success:
@@ -5204,11 +5274,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_head">http_head<a class="headerlink" href="#http_head" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP HEAD to <code>url</code> and returns the response as a map. The server returns headers without a body; the response map's <code>body</code> is omitted.</p>
-<div class="highlight"><pre><span></span><code>http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_head("https://api.example.com/resource")
 if r.success:
@@ -5223,11 +5295,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_options">http_options<a class="headerlink" href="#http_options" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP OPTIONS request to <code>url</code> and returns the response as a map. Typically used to discover the methods supported by a resource.</p>
-<div class="highlight"><pre><span></span><code>http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_options("https://api.example.com/resource")
 if r.success:
@@ -5242,11 +5316,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_patch">http_patch<a class="headerlink" href="#http_patch" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP PATCH to <code>url</code> and returns the response as a map. Use <code>body</code> for raw payloads or <code>json</code> for automatic JSON serialisation.</p>
-<div class="highlight"><pre><span></span><code>http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_patch("https://api.example.com/resource")
 if r.success:
@@ -5261,11 +5337,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_post">http_post<a class="headerlink" href="#http_post" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP POST to <code>url</code> and returns the response as a map. Use <code>body</code> for raw payloads or <code>json</code> for automatic JSON serialisation.</p>
-<div class="highlight"><pre><span></span><code>http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_post("https://api.example.com/resource")
 if r.success:
@@ -5280,11 +5358,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_put">http_put<a class="headerlink" href="#http_put" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP PUT to <code>url</code> and returns the response as a map. Use <code>body</code> for raw payloads or <code>json</code> for automatic JSON serialisation.</p>
-<div class="highlight"><pre><span></span><code>http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_put("https://api.example.com/resource")
 if r.success:
@@ -5299,11 +5379,13 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
 <h3 id="http_trace">http_trace<a class="headerlink" href="#http_trace" title="Permanent link">&para;</a></h3>
 <p>Sends an HTTP TRACE to <code>url</code> and returns the response as a map. Often disabled at the server for security; expect failures against modern endpoints.</p>
-<div class="highlight"><pre><span></span><code>http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+<div class="highlight"><pre><span></span><code>http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -&gt; { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>r = http_trace("https://api.example.com/resource")
 if r.success:
@@ -5318,8 +5400,25 @@ if r.success:
 <li><code>body?: any</code> - response body, JSON-decoded when possible.</li>
 <li><code>error?: str</code> - error message when <code>success</code> is false.</li>
 </ul>
-<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> when no headers are supplied. The two are mutually exclusive.</p>
+<p><strong>Body vs JSON:</strong> <code>body</code> is sent as-is; <code>json</code> is JSON-serialised and sets <code>Content-Type: application/json</code> unless <code>headers</code> already sets a Content-Type. The two are mutually exclusive.</p>
+<p><strong>Query:</strong> <code>query</code> adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in <code>url</code> (before a <code>#fragment</code>). Values may be <code>str</code>, <code>int</code>, <code>float</code> or <code>bool</code>, or a list of those, which repeats the key: <code>query={"tag": ["a", "b"]}</code> sends <code>?tag=a&amp;tag=b</code>.</p>
+<p><strong>Timeout:</strong> <code>timeout</code> limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as <code>sleep</code> (<code>"500ms"</code>, <code>"1.5s"</code>, <code>"2m"</code>). When it runs out, the call returns the usual failure map, with <code>success</code> false and an <code>error</code> such as <code>"Request timed out after 2s"</code>. Without <code>timeout</code>, a request waits as long as the server takes. A timeout must be positive.</p>
 <p><strong>Insecure:</strong> pass <code>insecure=true</code> to skip TLS certificate verification.</p>
+<h3 id="url_encode">url_encode<a class="headerlink" href="#url_encode" title="Permanent link">&para;</a></h3>
+<p>Percent-encodes a string so it can be placed in a URL as a query key or value.</p>
+<div class="highlight"><pre><span></span><code>url_encode(_s: str) -&gt; str
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>url_encode("a b&amp;c")              // -&gt; "a%20b%26c"
+url_encode("x=1/2?")             // -&gt; "x%3D1%2F2%3F"
+url_encode("café")               // -&gt; "caf%C3%A9"
+
+url = "https://api.example.com/search?q={url_encode('rock &amp; roll')}"
+</code></pre></div>
+<p>Every character except letters, digits and <code>-</code>, <code>_</code>, <code>.</code>, <code>~</code> is encoded, including <code>/</code>, <code>&amp;</code>, <code>=</code>,
+<code>?</code>, <code>#</code> and <code>+</code>. Spaces become <code>%20</code>, not <code>+</code>.</p>
+<p>A URL built with <code>url_encode</code> is safe to pass to the <code>http_*</code> functions: they leave
+already-encoded values as they are rather than encoding them twice. For query parameters,
+the <code>http_*</code> functions' <code>query</code> argument does this encoding for you.</p>
 <h2 id="io">IO<a class="headerlink" href="#io" title="Permanent link">&para;</a></h2>
 <h3 id="base_name">base_name<a class="headerlink" href="#base_name" title="Permanent link">&para;</a></h3>
 <p>Returns the last element of a path.</p>
@@ -5851,6 +5950,7 @@ zip([1, 2, 3, 4], ["a", "b"])             // -&gt; [[1, "a"], [2, "b"]]
 
 // With fill value for unequal lengths
 zip([1, 2, 3, 4], ["a", "b"], fill="-")   // -&gt; [[1, "a"], [2, "b"], [3, "-"], [4, "-"]]
+zip([1, 2, 3], ["a"], fill=null)        // -&gt; [[1, "a"], [2, null], [3, null]]
 
 // Strict mode (errors on length mismatch)  
 zip([1, 2, 3], ["a", "b"], strict=true)   // -&gt; Error: Lists must have the same length
@@ -5884,6 +5984,7 @@ zip([1, 2, 3], ["a", "b"], strict=true)   // -&gt; Error: Lists must have the sa
 </table>
 <ul>
 <li>By default, truncates to the shortest list length</li>
+<li>Passing <code>fill</code>, even <code>fill=null</code>, pads shorter lists to the longest list length</li>
 <li>Cannot use <code>strict=true</code> with <code>fill</code> parameter (mutually exclusive)</li>
 <li>Returns error if <code>strict=true</code> and lists have different lengths</li>
 </ul>
@@ -6163,6 +6264,7 @@ to_json({"a": 1}, indent=2)            // -&gt; multi-line, 2-space indented
 JSON: strings are escaped and quoted, including top-level ones. HTML characters
 (<code>&lt;</code>, <code>&gt;</code>, <code>&amp;</code>) are not escaped. <code>null</code> serializes to <code>"null"</code>.</p>
 <p>Map keys are currently emitted in alphabetical order, not insertion order.</p>
+<p>A list or map that contains itself has no JSON form and stops the script with RAD20050.</p>
 <p>See also: <code>parse_json</code>, <code>pprint</code></p>
 <h2 id="random">Random<a class="headerlink" href="#random" title="Permanent link">&para;</a></h2>
 <h3 id="rand">rand<a class="headerlink" href="#rand" title="Permanent link">&para;</a></h3>
@@ -6499,6 +6601,8 @@ matches("abc", "(")                    // -&gt; error: invalid regex
 <p>Unlike <code>split</code> and <code>replace</code>, <code>matches</code> has no <code>regex</code> parameter and always treats <code>_pattern</code>
 as a regex. A literal <code>matches</code> would just be <code>==</code> (full match) or a substring test (partial),
 neither of which needs a function.</p>
+<p>Full-string mode wraps the pattern as <code>^(?:pattern)$</code>, so a leading <code>^</code> adds nothing there. For
+a prefix check, keep the <code>^</code> and pass <code>partial=true</code>: <code>matches(line, "^#", partial=true)</code>.</p>
 <p>See also: <code>replace</code>, <code>split</code></p>
 <h3 id="replace">replace<a class="headerlink" href="#replace" title="Permanent link">&para;</a></h3>
 <p>Replaces every occurrence of a literal substring. Pass <code>regex=true</code> to treat <code>_find</code> as a regex pattern and enable capture-group references in <code>_replace</code>. Does not preserve string color attributes.</p>
@@ -6770,6 +6874,17 @@ if has_stdin():
 is_defined("name")     // -&gt; true
 is_defined("age")      // -&gt; false
 </code></pre></div>
+<h3 id="set_env">set_env<a class="headerlink" href="#set_env" title="Permanent link">&para;</a></h3>
+<p>Sets an environment variable for the rest of the script and every command it runs afterward.</p>
+<div class="highlight"><pre><span></span><code>set_env(_var: str, _value: str) -&gt; error?
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>set_env("API_URL", "https://staging.example.com")
+print(get_env("API_URL"))      // -&gt; "https://staging.example.com"
+set_env("RETRIES", str(3))     // -&gt; values are strings; convert others with str()
+</code></pre></div>
+<p>Overwrites the variable if it is already set. The change is visible to <code>get_env</code> and to shell
+commands the script runs later, but not to the shell that started the script.</p>
+<p>Returns an error if the name is empty or contains <code>=</code> or a NUL character.</p>
 <h3 id="signal_ignore">signal_ignore<a class="headerlink" href="#signal_ignore" title="Permanent link">&para;</a></h3>
 <p>Installs OS-level <code>SIG_IGN</code> for one or more signals, so the process is not woken
 when they fire. The disposition is inherited by subprocesses. Distinct from a
@@ -6969,6 +7084,16 @@ type_of(fn() 1)          // -&gt; "function"
 // Builtins that may fail return an `error` value:
 // type_of(parse_int("xx")) // -&gt; "error"
 </code></pre></div>
+<h3 id="unset_env">unset_env<a class="headerlink" href="#unset_env" title="Permanent link">&para;</a></h3>
+<p>Removes an environment variable for the rest of the script and every command it runs afterward.</p>
+<div class="highlight"><pre><span></span><code>unset_env(_var: str) -&gt; error?
+</code></pre></div>
+<div class="highlight"><pre><span></span><code>unset_env("HTTP_PROXY")
+print(get_env("HTTP_PROXY"))   // -&gt; ""
+</code></pre></div>
+<p>Unsetting a variable that is not set does nothing. Like <code>set_env</code>, the change does not reach the
+shell that started the script.</p>
+<p>Returns an error if the name is empty or contains <code>=</code> or a NUL character.</p>
 <h2 id="time">Time<a class="headerlink" href="#time" title="Permanent link">&para;</a></h2>
 <h3 id="format_epoch">format_epoch<a class="headerlink" href="#format_epoch" title="Permanent link">&para;</a></h3>
 <p>Formats an epoch timestamp as a string. The inverse of <a href="#parse_date"><code>parse_date()</code></a>,
@@ -7205,12 +7330,21 @@ print(time.epoch.seconds)     // -&gt; epoch at midnight local time
 time = parse_date("2026-03-22T14:30:00Z")
 print(time.hour)              // -&gt; 14 (or local equivalent)
 
+time = parse_date("2026-05-04T23:35:52.000+0000")  // offset without a colon, as Jira writes it
+time = parse_date("2026-03-22 14:30")              // seconds are optional
+
+// A bare time of day means today
+time = parse_date("14:30")
+print(time.date)              // -&gt; today's date
+
 // Custom format for non-standard date strings
 time = parse_date("22/03/2026", format="DD/MM/YYYY")
 print(time.date)              // -&gt; "2026-03-22"
 
 time = parse_date("22.03.2026 14:30", format="DD.MM.YYYY HH:mm")
 print(time.hour, time.minute) // -&gt; 14 30
+
+time = parse_date("22/03/2026 14:30 +0530", format="DD/MM/YYYY HH:mm ZZ")
 
 // Timezone conversion
 time = parse_date("2026-03-22T14:30:00Z", tz="America/Chicago")
@@ -7251,9 +7385,12 @@ time = parse_date("bad input") catch:
 <ul>
 <li><code>YYYY-MM-DD</code> (e.g., <code>2026-03-22</code>)</li>
 <li><code>YYYY-MM-DDTHH:mm:ss</code> (e.g., <code>2026-03-22T14:30:00</code>)</li>
-<li><code>YYYY-MM-DDTHH:mm:ssZ</code> or with offset (e.g., <code>2026-03-22T14:30:00+05:00</code>)</li>
+<li><code>YYYY-MM-DDTHH:mm:ssZ</code> or with an offset, with or without a colon
+  (e.g., <code>2026-03-22T14:30:00+05:00</code>, <code>2026-03-22T14:30:00+0500</code>)</li>
 <li><code>YYYY-MM-DD HH:mm:ss</code> (space-separated)</li>
-<li>All of the above with optional fractional seconds (e.g., <code>.123456</code>)</li>
+<li>All of the above with optional fractional seconds (e.g., <code>.123456</code>), or without seconds
+  (e.g., <code>2026-03-22 14:30</code>)</li>
+<li><code>HH:mm</code> or <code>HH:mm:ss</code> alone (e.g., <code>14:30</code>), meaning that time today in the <code>tz</code> timezone</li>
 </ul>
 <p><strong>Format tokens</strong> (for the <code>format</code> parameter):</p>
 <table>
@@ -7294,6 +7431,11 @@ time = parse_date("bad input") catch:
 <td><code>ss</code></td>
 <td>2-digit second</td>
 <td><code>00</code></td>
+</tr>
+<tr>
+<td><code>ZZ</code></td>
+<td>UTC offset without a colon, or <code>Z</code></td>
+<td><code>+0530</code></td>
 </tr>
 </tbody>
 </table>
@@ -7458,10 +7600,10 @@ epoch, see <a href="#parse_date"><code>parse_date</code></a>.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

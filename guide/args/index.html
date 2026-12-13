@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2467,6 +2467,7 @@ else:
 <p>The usage string.</p>
 </li>
 </ol>
+<p>A default has to satisfy its own arg's constraints too. If it doesn't, <code>rad check</code> reports it as an error, since a user who typed that same value would be rejected.</p>
 <h3 id="enums">Enums<a class="headerlink" href="#enums" title="Permanent link">&para;</a></h3>
 <p>If you have a string argument where you really only want to accept some limited number of known values, you can use an <strong>enum constraint</strong>.</p>
 <p>Let's use a simple example, we'll call the script <code>colors</code>:</p>
@@ -2644,6 +2645,7 @@ print(pair, sample, ports)
 <li><code>requires</code> (an argument depends on another argument also being provided)</li>
 </ul>
 <p>You can optionally precede these with the <code>mutually</code> keyword to indicate that the constraint applies in both directions.</p>
+<p>Constraints name args by the name your script uses. For a renamed arg like <code>from_ "from" str?</code>, write <code>from_</code> (its flag name, <code>from</code>, also works). In a command block, the right-hand side of a constraint can also name the args of enclosing commands and the top-level <code>args:</code> block (the left-hand side must be an arg declared on that command, and <code>mutually</code> only enforces the reverse direction when both args belong to the command). If a constraint names an arg that doesn't exist, <code>rad check</code> reports it before the script runs.</p>
 <h4 id="exclusion">Exclusion<a class="headerlink" href="#exclusion" title="Permanent link">&para;</a></h4>
 <p>Use <code>excludes</code> to prevent arguments from being specified together. For example, consider a script that accepts either a file (<code>--file</code>) or a URL (<code>--url</code>), but not both:</p>
 <div class="highlight"><span class="filename">File: fetcher</span><pre><span></span><code>#!/usr/bin/env rad
@@ -2828,10 +2830,10 @@ Invalid arguments: 'token' excludes 'password', but 'password' was given
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

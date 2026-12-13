@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -2843,6 +2843,10 @@ if start:
     cmd += ["-ss", start]
 $cmd
 </code></pre></div>
+<p>Run a command held in a string as <code>$cmd</code>, never as <code>$`{cmd}`</code>. Inside the
+backticks the whole string is one interpolation, so it becomes one quoted argument:
+with <code>cmd = "echo hi"</code>, Rad looks for a program named <code>echo hi</code> and the shell exits
+with code 127. <code>rad check</code> warns about this shape as <code>RAD40028</code>.</p>
 <p>Two shapes that used to produce a mangled command now fail outright, both under
 <code>RAD20045</code>: interpolating a value with no single-argument form (a map, or a null
 that would have become the four-character word <code>null</code>), and interpolating a list
@@ -3194,6 +3198,9 @@ print(split("1.2.3", "\."))
 // After
 print(split("1.2.3", "."))
 </code></pre></div>
+<p>The same goes for doubled-backslash escapes. <code>'\\n'</code> used to match a newline as a
+regex; read literally, it is a backslash followed by <code>n</code>. Write <code>"\n"</code> instead.
+<code>RAD40016</code> flags these too.</p>
 <p><strong>3. Check your <code>replace()</code> replacements.</strong> If a replacement string contains a <code>$</code>
 that you wanted taken literally, it now works without a workaround. If it contains
 a <code>$1</code> that you wanted expanded, the call needs <code>regex=true</code>.</p>
@@ -3491,10 +3498,10 @@ hit most often.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

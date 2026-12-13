@@ -138,7 +138,7 @@ Done! You've now got a great, convenient helper script for installing things wit
 | [File header](../guide/getting-started.md#shebang) | Script description for `--help` |
 | [Args block](../guide/args.md) | `formula str`, `cask c bool` |
 | [Short flags](../guide/args.md) | `cask c bool` gives `-c` |
-| [Shell commands](../guide/shell-commands.md) | `$\`brew info {formula}\`` |
+| [Shell commands](../guide/shell-commands.md) | `` $`brew info {formula}` `` |
 | [String interpolation](../guide/strings-advanced.md#string-interpolation) | `{formula}` in shell command |
 | [`confirm()`](../reference/functions.md#confirm) | Interactive yes/no prompt |
 | [Ternary operator](../guide/basics.md#ternary) | `cask ? " --cask" : ""` |

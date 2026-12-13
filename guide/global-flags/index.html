@@ -21,7 +21,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.svg">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -29,10 +29,10 @@
       
     
     
-      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1884,23 +1884,23 @@
 <p>The most basic global flag is <code>--help</code> or <code>-h</code>. <em>All</em> Rad scripts automatically generate a usage string that can be displayed by invoking this flag.</p>
 <p><code>--help</code> also prints available <em>global</em> flags:</p>
 <div class="highlight"><pre><span></span><code>Global options:
-  -h, --help                Print usage string.
-  -i, --interactive         Interactively prompt for script args not already provided, then run.
-  -d, --debug               Enables debug output. Intended for Rad script developers.
-      --rad-debug           Enables Rad debug output. Intended for Rad developers.
-      --color mode          Control output colorization. Valid values: [auto, always, never] (default auto)
-  -q, --quiet               Suppresses some output.
-      --shell               Outputs shell/bash exports of variables, so they can be eval'd
-  -v, --version             Print rad version information.
-      --confirm-shell       Confirm all shell commands before running them.
-      --tls-insecure        Skip TLS certificate verification for all HTTP requests.
-      --src                 Instead of running the target script, just print it out.
-      --cst-tree            Instead of running the target script, print out its CST (concrete syntax tree).
-      --ast-tree            Instead of running the target script, print out its AST (abstract syntax tree).
-      --rad-args-dump       Instead of running the target script, print out an args dump for debugging argument parsing.
-      --mock-response str   (optional) Add mock response for json requests (pattern:filePath)
-      --reply line:value    Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
-      --reply-na line       Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+  -h, --help                       Print usage string.
+  -i, --interactive                Interactively prompt for script args not already provided, then run.
+  -d, --debug                      Enables debug output. Intended for Rad script developers.
+      --rad-debug                  Enables Rad debug output. Intended for Rad developers.
+      --color mode                 Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet                      Suppresses some output.
+      --shell                      Outputs shell/bash exports of variables, so they can be eval'd
+  -v, --version                    Print rad version information.
+      --confirm-shell              Confirm all shell commands before running them.
+      --tls-insecure               Skip TLS certificate verification for all HTTP requests.
+      --src                        Instead of running the target script, just print it out.
+      --cst-tree                   Instead of running the target script, print out its CST (concrete syntax tree).
+      --ast-tree                   Instead of running the target script, print out its AST (abstract syntax tree).
+      --rad-args-dump              Instead of running the target script, print out an args dump for debugging argument parsing.
+      --mock-response regex:path   Add mock response for json requests. Repeatable; the first matching pattern wins.
+      --reply line:value           Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line              Assert a prompt won't be reached on this run; rad fails cleanly if it is.
 </code></pre></div>
 <p>Note that when <code>--shell</code> is enabled, help output goes to stderr instead of stdout, and stdout gets an <code>exit 0</code> statement.
 This keeps stdout safe to <code>eval</code>: wrappers using <code>eval "$(rad - --shell "$@" &lt;&lt;&lt; "$script")"</code> won't execute usage text as shell code, and stop cleanly after showing help.</p>
@@ -1985,7 +1985,9 @@ By default (<code>auto</code>), Rad checks your terminal to detect if it's appro
 <p>You might be writing a script which hits a JSON API and uses its output e.g. formatting it into a table using a <a href="../rad-blocks/"><code>rad</code> block</a>.</p>
 <p>In writing said script, you may wish to test it against certain responses that the live API isn't giving you at the moment, perhaps because the server is down. To accomplish this, you can use the <code>mock-response</code> flag.</p>
 <p><code>mock-response</code> takes an argument in a <code>&lt;url regex&gt;:&lt;file path&gt;</code> format.
-In other words, you can mock responses based on a regex match of the queried URL, and make them return the contents of a specified file.</p>
+In other words, you can mock responses based on a regex match of the queried URL, and make them return the contents of a specified file.
+Rad splits the argument on its <em>last</em> colon, so the regex can contain colons of its own, such as <code>http://</code> or a port: <code>http://localhost:8080/users:users.json</code>.
+A Windows path with a drive letter also works: in <code>.*:C:\mocks\users.json</code>, the file path is <code>C:\mocks\users.json</code>.</p>
 <p>For example, if you wanted to mock a response from GitHub's API, you could define an example response in a file:</p>
 <div class="highlight"><span class="filename">commits.json</span><pre><span></span><code><span class="p">[</span>
 <span class="w">  </span><span class="p">{</span>
@@ -2018,6 +2020,10 @@ avoiding the HTTP request, and simply returning the contents of the mocked respo
 <p>It's common for scripts to perform just one API query, in which case the regex filter doesn't need to be specific.
 Instead, you can just write <code>.*</code> e.g. <code>.*:commits.json</code>.</p>
 </div>
+<p>You can give <code>mock-response</code> more than once to mock several URLs in one run.
+When more than one regex matches a URL, the first one given wins:</p>
+<div class="highlight"><pre><span></span><code>rad<span class="w"> </span>commits.rl<span class="w"> </span>--mock-response<span class="w"> </span><span class="s2">"api.github.*/commits:commits.json"</span><span class="w"> </span>--mock-response<span class="w"> </span><span class="s2">".*:other.json"</span>
+</code></pre></div>
 <h2 id="reply"><code>reply</code><a class="headerlink" href="#reply" title="Permanent link">&para;</a></h2>
 <p><code>input</code>, <code>confirm</code>, <code>pick</code>, <code>pick_kv</code>, <code>pick_from_resource</code>, <code>multipick</code>, and <code>confirm</code>-gated shell commands all need a person at a terminal. Rad looks for one on stdin and, failing that, on <code>/dev/tty</code>, which still works when stdin carries data rather than keystrokes. In CI, cron, and AI agent tool calls, neither is there.</p>
 <p>Rather than run until it hits a prompt and dies, rad stops first and prints what the script would ask:</p>
@@ -2092,9 +2098,9 @@ answer = ask(["dev", "prod"])
 </thead>
 <tbody>
 <tr>
-<td><code>confirm</code>, <code>confirm $\</code>...`<code>|</code><yes\|no><code>|</code>yes<code>or</code>no<code>(also</code>y<code>,</code>n<code>,</code>true<code>,</code>false`)</td>
-<td></td>
-<td></td>
+<td><code>confirm</code>, <code>confirm $`...`</code></td>
+<td><code>&lt;yes\|no&gt;</code></td>
+<td><code>yes</code> or <code>no</code> (also <code>y</code>, <code>n</code>, <code>true</code>, <code>false</code>)</td>
 </tr>
 <tr>
 <td><code>input</code></td>
@@ -2265,10 +2271,10 @@ Rad provides a way to do this that we will explore in the next section: <a href=
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["content.code.copy", "navigation.footer"], "search": "../../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
-      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      <script src="../../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
     
   </body>

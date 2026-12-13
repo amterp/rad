@@ -2067,6 +2067,8 @@ If a user gives an input which doesn't meet one of the listed constraints, Rad w
 
 2. The usage string.
 
+A default has to satisfy its own arg's constraints too. If it doesn't, `rad check` reports it as an error, since a user who typed that same value would be rejected.
+
 ### Enums
 
 If you have a string argument where you really only want to accept some limited number of known values, you can use an **enum constraint**.
@@ -2289,6 +2291,8 @@ Relational constraints let you express logical relationships **between your scri
 - `requires` (an argument depends on another argument also being provided)
 
 You can optionally precede these with the `mutually` keyword to indicate that the constraint applies in both directions.
+
+Constraints name args by the name your script uses. For a renamed arg like `from_ "from" str?`, write `from_` (its flag name, `from`, also works). In a command block, the right-hand side of a constraint can also name the args of enclosing commands and the top-level `args:` block (the left-hand side must be an arg declared on that command, and `mutually` only enforces the reverse direction when both args belong to the command). If a constraint names an arg that doesn't exist, `rad check` reports it before the script runs.
 
 #### Exclusion
 
@@ -2518,6 +2522,8 @@ The function signature for `join` shows these optional parameters: `join(list, s
     ```
 
     This produces: `https://api.github.com/repos/amterp/rad/commits?path=README.md&per_page=5` (https://api.github.com/repos/amterp/rad/commits?path=README.md&per_page=5)
+
+    For real requests, prefer the `query` argument of the `http_*` functions, which encodes values for you: `http_get(url, query={"path": "README.md", "per_page": 5})`.
 
 ### Named Arguments
 
@@ -6274,23 +6280,23 @@ The most basic global flag is `--help` or `-h`. *All* Rad scripts automatically 
 
 ```
 Global options:
-  -h, --help                Print usage string.
-  -i, --interactive         Interactively prompt for script args not already provided, then run.
-  -d, --debug               Enables debug output. Intended for Rad script developers.
-      --rad-debug           Enables Rad debug output. Intended for Rad developers.
-      --color mode          Control output colorization. Valid values: [auto, always, never] (default auto)
-  -q, --quiet               Suppresses some output.
-      --shell               Outputs shell/bash exports of variables, so they can be eval'd
-  -v, --version             Print rad version information.
-      --confirm-shell       Confirm all shell commands before running them.
-      --tls-insecure        Skip TLS certificate verification for all HTTP requests.
-      --src                 Instead of running the target script, just print it out.
-      --cst-tree            Instead of running the target script, print out its CST (concrete syntax tree).
-      --ast-tree            Instead of running the target script, print out its AST (abstract syntax tree).
-      --rad-args-dump       Instead of running the target script, print out an args dump for debugging argument parsing.
-      --mock-response str   (optional) Add mock response for json requests (pattern:filePath)
-      --reply line:value    Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
-      --reply-na line       Assert a prompt won't be reached on this run; rad fails cleanly if it is.
+  -h, --help                       Print usage string.
+  -i, --interactive                Interactively prompt for script args not already provided, then run.
+  -d, --debug                      Enables debug output. Intended for Rad script developers.
+      --rad-debug                  Enables Rad debug output. Intended for Rad developers.
+      --color mode                 Control output colorization. Valid values: [auto, always, never] (default auto)
+  -q, --quiet                      Suppresses some output.
+      --shell                      Outputs shell/bash exports of variables, so they can be eval'd
+  -v, --version                    Print rad version information.
+      --confirm-shell              Confirm all shell commands before running them.
+      --tls-insecure               Skip TLS certificate verification for all HTTP requests.
+      --src                        Instead of running the target script, just print it out.
+      --cst-tree                   Instead of running the target script, print out its CST (concrete syntax tree).
+      --ast-tree                   Instead of running the target script, print out its AST (abstract syntax tree).
+      --rad-args-dump              Instead of running the target script, print out an args dump for debugging argument parsing.
+      --mock-response regex:path   Add mock response for json requests. Repeatable; the first matching pattern wins.
+      --reply line:value           Answer a prompt when there's no terminal. Repeatable; repeat a line to answer it again.
+      --reply-na line              Assert a prompt won't be reached on this run; rad fails cleanly if it is.
 ```
 
 Note that when `--shell` is enabled, help output goes to stderr instead of stdout, and stdout gets an `exit 0` statement.
@@ -6426,6 +6432,8 @@ In writing said script, you may wish to test it against certain responses that t
 
 `mock-response` takes an argument in a `<url regex>:<file path>` format.
 In other words, you can mock responses based on a regex match of the queried URL, and make them return the contents of a specified file.
+Rad splits the argument on its *last* colon, so the regex can contain colons of its own, such as `http://` or a port: `http://localhost:8080/users:users.json`.
+A Windows path with a drive letter also works: in `.*:C:\mocks\users.json`, the file path is `C:\mocks\users.json`.
 
 For example, if you wanted to mock a response from GitHub's API, you could define an example response in a file:
 
@@ -6465,6 +6473,13 @@ avoiding the HTTP request, and simply returning the contents of the mocked respo
 
     It's common for scripts to perform just one API query, in which case the regex filter doesn't need to be specific.
     Instead, you can just write `.*` e.g. `.*:commits.json`.
+
+You can give `mock-response` more than once to mock several URLs in one run.
+When more than one regex matches a URL, the first one given wins:
+
+```shell
+rad commits.rl --mock-response "api.github.*/commits:commits.json" --mock-response ".*:other.json"
+```
 
 ## `reply`
 
@@ -6526,7 +6541,7 @@ Answers are matched by the kind of prompt on that line - which is what the blank
 
 | Prompt                                  | Blank          | Answer                                                                |
 | --------------------------------------- | -------------- | --------------------------------------------------------------------- |
-| `confirm`, `confirm $\`...\``           | `<yes|no>`     | `yes` or `no` (also `y`, `n`, `true`, `false`)                        |
+| `confirm`, ``confirm $`...` ``          | `<yes|no>`     | `yes` or `no` (also `y`, `n`, `true`, `false`)                        |
 | `input`                                 | `<value>`      | everything after the colon, verbatim; empty takes the arg's `default` |
 | `pick`, `pick_kv`, `pick_from_resource` | `<option>`     | one option, matched exactly                                           |
 | `multipick`                             | `<option,...>` | comma-separated; `\,` is a literal comma, `\\` a literal backslash    |
@@ -7769,7 +7784,7 @@ Done! You've now got a great, convenient helper script for installing things wit
 | File header (rad docs guide/getting-started)           | Script description for `--help` |
 | Args block (rad docs guide/args)                       | `formula str`, `cask c bool`    |
 | Short flags (rad docs guide/args)                      | `cask c bool` gives `-c`        |
-| Shell commands (rad docs guide/shell-commands)         | `$\`brew info {formula}\``      |
+| Shell commands (rad docs guide/shell-commands)         | `` $`brew info {formula}` ``    |
 | String interpolation (rad docs guide/strings-advanced) | `{formula}` in shell command    |
 | `confirm()` (rad docs confirm)                         | Interactive yes/no prompt       |
 | Ternary operator (rad docs guide/basics)               | `cask ? " --cask" : ""`         |
@@ -8563,7 +8578,7 @@ Your notes live at `~/.rad/stashes/J8xKmN3pQrT/files/entries/` and your preferen
 | `read_file()` (rad docs read_file)               | Reading entry content in `do_show()`               |
 | `get_stash_path()` (rad docs get_stash_path)     | Getting entries paths                              |
 | Script commands (rad docs guide/script-commands) | `command show:`, `command edit:`, `command list:`  |
-| Shell commands (rad docs guide/shell-commands)   | `$\`{editor} {result.full_path}\``                 |
+| Shell commands (rad docs guide/shell-commands)   | `` $`{editor} {result.full_path}` ``               |
 | `find_paths()` (rad docs find_paths)             | Listing files in the entries directory             |
 | `get_path()` (rad docs get_path)                 | Checking if directory exists, extracting base name |
 | Custom functions (rad docs guide/functions)      | `fn do_show():`, etc.                              |
@@ -8839,7 +8854,12 @@ pattern = r"\d{4}"     // \d{4}   -- or use a raw string
 ```
 
 Rad warns (`RAD40017`) when an interpolation holds a literal, since that is
-almost always this mistake.
+almost always this mistake. A literal with a format spec, like
+`"{'Name':<10}"`, is exempt, because the spec is the point.
+
+A format spec can't start with whitespace: `"{x: <3}"` and `'{"id": 2}'`
+are syntax errors (`RAD10001`). For JSON-like text, escape the brace
+(`'\{"id": 2}'`) or use a raw string.
 
 Exemption 2 is deliberately narrow. `"{name"` stays an error rather than
 printing itself, because a forgotten closing brace should be loud.
@@ -8988,7 +9008,7 @@ for item in items with loop:
 
 // Iterate with unpacking (for lists of lists)
 data = [["alice", 25], ["bob", 30], ["charlie", 35]]
-for name, age in data:
+for name, age in data:   // each row needs at least 2 values; extras are ignored
     print(name, age)
 
 // Unpacking WITH context
@@ -9239,6 +9259,10 @@ Relational constraints:
 - `a mutually requires b`
 - `a excludes b`
 - `a mutually excludes b`
+
+Constraint names use an arg's script name (`from_` for `from_ "from" str?`); the external name is also accepted. In a `command` block, the right-hand side may also name args of enclosing commands or the top-level `args:` block (the left-hand side must be an arg declared on that command). A name that matches no arg is a check error (RAD40032).
+
+A default must satisfy its own arg's `enum`, `regex`, `range` and `len` constraints; `rad check` reports one that doesn't (RAD40027).
 
 ## Script Commands
 
@@ -10810,7 +10834,7 @@ See also: `red`, `green`, `color_rgb`
 Sends an HTTP CONNECT to `url` and returns the response as a map. Typically used for tunnelling through a proxy.
 
 ```rad
-http_connect(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_connect(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10828,7 +10852,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10837,7 +10865,7 @@ if r.success:
 Sends an HTTP DELETE to `url` and returns the response as a map.
 
 ```rad
-http_delete(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_delete(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10855,7 +10883,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10864,7 +10896,7 @@ if r.success:
 Sends an HTTP GET to `url` and returns the response as a map. See `## Notes` for the response shape.
 
 ```rad
-http_get(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_get(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10882,7 +10914,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10891,7 +10927,7 @@ if r.success:
 Sends an HTTP HEAD to `url` and returns the response as a map. The server returns headers without a body; the response map's `body` is omitted.
 
 ```rad
-http_head(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_head(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10909,7 +10945,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10918,7 +10958,7 @@ if r.success:
 Sends an HTTP OPTIONS request to `url` and returns the response as a map. Typically used to discover the methods supported by a resource.
 
 ```rad
-http_options(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_options(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10936,7 +10976,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10945,7 +10989,7 @@ if r.success:
 Sends an HTTP PATCH to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_patch(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_patch(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10963,7 +11007,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10972,7 +11020,7 @@ if r.success:
 Sends an HTTP POST to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_post(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_post(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -10990,7 +11038,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -10999,7 +11051,7 @@ if r.success:
 Sends an HTTP PUT to `url` and returns the response as a map. Use `body` for raw payloads or `json` for automatic JSON serialisation.
 
 ```rad
-http_put(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_put(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -11017,7 +11069,11 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
 
@@ -11026,7 +11082,7 @@ if r.success:
 Sends an HTTP TRACE to `url` and returns the response as a map. Often disabled at the server for security; expect failures against modern endpoints.
 
 ```rad
-http_trace(url: str, *, body: any?, json: any?, headers: map?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
+http_trace(url: str, *, body: any?, json: any?, headers: map?, query: map?, timeout: int|float|str?, insecure: bool = false) -> { "success": bool, "status_code"?: int, "headers": map, "body"?: any, "error"?: str, "duration_seconds": float }
 ```
 
 ```rad
@@ -11044,9 +11100,36 @@ if r.success:
 - `body?: any` - response body, JSON-decoded when possible.
 - `error?: str` - error message when `success` is false.
 
-**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` when no headers are supplied. The two are mutually exclusive.
+**Body vs JSON:** `body` is sent as-is; `json` is JSON-serialised and sets `Content-Type: application/json` unless `headers` already sets a Content-Type. The two are mutually exclusive.
+
+**Query:** `query` adds parameters to the URL's query string, encoding keys and values for you, in the map's order and after any query already in `url` (before a `#fragment`). Values may be `str`, `int`, `float` or `bool`, or a list of those, which repeats the key: `query={"tag": ["a", "b"]}` sends `?tag=a&tag=b`.
+
+**Timeout:** `timeout` limits the whole request: connecting, sending, and reading the response. Numbers are seconds; strings take the same duration format as `sleep` (`"500ms"`, `"1.5s"`, `"2m"`). When it runs out, the call returns the usual failure map, with `success` false and an `error` such as `"Request timed out after 2s"`. Without `timeout`, a request waits as long as the server takes. A timeout must be positive.
 
 **Insecure:** pass `insecure=true` to skip TLS certificate verification.
+
+### url_encode
+
+Percent-encodes a string so it can be placed in a URL as a query key or value.
+
+```rad
+url_encode(_s: str) -> str
+```
+
+```rad
+url_encode("a b&c")              // -> "a%20b%26c"
+url_encode("x=1/2?")             // -> "x%3D1%2F2%3F"
+url_encode("café")               // -> "caf%C3%A9"
+
+url = "https://api.example.com/search?q={url_encode('rock & roll')}"
+```
+
+Every character except letters, digits and `-`, `_`, `.`, `~` is encoded, including `/`, `&`, `=`,
+`?`, `#` and `+`. Spaces become `%20`, not `+`.
+
+A URL built with `url_encode` is safe to pass to the `http_*` functions: they leave
+already-encoded values as they are rather than encoding them twice. For query parameters,
+the `http_*` functions' `query` argument does this encoding for you.
 
 ## IO
 
@@ -11692,6 +11775,7 @@ zip([1, 2, 3, 4], ["a", "b"])             // -> [[1, "a"], [2, "b"]]
 
 // With fill value for unequal lengths
 zip([1, 2, 3, 4], ["a", "b"], fill="-")   // -> [[1, "a"], [2, "b"], [3, "-"], [4, "-"]]
+zip([1, 2, 3], ["a"], fill=null)        // -> [[1, "a"], [2, null], [3, null]]
 
 // Strict mode (errors on length mismatch)  
 zip([1, 2, 3], ["a", "b"], strict=true)   // -> Error: Lists must have the same length
@@ -11706,6 +11790,7 @@ zip([1, 2, 3], ["a", "b"], strict=true)   // -> Error: Lists must have the same 
 | `fill`    | `any?`         | Value to fill shorter lists (optional)   |
 
 - By default, truncates to the shortest list length
+- Passing `fill`, even `fill=null`, pads shorter lists to the longest list length
 - Cannot use `strict=true` with `fill` parameter (mutually exclusive)
 - Returns error if `strict=true` and lists have different lengths
 
@@ -12061,6 +12146,8 @@ JSON: strings are escaped and quoted, including top-level ones. HTML characters
 (`<`, `>`, `&`) are not escaped. `null` serializes to `"null"`.
 
 Map keys are currently emitted in alphabetical order, not insertion order.
+
+A list or map that contains itself has no JSON form and stops the script with RAD20050.
 
 See also: `parse_json`, `pprint`
 
@@ -12430,6 +12517,9 @@ matches("abc", "(")                    // -> error: invalid regex
 Unlike `split` and `replace`, `matches` has no `regex` parameter and always treats `_pattern`
 as a regex. A literal `matches` would just be `==` (full match) or a substring test (partial),
 neither of which needs a function.
+
+Full-string mode wraps the pattern as `^(?:pattern)$`, so a leading `^` adds nothing there. For
+a prefix check, keep the `^` and pass `partial=true`: `matches(line, "^#", partial=true)`.
 
 See also: `replace`, `split`
 
@@ -12830,6 +12920,25 @@ is_defined("name")     // -> true
 is_defined("age")      // -> false
 ```
 
+### set_env
+
+Sets an environment variable for the rest of the script and every command it runs afterward.
+
+```rad
+set_env(_var: str, _value: str) -> error?
+```
+
+```rad
+set_env("API_URL", "https://staging.example.com")
+print(get_env("API_URL"))      // -> "https://staging.example.com"
+set_env("RETRIES", str(3))     // -> values are strings; convert others with str()
+```
+
+Overwrites the variable if it is already set. The change is visible to `get_env` and to shell
+commands the script runs later, but not to the shell that started the script.
+
+Returns an error if the name is empty or contains `=` or a NUL character.
+
 ### signal_ignore
 
 Installs OS-level `SIG_IGN` for one or more signals, so the process is not woken
@@ -12981,6 +13090,24 @@ type_of(fn() 1)          // -> "function"
 // type_of(parse_int("xx")) // -> "error"
 ```
 
+### unset_env
+
+Removes an environment variable for the rest of the script and every command it runs afterward.
+
+```rad
+unset_env(_var: str) -> error?
+```
+
+```rad
+unset_env("HTTP_PROXY")
+print(get_env("HTTP_PROXY"))   // -> ""
+```
+
+Unsetting a variable that is not set does nothing. Like `set_env`, the change does not reach the
+shell that started the script.
+
+Returns an error if the name is empty or contains `=` or a NUL character.
+
 ## Time
 
 ### format_epoch
@@ -13106,12 +13233,21 @@ print(time.epoch.seconds)     // -> epoch at midnight local time
 time = parse_date("2026-03-22T14:30:00Z")
 print(time.hour)              // -> 14 (or local equivalent)
 
+time = parse_date("2026-05-04T23:35:52.000+0000")  // offset without a colon, as Jira writes it
+time = parse_date("2026-03-22 14:30")              // seconds are optional
+
+// A bare time of day means today
+time = parse_date("14:30")
+print(time.date)              // -> today's date
+
 // Custom format for non-standard date strings
 time = parse_date("22/03/2026", format="DD/MM/YYYY")
 print(time.date)              // -> "2026-03-22"
 
 time = parse_date("22.03.2026 14:30", format="DD.MM.YYYY HH:mm")
 print(time.hour, time.minute) // -> 14 30
+
+time = parse_date("22/03/2026 14:30 +0530", format="DD/MM/YYYY HH:mm ZZ")
 
 // Timezone conversion
 time = parse_date("2026-03-22T14:30:00Z", tz="America/Chicago")
@@ -13134,20 +13270,24 @@ time = parse_date("bad input") catch:
 
 - `YYYY-MM-DD` (e.g., `2026-03-22`)
 - `YYYY-MM-DDTHH:mm:ss` (e.g., `2026-03-22T14:30:00`)
-- `YYYY-MM-DDTHH:mm:ssZ` or with offset (e.g., `2026-03-22T14:30:00+05:00`)
+- `YYYY-MM-DDTHH:mm:ssZ` or with an offset, with or without a colon
+  (e.g., `2026-03-22T14:30:00+05:00`, `2026-03-22T14:30:00+0500`)
 - `YYYY-MM-DD HH:mm:ss` (space-separated)
-- All of the above with optional fractional seconds (e.g., `.123456`)
+- All of the above with optional fractional seconds (e.g., `.123456`), or without seconds
+  (e.g., `2026-03-22 14:30`)
+- `HH:mm` or `HH:mm:ss` alone (e.g., `14:30`), meaning that time today in the `tz` timezone
 
 **Format tokens** (for the `format` parameter):
 
-| Token  | Meaning               | Example |
-| ------ | --------------------- | ------- |
-| `YYYY` | 4-digit year          | `2026`  |
-| `MM`   | 2-digit month (01-12) | `03`    |
-| `DD`   | 2-digit day (01-31)   | `22`    |
-| `HH`   | 2-digit hour, 24h     | `14`    |
-| `mm`   | 2-digit minute        | `30`    |
-| `ss`   | 2-digit second        | `00`    |
+| Token  | Meaning                            | Example |
+| ------ | ---------------------------------- | ------- |
+| `YYYY` | 4-digit year                       | `2026`  |
+| `MM`   | 2-digit month (01-12)              | `03`    |
+| `DD`   | 2-digit day (01-31)                | `22`    |
+| `HH`   | 2-digit hour, 24h                  | `14`    |
+| `mm`   | 2-digit minute                     | `30`    |
+| `ss`   | 2-digit second                     | `00`    |
+| `ZZ`   | UTC offset without a colon, or `Z` | `+0530` |
 
 All other characters in the format string are treated as literal separators. Format strings should
 contain only tokens and separators - avoid embedding prose text, as tokens like `mm` and `ss` will be
@@ -13867,7 +14007,7 @@ Full list: https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 ### RAD20010: User Input Error
 
-An error occurred while reading user input from an interactive prompt - such as `input()`, `confirm()`, or the confirmation prompt shown before a shell command (`confirm $\`...\`` or `--confirm-shell`).
+An error occurred while reading user input from an interactive prompt - such as `input()`, `confirm()`, or the confirmation prompt shown before a shell command (``confirm $`...` `` or `--confirm-shell`).
 
 This usually happens in one of two ways:
 
@@ -14049,8 +14189,8 @@ x = round(3.14159, -2)  // Error: precision must be non-negative
 #### How to Fix
 
 Check that values are within the bounds the operation accepts. For example,
-`round` requires a non-negative precision, `to_json` a non-negative indent, and
-`range` a non-zero step.
+`round` requires a non-negative precision, `to_json` a non-negative indent,
+`range` a non-zero step, and the `http_*` functions a positive `timeout`.
 
 (An integer *literal* that doesn't fit in an int64 is a separate, compile-time
 error - see RAD40015.)
@@ -14619,7 +14759,7 @@ As a workaround, try restructuring the problematic code - sometimes a different 
 
 ### RAD20043: Failed to Parse Duration
 
-A string passed to `parse_duration` could not be interpreted as a valid duration.
+A string passed to `parse_duration`, or as the `timeout` of an `http_*` function, could not be interpreted as a valid duration.
 
 #### Example
 
@@ -14658,24 +14798,25 @@ parse_date("22/03/2026", format="DD/MM/YYYY")      // OK: custom format
 
 When no `format` is specified, `parse_date` tries these formats:
 
-- `YYYY-MM-DDTHH:mm:ssZ` or `...+HH:MM` (RFC 3339, with optional fractional seconds)
-- `YYYY-MM-DD HH:mm:ss+HH:MM` (space-separated with timezone offset, with optional fractional seconds)
-- `YYYY-MM-DDTHH:mm:ss` (ISO datetime, with optional fractional seconds)
-- `YYYY-MM-DD HH:mm:ss` (space-separated, with optional fractional seconds)
+- `YYYY-MM-DDTHH:mm:ss` or `YYYY-MM-DD HH:mm:ss`, with optional fractional seconds
+- The same without seconds (e.g. `2026-03-22 14:30`)
+- Any of the above with `Z` or an offset, with or without a colon (`+05:00`, `+0500`)
 - `YYYY-MM-DD` (date only)
+- `HH:mm` or `HH:mm:ss` alone, meaning that time today in the `tz` timezone
 
 #### Format Tokens
 
 When using the `format` parameter, these tokens are available:
 
-| Token  | Meaning            | Example |
-| ------ | ------------------ | ------- |
-| `YYYY` | 4-digit year       | `2026`  |
-| `MM`   | 2-digit month      | `03`    |
-| `DD`   | 2-digit day        | `22`    |
-| `HH`   | 2-digit hour (24h) | `14`    |
-| `mm`   | 2-digit minute     | `30`    |
-| `ss`   | 2-digit second     | `00`    |
+| Token  | Meaning                            | Example |
+| ------ | ---------------------------------- | ------- |
+| `YYYY` | 4-digit year                       | `2026`  |
+| `MM`   | 2-digit month                      | `03`    |
+| `DD`   | 2-digit day                        | `22`    |
+| `HH`   | 2-digit hour (24h)                 | `14`    |
+| `mm`   | 2-digit minute                     | `30`    |
+| `ss`   | 2-digit second                     | `00`    |
+| `ZZ`   | UTC offset without a colon, or `Z` | `+0530` |
 
 Note: `MM` (uppercase) is month, `mm` (lowercase) is minute. Mixing these
 up will produce wrong results or parse errors.
@@ -14800,7 +14941,7 @@ Answers are matched by kind, which is what the blank names. Nothing needs escapi
 
 | Prompt                                  | Blank          | Answer                                                          |
 | --------------------------------------- | -------------- | --------------------------------------------------------------- |
-| `confirm`, `confirm $\`...\``           | `<yes|no>`     | `yes` / `no` (also `y`, `n`, `true`, `false`)                   |
+| `confirm`, ``confirm $`...` ``          | `<yes|no>`     | `yes` / `no` (also `y`, `n`, `true`, `false`)                   |
 | `input`                                 | `<value>`      | the rest of the value, taken verbatim                           |
 | `pick`, `pick_kv`, `pick_from_resource` | `<option>`     | one option, matched exactly                                     |
 | `multipick`                             | `<option,...>` | comma-separated; `\,` for a literal comma, `\\` for a backslash |
@@ -15098,6 +15239,87 @@ rad greet.rad --name world
 
 - `rad docs guide/repl` - what a session can and cannot do
 - `rad docs guide/args` - declaring a script's command-line interface
+
+### RAD20050: Circular Data Cannot Become JSON
+
+A list or map contains itself, directly or through other lists and maps, and something tried to
+turn it into JSON. JSON has no way to refer back to a value it already holds, so circular data
+has no JSON form.
+
+`to_json`, `pprint`, the `json=` argument of the `http_*` functions, saving stash state, and `rad`
+blocks over a list or map all convert to JSON.
+
+#### Example
+
+```rad
+node = {"name": "root"}
+node["parent"] = node   // node now contains itself
+
+print(to_json(node))
+```
+
+`print(node)` still works and shows the loop as `{...}`:
+
+```
+{ "name": "root", "parent": {...} }
+```
+
+#### How to Fix
+
+Store something that identifies the other value, such as its name or index, instead of the value
+itself:
+
+```rad
+nodes = {"root": {"name": "root", "parent": null}}
+nodes["child"] = {"name": "child", "parent": "root"}
+
+print(to_json(nodes))
+```
+
+### RAD20051: Maximum Call Depth Exceeded
+
+A chain of function calls went more than 10,000 calls deep without returning. This almost always
+means a recursive function never reaches the case that stops it.
+
+#### Example
+
+```rad
+fn countdown(n):
+    print(n)
+    return countdown(n - 1)   // nothing stops at 0
+
+countdown(3)
+```
+
+The error's stack shows the most recent calls first, so the function that keeps calling itself is
+usually at the top. The middle of a deep stack is left out.
+
+#### How to Fix
+
+Give the recursion a base case that returns without calling again:
+
+```rad
+fn countdown(n):
+    if n < 0:
+        return
+    print(n)
+    return countdown(n - 1)
+
+countdown(3)
+```
+
+Two functions that call each other (`a` calls `b`, `b` calls `a`) need the same: some path through
+one of them has to return.
+
+If the recursion is correct but genuinely needs to go deeper than 10,000 calls, rewrite it as a
+loop:
+
+```rad
+n = 20000
+while n >= 0:
+    print(n)
+    n -= 1
+```
 
 ## Type Errors (RAD3xxxx)
 
@@ -15412,6 +15634,10 @@ Functions like `parse_int`, `parse_float`, and `parse_json` return a union of a
 success type and `error` (e.g. `int | error`). At runtime, if the call fails and
 nothing handles the error, the script halts. The checker points this out so the
 failure path is a deliberate choice rather than an accident.
+
+Calls whose arguments rule out the failure stay quiet: `clamp(x, 0, 10)`,
+`round(x)`, `truncate(s, 20)`, and `min(a, b)` over numbers. `round(x, n)` with a
+variable `n` is still flagged, since a negative `n` would fail.
 
 Note this is a hint, not an error: the script still runs, and succeeds whenever
 the call succeeds. The success type flows on (`port` above is `int`), so later
@@ -16048,13 +16274,28 @@ version = "1.2.3"
 print(replace(version, ".", "-"))   // -> "1-2-3", no escaping needed
 ```
 
+##### Doubled Backslashes
+
+Old scripts often split output on `'\\n'`. Under the regex default that matched a
+newline. Read literally, it is a backslash followed by an `n`, which real output
+never contains, so every line comes back as one element:
+
+```rad
+out = "a\nb\nc"
+print(split(out, '\\n'))   // -> ["a\nb\nc"], one element
+print(split(out, "\n"))    // -> ["a", "b", "c"]
+```
+
+Write the escape with a single backslash. The same applies to `\\t` and `\\r\\n`.
+
 #### Ignore It When
 
 The heuristic looks for constructs that rarely appear in literal text: `\d`,
 `\s`, a bracketed class, a group, a quantifier, alternation with branches on both
-sides, or a leading `^` / trailing `$`. Real text does sometimes contain those -
-`"C++"` and `"a|b"` are perfectly good literal separators. The warning is advice,
-not a verdict.
+sides, a leading `^` / trailing `$`, or a pattern made only of doubled-backslash
+escapes like `'\\n'`. Real text does sometimes contain those - `"C++"` and
+`"a|b"` are perfectly good literal separators. The warning is advice, not a
+verdict.
 
 See `rad docs migrations/v0.12` for the full picture, and
 `rad check --from-logs all` to sweep every script you've run recently.
@@ -16098,8 +16339,8 @@ string, so it is the wrong tool if you also need `{name}` to expand.
 #### Why This Is a Warning
 
 The rule is syntactic: it fires only when the interpolated expression is
-itself a literal. Interpolating a variable that happens to hold a constant
-is fine and stays quiet.
+itself a literal with no format spec. Interpolating a variable that happens to
+hold a constant is fine and stays quiet.
 
 ```rad
 digits = 4
@@ -16107,6 +16348,7 @@ name = "ana"
 print("{digits}")      // no warning
 print("{2 + 2}")       // no warning
 print("{name:<12}|")   // no warning - 12 is a format width, not the value
+print("{'Name':<12}|") // no warning - the format spec is the effect
 ```
 
 ### RAD40018: Misleading Shell Capture Name
@@ -16648,3 +16890,247 @@ has no meaning at all. There's no version of them worth keeping working.
 - `rad docs migrations/v0.12` - the full change and its rationale
 - `rad docs RAD40025` - using a command as a value with no accessor
 - `rad docs guide/shell-commands` - the three command forms
+
+### RAD40027: Default Breaks Its Own Constraint
+
+An arg's default value fails a constraint declared on that same arg.
+
+```rad
+args:
+    start str = ""
+    start regex r"^[0-9]{2}$"   // Error: "" isn't two digits
+```
+
+#### How to Fix
+
+Make the two agree. Either pick a default the constraint accepts:
+
+```rad
+args:
+    start str = "00"
+    start regex r"^[0-9]{2}$"
+```
+
+or relax the constraint so the default fits. For an "unset" default, an optional arg is often what
+you meant:
+
+```rad
+args:
+    start str?
+    start regex r"^[0-9]{2}$"
+```
+
+Every constraint is checked the same way: `enum` and `regex` on a `str` default, `range` on an
+`int` or `float` default, and `len` on how many values a list default holds. A list default is
+checked element by element, like values passed on the command line.
+
+#### Why This Is an Error
+
+For `enum` and `regex`, Rad validates the default when it registers the arg, so the script fails on
+every run - `--help` included - before any of its code runs.
+
+A `range` or `len` default isn't validated at registration, so the script runs with it. But a user
+who typed that same value would be rejected, which means the constraint doesn't describe what the
+script actually accepts. Either the default or the constraint is wrong.
+
+A `regex` that doesn't compile is reported as RAD20024, the same code the runtime uses.
+
+#### See Also
+
+- `rad docs guide/args` - declaring args and their constraints
+- `rad docs RAD40024` - a constraint that doesn't fit the arg's type
+
+### RAD40028: Shell Command Is One Interpolation
+
+A shell command's whole body is a single string variable, so the string runs as one quoted word
+instead of as a command line.
+
+```rad
+cmd = "echo hi there"
+$`{cmd}`   // looks for a program named "echo hi there", exits 127
+```
+
+Rad quotes every interpolated value as one argument, which is what keeps a path with spaces in one
+piece. When the interpolation is the whole command, that one argument is the program name.
+
+#### How to Fix
+
+Run a command held in a string with `$` directly:
+
+```rad
+cmd = "echo hi there"
+$cmd
+```
+
+`$cmd` hands the string to the shell as written, so it splits into words the way the command line
+would. For a command assembled from parts, a list is safer, since each element stays one argument
+however many spaces it holds:
+
+```rad
+path = "my file.txt"
+cmd = ["wc", "-l", path]
+$cmd
+```
+
+#### Ignore It When
+
+The variable always holds a single word with no spaces, such as `editor = "vim"`. `` $`{editor}` ``
+runs fine then, which is why this is a warning and not an error - but `$editor` works too and
+keeps working if the value grows a flag.
+
+A list variable never triggers this: `` $`{argv}` `` expands to one argument per element, which is
+the right way to run an argv list.
+
+See `rad docs migrations/v0.12` for the quoting change behind this.
+
+### RAD40029: matches() Pattern Starts With `^`
+
+`matches()` checks the whole string by default, so a pattern that starts with `^` but has an open
+end usually means a prefix search that forgot `partial=true`.
+
+```rad
+line = "# Heading"
+matches(line, r"^#{1,6}\s")   // false: the pattern must cover the whole line
+```
+
+`matches()` wraps the pattern as `^(?:pattern)$`, so the `^` you wrote adds nothing, and
+`#{1,6}\s` has to match all of `"# Heading"` - which it doesn't.
+
+#### How to Fix
+
+For a prefix (or any substring) search, pass `partial=true`:
+
+```rad
+line = "# Heading"
+matches(line, r"^#{1,6}\s", partial=true)   // true
+```
+
+If you did mean the whole string, drop the `^`, which is already implied:
+
+```rad
+code = "42"
+matches(code, r"\d+")   // true
+```
+
+#### Ignore It When
+
+The pattern already covers the whole string and the `^` is only redundant, as in `r"^\d+"` checked
+against `"42"`. That call works; this is a hint, not a warning, for exactly that reason.
+
+The hint stays quiet when the pattern ends in `$`, `\z`, `.*` or `.+`, when it uses the `(?m)`
+flag, and when `partial` is anything other than a literal `false`.
+
+### RAD40030: Loop Unpacks Plain Values
+
+A `for` loop names two or more variables, but each element it iterates is a single value, so there
+is nothing to unpack.
+
+```rad
+names = ["alice", "bob"]
+for i, name in names:   // Error: each element is one str
+    print(i, name)
+```
+
+With several loop variables, Rad unpacks each element as a list across them, as in
+`for name, age in [["alice", 30]]`. A string, number or map element can't be split that way, and
+the loop fails on its first iteration.
+
+#### How to Fix
+
+The example above is the index-first loop Rad used before v0.7. To get the index now, name the
+loop context with `with` and read `idx` from it:
+
+```rad
+names = ["alice", "bob"]
+for name in names with loop:
+    print(loop.idx, name)
+```
+
+If the elements are maps and you meant to read two fields, take one variable and index into it:
+
+```rad
+people = [{"name": "alice", "age": 30}]
+for person in people:
+    print(person.name, person.age)
+```
+
+#### See Also
+
+- `rad docs migrations/v0.7` - why index-first loops were replaced
+- `rad docs RAD40031` - the elements are lists, but too short
+
+### RAD40031: Loop Unpacks More Values Than Each Element Has
+
+A `for` loop names more variables than each element holds, so the loop fails on its first
+iteration.
+
+```rad
+names = ["alice", "bob"]
+ages = [30, 40]
+for name, age, city in zip(names, ages):   // Error: each row has 2 values
+    print(name, age, city)
+```
+
+Each element is unpacked across the loop variables in order, and it needs at least one value per
+variable. Extra values are fine; too few are not. `zip` returns one value per list it was given,
+and a list of list literals has a known length too.
+
+A map loop is a special case: it yields a key and a value, so it takes one or two variables, never
+three.
+
+#### How to Fix
+
+Unpack as many variables as each element holds:
+
+```rad
+names = ["alice", "bob"]
+ages = [30, 40]
+for name, age in zip(names, ages):
+    print(name, age)
+```
+
+or add the missing data to the rows, such as a third list to `zip`.
+
+#### See Also
+
+- `rad docs RAD40030` - the elements aren't lists at all
+
+### RAD40032: Constraint Names an Undeclared Arg
+
+A `requires` or `excludes` constraint names an arg that the script never declared, usually because
+of a typo.
+
+```rad
+args:
+    since str?
+    until str?
+    since excludes untill   // Error: there's no arg called 'untill'
+```
+
+#### How to Fix
+
+Name an arg that's declared and in scope:
+
+```rad
+args:
+    since str?
+    until str?
+    since excludes until
+```
+
+A renamed arg can be named by the name the script uses or by its flag name, so both of these work:
+
+```rad
+args:
+    since str?
+    from_ "from" str?
+    since excludes from_    // the script's name
+    since excludes from     // the flag name, --from
+```
+
+Inside a `command` block, a constraint can name the command's own args, the args of the commands it
+sits inside, and the top-level `args:`. It can't name args that belong to a sibling command.
+
+#### See Also
+
+- `rad docs guide/args` - declaring args and their constraints
