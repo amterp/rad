@@ -13,7 +13,7 @@ x
 print("still here")
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.1
+🤙 Rad REPL v0.13.0
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 5
@@ -42,7 +42,7 @@ this is not rad!!!
 x
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.1
+🤙 Rad REPL v0.13.0
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 1
@@ -71,7 +71,7 @@ for i in range(3):
 total
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.1
+🤙 Rad REPL v0.13.0
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 0
@@ -99,7 +99,7 @@ result = int("abc") catch:
 result
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.1
+🤙 Rad REPL v0.13.0
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 -1
@@ -119,7 +119,7 @@ y = '{"id": 2}'
 print("still here")
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.1
+🤙 Rad REPL v0.13.0
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 still here
@@ -163,7 +163,7 @@ fn depth(n):
 depth(9999)
 ### NO_TERMINAL ###
 ### STDOUT ###
-🤙 Rad REPL v0.12.1
+🤙 Rad REPL v0.13.0
 Type ':help' for help, ':exit' or Ctrl+D to quit.
 
 9999
